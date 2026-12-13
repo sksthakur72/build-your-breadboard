@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronics & Arduino Project Hub</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+html{
+scroll-behavior:smooth;
+}
+.code-block{
+font-family: Consolas, monospace;
+}
+</style>
+</head>
+
+<body class="bg-slate-950 text-white transition-all duration-300">
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-slate-900/80 backdrop-blur border-b border-slate-800">
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+<h1 class="text-2xl md:text-3xl font-bold text-cyan-400">
+⚡ Electronics & Arduino Project Hub
+</h1>
+
+<button id="themeToggle"
+class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500">
+🌙 Toggle Theme
+</button>
+
+</div>
+</header>
+
+<!-- Hero -->
+<section class="py-12 px-6 text-center">
+<h2 class="text-4xl font-bold mb-4">
+Build. Innovate. Engineer.
+</h2>
+
+<p class="text-slate-400 max-w-2xl mx-auto">
+Explore electronics, Arduino, IoT, and power electronics projects
+designed specifically for B.Tech engineering students.
+</p>
+</section>
+
+<!-- Search -->
+<section class="max-w-7xl mx-auto px-6">
+
+<div class="flex flex-col gap-6">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search projects..."
+class="w-full px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 outline-none focus:border-cyan-400"
+/>
+
+<div class="flex flex-wrap gap-3 justify-center">
+
+<button class="filter-btn active-filter px-4 py-2 rounded-full bg-cyan-600" data-category="All">
+All
+</button>
+
+<button class="filter-btn px-4 py-2 rounded-full bg-slate-800" data-category="Arduino">
+Arduino
+</button>
+
+<button class="filter-btn px-4 py-2 rounded-full bg-slate-800" data-category="Sensors">
+Sensors
+</button>
+
+<button class="filter-btn px-4 py-2 rounded-full bg-slate-800" data-category="Power Electronics">
+Power Electronics
+</button>
+
+<button class="filter-btn px-4 py-2 rounded-full bg-slate-800" data-category="IoT">
+IoT
+</button>
+
+</div>
+
+</div>
+</section>
+
+<!-- Submit Idea Banner -->
+<section class="max-w-6xl mx-auto px-6 mt-16">
+
+<div class="text-center bg-gradient-to-r from-cyan-700 to-blue-700 rounded-3xl p-10 shadow-xl">
+
+<h2 class="text-3xl font-bold mb-4">
+🚀 Have an Innovative Project Idea?
+</h2>
+
+<p class="text-lg mb-6">
+Share your electronics or Arduino project with the engineering community.
+</p>
+
+<button
+id="openSubmitModal"
+class="bg-white text-black font-semibold px-8 py-3 rounded-xl hover:scale-105 transition">
+Submit Your Project Idea
+</button>
+
+</div>
+
+</section>
+
+<!-- Projects Grid -->
+<section class="max-w-7xl mx-auto px-6 py-12">
+
+<h2 class="text-3xl font-bold mb-8 text-center">
+Featured Projects
+</h2>
+
+<div id="projectsGrid"
+class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+</div>
+
+</section>
+
+<!-- Submit Form Modal -->
+<div id="submitModal"
+class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+
+<div class="bg-slate-900 w-full max-w-2xl rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
+
+<div class="flex justify-between items-center mb-6">
+
+<h2 class="text-2xl font-bold">
+Submit Your Project
+</h2>
+
+<button id="closeSubmitModal">✖</button>
+
+</div>
+
+<form
+action="https://api.web3forms.com/submit"
+method="POST"
+class="space-y-4">
+
+<input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+
+<input
+name="Student Name"
+required
+placeholder="Student Name"
+class="w-full p-3 rounded bg-slate-800"
+/>
+
+<input
+type="email"
+name="Email"
+required
+placeholder="Email"
+class="w-full p-3 rounded bg-slate-800"
+/>
+
+<input
+name="Project Title"
+required
+placeholder="Project Title"
+class="w-full p-3 rounded bg-slate-800"
+/>
+
+<select
+name="Category"
+class="w-full p-3 rounded bg-slate-800">
+
+<option>Arduino</option>
+<option>Sensors</option>
+<option>Power Electronics</option>
+<option>IoT</option>
+
+</select>
+
+<textarea
+name="Components Used"
+rows="3"
+placeholder="Components Used"
+class="w-full p-3 rounded bg-slate-800"></textarea>
+
+<textarea
+name="Working Description"
+rows="4"
+placeholder="Working Description"
+class="w-full p-3 rounded bg-slate-800"></textarea>
+
+<input
+name="Project Link"
+placeholder="Google Drive / GitHub Link"
+class="w-full p-3 rounded bg-slate-800"
+/>
+
+<button
+class="w-full bg-cyan-600 py-3 rounded-lg font-semibold">
+Submit Project
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- Project Detail Modal -->
+<div
+id="projectModal"
+class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50 p-4">
+
+<div
+class="bg-slate-900 max-w-5xl w-full rounded-2xl p-6 overflow-y-auto max-h-[90vh]">
+
+<div class="flex justify-between items-center mb-6">
+<h2 id="modalTitle" class="text-2xl font-bold"></h2>
+<button id="closeProjectModal">✖</button>
+</div>
+
+<div class="grid md:grid-cols-2 gap-8">
+
+<div>
+<img
+id="modalImage"
+src=""
+alt=""
+class="rounded-xl border border-slate-700 w-full">
+
+</div>
+
+<div>
+
+<h3 class="text-xl font-semibold mb-3">
+Working Principle
+</h3>
+
+<p id="modalWorking"></p>
+
+</div>
+
+</div>
+
+<div class="mt-8">
+
+<h3 class="text-xl font-semibold mb-4">
+Bill of Materials
+</h3>
+
+<div id="bomTable"></div>
+
+</div>
+
+<div class="mt-8">
+
+<h3 class="text-xl font-semibold mb-4">
+Pin Connections
+</h3>
+
+<div id="pinTable"></div>
+
+</div>
+
+<div class="mt-8">
+
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-xl font-semibold">
+Arduino Code
+</h3>
+
+<button
+id="copyCode"
+class="bg-cyan-600 px-4 py-2 rounded">
+Copy Code
+</button>
+</div>
+
+<pre class="bg-black rounded-xl p-4 overflow-auto">
+<code id="codeBlock" class="code-block text-green-400"></code>
+</pre>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ==========================
+PROJECT DATABASE
+========================== */
+
+const projects = [
+
+{
+title:"Automatic Room Temperature Controller Fan",
+category:"Arduino",
+difficulty:"Intermediate",
+rating:"4.8/5",
+description:"Control fan speed automatically based on room temperature using LM35 and Arduino Uno.",
+
+image:"https://via.placeholder.com/700x400?text=Circuit+Diagram",
+
+working:
+"LM35 senses room temperature. Arduino reads analog value and adjusts fan output using PWM.",
+
+bom:[
+["Arduino Uno","₹550"],
+["LM35","₹60"],
+["DC Fan","₹180"],
+["MOSFET","₹35"]
+],
+
+pins:[
+["LM35 OUT","A0"],
+["Fan PWM","D9"]
+],
+
+code:`const int lm35=A0;
+const int fan=9;
+
+void setup(){
+pinMode(fan,OUTPUT);
+}
+
+void loop(){
+int val=analogRead(lm35);
+int speed=map(val,0,1023,0,255);
+analogWrite(fan,speed);
+delay(500);
+}`
+},
+
+{
+title:"Smart Ultrasonic Dustbin",
+category:"Sensors",
+difficulty:"Beginner",
+rating:"4.7/5",
+description:"Automatically opens lid when a hand approaches using ultrasonic sensing.",
+
+image:"https://via.placeholder.com/700x400?text=Circuit+Diagram",
+
+working:
+"Ultrasonic sensor detects nearby object and servo motor opens lid automatically.",
+
+bom:[
+["Arduino Uno","₹550"],
+["HC-SR04","₹120"],
+["Servo SG90","₹180"]
+],
+
+pins:[
+["Trig","D8"],
+["Echo","D7"],
+["Servo","D9"]
+],
+
+code:`#include <Servo.h>
+
+Servo lid;
+
+void setup(){
+lid.attach(9);
+}
+
+void loop(){
+lid.write(90);
+delay(1000);
+}`
+},
+
+{
+title:"Half-Wave Rectifier Simulator",
+category:"Power Electronics",
+difficulty:"Beginner",
+rating:"4.6/5",
+description:"Demonstrates AC to pulsating DC conversion using diode rectification.",
+
+image:"https://via.placeholder.com/700x400?text=Rectifier+Circuit",
+
+working:
+"A diode conducts only during positive half cycle and blocks negative half cycle.",
+
+bom:[
+["1N4007 Diode","₹10"],
+["Transformer","₹250"],
+["Load Resistor","₹15"]
+],
+
+pins:[
+["AC Input","Transformer"],
+["Output","Load Resistor"]
+],
+
+code:`// Theoretical Power Electronics Simulator
+void setup(){
+Serial.begin(9600);
+}
+void loop(){
+Serial.println("Half Wave Rectifier");
+delay(1000);
+}`
+}
+
+];
+
+/* ==========================
+RENDER PROJECTS
+========================== */
+
+const grid=document.getElementById('projectsGrid');
+
+function renderProjects(data){
+
+grid.innerHTML='';
+
+data.forEach((project,index)=>{
+
+grid.innerHTML+=`
+
+<div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 hover:border-cyan-400 transition">
+
+<div class="flex justify-between mb-3">
+
+<span class="bg-cyan-600 px-3 py-1 rounded-full text-sm">
+${project.difficulty}
+</span>
+
+<span class="text-yellow-400">
+⭐ ${project.rating}
+</span>
+
+</div>
+
+<h3 class="text-xl font-bold mb-3">
+${project.title}
+</h3>
+
+<p class="text-slate-400 mb-4">
+${project.description}
+</p>
+
+<button
+onclick="openProject(${index})"
+class="w-full bg-cyan-600 py-2 rounded-lg">
+View Circuit & Code
+</button>
+
+</div>
+`;
+});
+
+}
+
+renderProjects(projects);
+
+/* ==========================
+SEARCH
+========================== */
+
+let currentCategory="All";
+
+function filterProjects(){
+
+const search=document.getElementById('searchInput')
+.value.toLowerCase();
+
+const filtered=projects.filter(project=>{
+
+const matchText=
+project.title.toLowerCase().includes(search);
+
+const matchCategory=
+currentCategory==="All"
+||
+project.category===currentCategory;
+
+return matchText && matchCategory;
+
+});
+
+renderProjects(filtered);
+
+}
+
+document.getElementById('searchInput')
+.addEventListener('input',filterProjects);
+
+document.querySelectorAll('.filter-btn')
+.forEach(btn=>{
+
+btn.addEventListener('click',()=>{
+
+currentCategory=btn.dataset.category;
+
+document.querySelectorAll('.filter-btn')
+.forEach(b=>{
+b.classList.remove('bg-cyan-600');
+b.classList.add('bg-slate-800');
+});
+
+btn.classList.remove('bg-slate-800');
+btn.classList.add('bg-cyan-600');
+
+filterProjects();
+
+});
+
+});
+
+/* ==========================
+PROJECT MODAL
+========================== */
+
+const projectModal=document.getElementById("projectModal");
+
+function openProject(index){
+
+const p=projects[index];
+
+document.getElementById("modalTitle").innerText=p.title;
+document.getElementById("modalImage").src=p.image;
+document.getElementById("modalWorking").innerText=p.working;
+document.getElementById("codeBlock").textContent=p.code;
+
+document.getElementById("bomTable").innerHTML=
+`
+<table class="w-full border">
+<tr class="bg-slate-800">
+<th class="p-2">Component</th>
+<th class="p-2">Approx Price</th>
+</tr>
+${p.bom.map(i=>`
+<tr>
+<td class="border p-2">${i[0]}</td>
+<td class="border p-2">${i[1]}</td>
+</tr>
+`).join('')}
+</table>
+`;
+
+document.getElementById("pinTable").innerHTML=
+`
+<table class="w-full border">
+<tr class="bg-slate-800">
+<th class="p-2">Component</th>
+<th class="p-2">Pin</th>
+</tr>
+${p.pins.map(i=>`
+<tr>
+<td class="border p-2">${i[0]}</td>
+<td class="border p-2">${i[1]}</td>
+</tr>
+`).join('')}
+</table>
+`;
+
+projectModal.classList.remove("hidden");
+projectModal.classList.add("flex");
+
+}
+
+document.getElementById("closeProjectModal")
+.onclick=()=>{
+projectModal.classList.add("hidden");
+};
+
+document.getElementById("copyCode")
+.addEventListener("click",()=>{
+
+navigator.clipboard.writeText(
+document.getElementById("codeBlock").textContent
+);
+
+alert("Code Copied");
+
+});
+
+/* ==========================
+SUBMIT MODAL
+========================== */
+
+const submitModal=document.getElementById("submitModal");
+
+document.getElementById("openSubmitModal")
+.onclick=()=>{
+submitModal.classList.remove("hidden");
+submitModal.classList.add("flex");
+};
+
+document.getElementById("closeSubmitModal")
+.onclick=()=>{
+submitModal.classList.add("hidden");
+};
+
+/* ==========================
+THEME TOGGLE
+========================== */
+
+const body=document.body;
+
+document.getElementById("themeToggle")
+.addEventListener("click",()=>{
+
+body.classList.toggle("bg-white");
+body.classList.toggle("text-black");
+body.classList.toggle("bg-slate-950");
+body.classList.toggle("text-white");
+
+});
+
+</script>
+
+</body>
+</html>

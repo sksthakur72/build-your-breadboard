@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your Bread-board</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+  // Apply saved theme before paint (no flash)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("hub-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (t === "dark") document.documentElement.classList.add("dark");
+  })();
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"], mono: ['"JetBrains Mono"', "ui-monospace", "monospace"] },
+      colors: { bg: "var(--bg)", card: "var(--card)", ink: "var(--ink)", mute: "var(--mute)", line: "var(--line)", pcb: "var(--pcb)", cu: "var(--cu)", on: "var(--on)" }
+    } }
+  };
+</script>
+<style>
+  :root { --bg:#EEF1EA; --card:#F9FAF6; --ink:#14211C; --mute:#5A6A61; --line:#C9D2C6; --pcb:#0E5A45; --cu:#A9521A; --on:#FFFFFF; --code:#0F1A16; }
+  .dark { --bg:#0B1310; --card:#111D18; --ink:#E4EDE6; --mute:#8FA096; --line:#24362E; --pcb:#46C79B; --cu:#EB9650; --on:#06130E; --code:#08100D; }
+  body { background: var(--bg); color: var(--ink); }
+  html { scroll-padding-top: 76px; }
+  .grid-paper { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 28px 28px; background-position: -1px -1px; }
+  .grid-fade { -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); }
+  dialog { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 0; border-radius: 10px; width: min(92vw, 760px); max-height: 90vh; overflow: hidden; }
+  dialog[open] { animation: pop .18s ease-out; }
+  dialog::backdrop { background: rgba(4, 10, 8, .65); backdrop-filter: blur(2px); }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+  .tok-c { color: #6F8F80; font-style: italic; } .tok-s { color: #E8B86B; } .tok-k { color: #E0846A; }
+  .tok-t { color: #7CC4E8; } .tok-f { color: #6FD6A8; } .tok-n { color: #C9A6F0; } .tok-p { color: #D49A64; }
+  .field { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .55rem .75rem; font-size: .9rem; }
+  .field:focus { outline: 2px solid var(--pcb); outline-offset: 1px; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--pcb); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
+</style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+
+<!-- Header -->
+<header class="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
+  <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-2.5 min-w-0">
+      <svg width="28" height="28" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" class="text-pcb shrink-0" aria-hidden="true"><rect x="6" y="6" width="14" height="14" rx="2"/><path d="M10 6V2M16 6V2M10 24v-4M16 24v-4M6 10H2M6 16H2M24 10h-4M24 16h-4"/><circle cx="13" cy="13" r="2"/></svg>
+      <span class="leading-tight min-w-0">
+        <span class="block font-semibold">Project Hub <span class="text-xs font-normal text-mute">by Shivam Sharma</span></span>
+        <span class="block text-[11px] font-light text-mute">Made to support <span class="text-red-500" aria-hidden="true">♥</span> your project idea 💡</span>
+      </span>
+    </a>
+    <div class="relative flex items-center gap-2 shrink-0">
+      <button id="themeBtn" type="button" class="flex items-center gap-2 border border-line rounded-md px-3 py-1.5 text-sm hover:border-pcb" aria-label="Toggle dark and light mode">
+        <span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel" class="hidden sm:inline">Dark</span>
+      </button>
+      <button id="menuBtn" type="button" class="border border-line rounded-md p-2 hover:border-pcb" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuPanel">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      </button>
+      <div id="menuPanel" class="hidden absolute right-0 top-full mt-2 w-72 bg-card border border-line rounded-lg shadow-2xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-line">
+          <p id="menuUser" class="font-semibold">Guest</p>
+          <p id="menuSub" class="text-xs text-mute truncate">Not logged in</p>
+        </div>
+        <nav class="py-1 text-sm">
+          <button type="button" data-menu="auth" class="w-full text-left px-4 py-2.5 hover:bg-bg"><span id="menuAuth">Login</span></button>
+          <button type="button" data-menu="profile" class="w-full text-left px-4 py-2.5 hover:bg-bg">My Profile</button>
+          <button type="button" data-menu="saved" class="w-full text-left px-4 py-2.5 hover:bg-bg flex justify-between"><span>♥ Saved Projects</span><span id="menuSaved" class="font-mono text-mute"></span></button>
+          <button type="button" data-menu="submit" class="w-full text-left px-4 py-2.5 hover:bg-bg">💡 Submit Your Project Idea</button>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero: search + filters -->
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="grid-paper grid-fade absolute inset-0 opacity-40" aria-hidden="true"></div>
+    <div class="relative max-w-6xl mx-auto px-4 pt-14 pb-10 text-center">
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Breadboard it first, solder it later.</h1>
+      <p class="mt-4 text-mute max-w-xl mx-auto">Circuits, pin maps, parts lists and tested Arduino code for B.Tech projects, priced in rupees.</p>
+      <div class="mt-8 max-w-xl mx-auto">
+        <label for="search" class="sr-only">Search projects</label>
+        <input id="search" type="search" placeholder="Search by title, component or keyword (e.g. LM35)" class="field !py-3 !text-base shadow-sm" autocomplete="off">
+      </div>
+      <div id="pills" class="mt-5 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by category"></div>
+    </div>
+  </section>
+
+  <!-- Submit banner (before the grid, centered) -->
+  <section class="max-w-6xl mx-auto px-4 pt-12">
+    <div class="border-2 border-dashed border-pcb/60 rounded-xl bg-card px-6 py-10 text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold">Got a circuit worth sharing?</h2>
+      <p class="mt-2 text-mute max-w-lg mx-auto">Send in your Arduino, ESP32, Raspberry Pi, XIAO, physics or power electronics idea. Good ones get a full write-up here with credit to you.</p>
+      <button id="openSubmit" type="button" class="mt-6 inline-flex items-center gap-2 bg-pcb text-on font-semibold rounded-md px-6 py-3 hover:opacity-90">
+        <span aria-hidden="true">＋</span> Submit Your Project Idea
+      </button>
+    </div>
+  </section>
+
+  <!-- Project cards -->
+  <section class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex items-baseline justify-between mb-4">
+      <h2 class="text-xl font-semibold">Projects</h2>
+      <p id="count" class="text-sm text-mute font-mono" aria-live="polite"></p>
+    </div>
+    <div id="grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <p id="empty" class="hidden text-center text-mute py-16">No projects match that search yet. Why not submit one?</p>
+  </section>
+</main>
+
+<footer id="about" class="border-t border-line bg-card">
+  <div class="max-w-6xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-3">
+    <div>
+      <h3 class="text-lg font-semibold">About Us</h3>
+      <p class="mt-3 text-sm text-mute leading-relaxed">Build Your Bread-board is a free place for B.Tech students to find tested circuits, pin connections, parts lists with rupee prices and working Arduino code. Have a project of your own? Submit it and help your juniors.</p>
+      <p class="mt-3 text-sm">Made with <span class="text-red-500" aria-hidden="true">♥</span> by <strong>Shivam Sharma</strong></p>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold">Quick Links</h3>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href="#top" class="text-mute hover:text-pcb">Home</a></li>
+        <li><a href="#grid" class="text-mute hover:text-pcb">Projects</a></li>
+        <li><a href="#about" class="text-mute hover:text-pcb">About Us</a></li>
+        <li><a href="#contact" class="text-mute hover:text-pcb">Contact Us</a></li>
+      </ul>
+    </div>
+    <div id="contact">
+      <h3 class="text-lg font-semibold">Contact Us</h3>
+      <p class="mt-3 text-sm text-mute">Questions, corrections or ideas? Write to us:</p>
+      <a id="ftEmail" href="mailto:buildyourbreadboard@gmail.com" class="mt-2 inline-block text-sm font-semibold text-pcb hover:underline break-all"></a>
+      <div id="ftSocial" class="mt-4 flex flex-wrap gap-2 text-sm"></div>
+    </div>
+  </div>
+  <div class="border-t border-line py-4 px-4 text-center text-xs text-mute">&copy; 2026 Build Your Bread-board by Shivam Sharma. Always check wiring and polarity before powering a circuit.</div>
+</footer>
+
+<!-- Login modal (demo: details stay in this browser) -->
+<dialog id="loginModal" aria-labelledby="lgTitle" style="width:min(92vw,420px)">
+  <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-line">
+    <div><h2 id="lgTitle" class="text-xl font-bold">Login</h2><p class="text-sm text-mute mt-1">Quick local login. No password, nothing leaves this browser.</p></div>
+    <button type="button" data-close class="text-2xl leading-none px-2 text-mute hover:text-ink" aria-label="Close">×</button>
+  </div>
+  <form id="loginForm" class="px-5 py-5 space-y-4">
+    <label class="block text-sm font-medium">Name<input class="field mt-1" name="name" required></label>
+    <label class="block text-sm font-medium">Email<input class="field mt-1" type="email" name="email" required></label>
+    <button type="submit" class="w-full bg-pcb text-on font-semibold rounded-md py-3 hover:opacity-90">Login</button>
+  </form>
+</dialog>
+
+<!-- Profile modal -->
+<dialog id="profileModal" aria-labelledby="pfTitle" style="width:min(92vw,420px)">
+  <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-line">
+    <h2 id="pfTitle" class="text-xl font-bold">My Profile</h2>
+    <button type="button" data-close class="text-2xl leading-none px-2 text-mute hover:text-ink" aria-label="Close">×</button>
+  </div>
+  <div class="px-5 py-5 space-y-4 text-sm">
+    <div><p class="text-mute">Name</p><p id="pfName" class="font-semibold text-base"></p></div>
+    <div><p class="text-mute">Email</p><p id="pfEmail" class="font-semibold"></p></div>
+    <div><p class="text-mute">Joined</p><p id="pfJoined" class="font-mono"></p></div>
+    <div><p class="text-mute mb-1">Saved projects</p><ul id="pfSaved" class="list-disc pl-5 space-y-1"></ul></div>
+    <button id="pfLogout" type="button" class="w-full border border-line rounded-md py-2.5 font-semibold hover:border-pcb">Logout</button>
+  </div>
+</dialog>
+
+<!-- Project detail modal -->
+<dialog id="projectModal" aria-labelledby="pmTitle">
+  <div class="flex flex-col max-h-[90vh]">
+    <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-line">
+      <div><h2 id="pmTitle" class="text-xl font-bold"></h2><div id="pmMeta" class="mt-1 text-sm text-mute"></div></div>
+      <button type="button" data-close class="text-2xl leading-none px-2 text-mute hover:text-ink" aria-label="Close">×</button>
+    </div>
+    <div id="pmBody" class="overflow-y-auto px-5 py-5 space-y-7"></div>
+  </div>
+</dialog>
+
+<!-- Submit modal -->
+<dialog id="submitModal" aria-labelledby="smTitle">
+  <div class="flex flex-col max-h-[90vh]">
+    <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-line">
+      <div><h2 id="smTitle" class="text-xl font-bold">Submit your project idea</h2><p class="text-sm text-mute mt-1">It lands straight in the admin's inbox.</p></div>
+      <button type="button" data-close class="text-2xl leading-none px-2 text-mute hover:text-ink" aria-label="Close">×</button>
+    </div>
+    <form id="ideaForm" class="overflow-y-auto px-5 py-5 space-y-4">
+      <input type="hidden" name="subject" value="New Project Idea - Build Your Bread-board">
+      <input type="hidden" name="from_name" value="Build Your Bread-board Website">
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="block text-sm font-medium">Student Name<input class="field mt-1" name="name" required></label>
+        <label class="block text-sm font-medium">Email<input class="field mt-1" type="email" name="email" required></label>
+      </div>
+      <label class="block text-sm font-medium">Project Title<input class="field mt-1" name="project_title" required></label>
+      <label class="block text-sm font-medium">Category
+        <select class="field mt-1" name="category" required>
+          <option value="">Choose one</option>
+        </select>
+      </label>
+      <label class="block text-sm font-medium">Components Used<textarea class="field mt-1" name="components" rows="2" required placeholder="Arduino Uno, LM35, 1k resistor..."></textarea></label>
+      <label class="block text-sm font-medium">Working Description<textarea class="field mt-1" name="description" rows="4" required></textarea></label>
+      <label class="block text-sm font-medium">Google Drive / GitHub Link<input class="field mt-1" type="url" name="link" placeholder="https://" required></label>
+      <div id="formStatus" class="text-sm min-h-[1.25rem]" role="status"></div>
+      <button id="formBtn" type="submit" class="w-full bg-pcb text-on font-semibold rounded-md py-3 hover:opacity-90 disabled:opacity-60">Send Idea</button>
+    </form>
+  </div>
+</dialog>
+
+<script>
+/* ============================================================
+   CONFIG: get a free access key at https://web3forms.com
+   (enter your email there, they email you the key)
+   ============================================================ */
+const WEB3FORMS_KEY = "e4e6f314-fe88-46bc-80e3-3b1168b7c52a";
+
+/* ============================================================
+   FOOTER CONTACT: put your Gmail and social links here.
+   Leave a link as "" and it will not show in the footer.
+   ============================================================ */
+const CONTACT = {
+  email: "buildyourbreadboard@gmail.com",
+  instagram: "",   // e.g. "https://instagram.com/yourname"
+  facebook: "",
+  youtube: "https://www.youtube.com/channel/UCljrKgiIX48cshH11HnIT1Q",
+  github: ""
+};
+
+/* ============================================================
+   PROJECT DATA: copy one object to add a new project.
+   categories: any names from CATEGORIES below (e.g. ESP32, Raspberry Pi, Seeed XIAO, Physics Projects)
+   image: optional path/URL of a circuit diagram (shown if set)
+   ============================================================ */
+const projects = [
+  {
+    id: "temp-fan",
+    title: "Automatic Room Temperature Controller Fan",
+    categories: ["Arduino", "Sensors"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "An LM35 reads room temperature and the Arduino Uno ramps a 12V DC fan up or down with PWM.",
+    image: "",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "LM35 temperature sensor", qty: 1, price: 90 },
+      { item: "12V DC fan", qty: 1, price: 150 },
+      { item: "TIP122 NPN Darlington transistor", qty: 1, price: 25 },
+      { item: "1N4007 diode (flyback)", qty: 1, price: 3 },
+      { item: "1kΩ resistor", qty: 1, price: 2 },
+      { item: "12V 1A DC adapter", qty: 1, price: 200 },
+      { item: "Breadboard + jumper wires", qty: 1, price: 120 }
+    ],
+    pins: [
+      { comp: "LM35", pin: "Vout", arduino: "A0" },
+      { comp: "LM35", pin: "+Vs / GND", arduino: "5V / GND" },
+      { comp: "TIP122", pin: "Base (via 1kΩ)", arduino: "D9 (PWM)" },
+      { comp: "TIP122", pin: "Emitter", arduino: "GND (common with 12V supply GND)" },
+      { comp: "TIP122", pin: "Collector", arduino: "Fan negative wire" },
+      { comp: "1N4007", pin: "Across fan", arduino: "Cathode to +12V, anode to collector" }
+    ],
+    principle: "The LM35 outputs 10 mV per °C. The Arduino's 10-bit ADC converts this to a number, the code averages 10 samples to cut noise, and converts it to °C. Below 26°C the fan is off. Between 26°C and 40°C the PWM duty on D9 rises from about 30% to 100%. The TIP122 switches the fan's 12V current, and the diode absorbs the voltage spike when the fan's coil switches off.",
+    code: `// Automatic Room Temperature Controller Fan
+const int SENSOR_PIN = A0;
+const int FAN_PIN = 9;          // PWM pin to TIP122 base via 1k
+
+const float TEMP_MIN = 26.0;    // fan starts here
+const float TEMP_MAX = 40.0;    // full speed here
+
+float readTemperature() {
+  long sum = 0;
+  for (int i = 0; i < 10; i++) {
+    sum += analogRead(SENSOR_PIN);
+    delay(5);
+  }
+  float volts = (sum / 10.0) * 5.0 / 1023.0;
+  return volts * 100.0;         // LM35: 10 mV per degree C
+}
+
+void setup() {
+  pinMode(FAN_PIN, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  float t = readTemperature();
+  int speed = 0;
+
+  if (t >= TEMP_MIN) {
+    speed = map((long)(t * 10), (long)(TEMP_MIN * 10), (long)(TEMP_MAX * 10), 80, 255);
+    speed = constrain(speed, 80, 255);
+  }
+  analogWrite(FAN_PIN, speed);
+
+  Serial.print("Temp: ");
+  Serial.print(t);
+  Serial.print(" C  PWM: ");
+  Serial.println(speed);
+  delay(500);
+}`
+  },
+  {
+    id: "smart-dustbin",
+    title: "Smart Ultrasonic Dustbin",
+    categories: ["Arduino", "Sensors"],
+    difficulty: "Beginner",
+    rating: 4.6,
+    description: "Wave your hand and the lid opens by itself. An HC-SR04 and servo make a touch-free bin.",
+    image: "",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "HC-SR04 ultrasonic sensor", qty: 1, price: 80 },
+      { item: "SG90 micro servo", qty: 1, price: 130 },
+      { item: "Jumper wires (M-M / M-F)", qty: 1, price: 60 },
+      { item: "Small dustbin / cardboard box", qty: 1, price: 100 },
+      { item: "5V power bank or USB supply", qty: 1, price: 250 }
+    ],
+    pins: [
+      { comp: "HC-SR04", pin: "VCC / GND", arduino: "5V / GND" },
+      { comp: "HC-SR04", pin: "Trig", arduino: "D9" },
+      { comp: "HC-SR04", pin: "Echo", arduino: "D10" },
+      { comp: "SG90 servo", pin: "Signal (orange)", arduino: "D6" },
+      { comp: "SG90 servo", pin: "VCC (red) / GND (brown)", arduino: "5V / GND" }
+    ],
+    principle: "The HC-SR04 sends a 40 kHz ultrasonic burst and times the echo. Distance = (echo time × 0.034) / 2 cm. When something comes within 20 cm, the servo turns the lid arm to 90° (open). The lid stays open for 3 seconds after the hand leaves, then returns to 0° (closed).",
+    code: `// Smart Ultrasonic Dustbin
+#include <Servo.h>
+
+const int TRIG = 9;
+const int ECHO = 10;
+const int SERVO_PIN = 6;
+const int OPEN_DIST_CM = 20;
+const unsigned long HOLD_MS = 3000;
+
+Servo lid;
+unsigned long lastSeen = 0;
+bool isOpen = false;
+
+long readDistanceCm() {
+  digitalWrite(TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  long us = pulseIn(ECHO, HIGH, 30000);   // timeout 30 ms
+  if (us == 0) return 999;                // nothing detected
+  return us * 0.034 / 2;
+}
+
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  lid.attach(SERVO_PIN);
+  lid.write(0);
+  Serial.begin(9600);
+}
+
+void loop() {
+  long d = readDistanceCm();
+
+  if (d < OPEN_DIST_CM) {
+    lastSeen = millis();
+    if (!isOpen) { lid.write(90); isOpen = true; }
+  }
+  if (isOpen && millis() - lastSeen > HOLD_MS) {
+    lid.write(0);
+    isOpen = false;
+  }
+  delay(60);
+}`
+  },
+  {
+    id: "half-wave-sim",
+    title: "Half-Wave Rectifier Simulator",
+    categories: ["Power Electronics", "Arduino"],
+    difficulty: "Intermediate",
+    rating: 4.7,
+    description: "Build a real half-wave rectifier and let the Arduino plot Vout, peak and average on the Serial Plotter.",
+    image: "",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "9V-0-9V step-down transformer (500mA)", qty: 1, price: 180 },
+      { item: "1N4007 diode", qty: 1, price: 3 },
+      { item: "1kΩ resistor (load)", qty: 1, price: 2 },
+      { item: "10kΩ resistor (divider top)", qty: 1, price: 2 },
+      { item: "4.7kΩ resistor (divider bottom)", qty: 1, price: 2 },
+      { item: "Breadboard + jumper wires", qty: 1, price: 120 }
+    ],
+    pins: [
+      { comp: "Transformer secondary", pin: "One end", arduino: "Diode anode" },
+      { comp: "Transformer secondary", pin: "Other end", arduino: "Common GND (and Arduino GND)" },
+      { comp: "1N4007", pin: "Cathode", arduino: "Output node (Vout)" },
+      { comp: "1kΩ load", pin: "Vout to GND", arduino: "-" },
+      { comp: "Divider 10k / 4.7k", pin: "Midpoint", arduino: "A0" }
+    ],
+    principle: "The diode conducts only during the positive half-cycle, so the load sees pulses with Vpeak = Vm - 0.7V. For the ideal case, Vdc = Vm/π and Vrms = Vm/2. A 10k/4.7k divider scales the ~12V peak down to under 4V so A0 is safe, and the code multiplies the reading back up. Use only the low-voltage secondary side, never mains, on the breadboard.",
+    code: `// Half-Wave Rectifier Simulator (Serial Plotter)
+const int ADC_PIN = A0;
+const float DIV_RATIO = (10.0 + 4.7) / 4.7;   // 10k top, 4.7k bottom
+const int WINDOW_MS = 100;                    // ~5 cycles at 50 Hz
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  float peak = 0;
+  float sum = 0;
+  long n = 0;
+  unsigned long start = millis();
+
+  while (millis() - start < WINDOW_MS) {
+    float v = analogRead(ADC_PIN) * 5.0 / 1023.0 * DIV_RATIO;
+    if (v > peak) peak = v;
+    sum += v;
+    n++;
+  }
+  float avg = sum / n;                        // measured Vdc
+
+  Serial.print("Vpeak:");
+  Serial.print(peak);
+  Serial.print(",Vdc_measured:");
+  Serial.print(avg);
+  Serial.print(",Vdc_ideal:");
+  Serial.println(peak / PI);                  // Vm / pi
+}`
+  }
+];
+
+/* ============================ App ============================ */
+const CATEGORIES = ["All", "Arduino", "Sensors", "Power Electronics", "IoT", "ESP32", "Raspberry Pi", "Seeed XIAO", "Physics Projects", "Saved"];
+let activeCat = "All";
+let query = "";
+let currentProject = null;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
+
+/* ---- Theme ---- */
+function syncThemeUI() {
+  const dark = document.documentElement.classList.contains("dark");
+  $("themeIcon").textContent = dark ? "☀" : "☾";
+  $("themeLabel").textContent = dark ? "Light" : "Dark";
+}
+$("themeBtn").addEventListener("click", () => {
+  const dark = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("hub-theme", dark ? "dark" : "light"); } catch (e) {}
+  syncThemeUI();
+});
+syncThemeUI();
+
+/* ---- Filter pills ---- */
+function renderPills() {
+  $("pills").innerHTML = CATEGORIES.map((c) => {
+    const on = c === activeCat;
+    return `<button type="button" data-cat="${esc(c)}" aria-pressed="${on}" class="px-4 py-1.5 rounded-full border text-sm font-medium ${on ? "bg-pcb text-on border-pcb" : "border-line bg-card hover:border-pcb"}">${c === "Saved" ? "♥ Saved" + (saved.length ? " (" + saved.length + ")" : "") : esc(c)}</button>`;
+  }).join("");
+}
+$("pills").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-cat]");
+  if (!b) return;
+  activeCat = b.dataset.cat;
+  renderPills();
+  renderCards();
+});
+$("search").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); renderCards(); });
+
+/* ---- Cards ---- */
+function badge(d) {
+  const cls = d === "Beginner" ? "text-pcb border-pcb" : "text-cu border-cu";
+  return `<span class="text-xs font-semibold border rounded px-2 py-0.5 ${cls}">${esc(d)}</span>`;
+}
+function renderCards() {
+  const list = projects.filter((p) => {
+    const inCat = activeCat === "All" || (activeCat === "Saved" ? saved.includes(p.id) : p.categories.includes(activeCat));
+    const hay = [p.title, p.description, p.categories.join(" "), p.bom.map((b) => b.item).join(" ")].join(" ").toLowerCase();
+    return inCat && (!query || hay.includes(query));
+  });
+  $("count").textContent = list.length + " of " + projects.length + " shown";
+  $("empty").classList.toggle("hidden", list.length > 0);
+  $("empty").textContent = query ? "No projects match that search yet. Why not submit one?"
+    : activeCat === "Saved" ? "Nothing saved yet. Tap the ♡ on a project card to keep it here."
+    : "No " + activeCat + " projects yet. Be the first to submit one!";
+  $("grid").innerHTML = list.map((p) => `
+    <article class="flex flex-col bg-card border border-line rounded-lg p-5 hover:border-pcb transition-colors">
+      <div class="flex items-center justify-between">
+        ${badge(p.difficulty)}
+        <span class="flex items-center gap-3">
+          <span class="font-mono text-sm" title="Rating"><span class="text-cu">★</span> ${p.rating.toFixed(1)}/5</span>
+          <button type="button" data-save="${esc(p.id)}" aria-pressed="${saved.includes(p.id)}" aria-label="Save project" class="text-xl leading-none ${saved.includes(p.id) ? "text-red-500" : "text-mute hover:text-red-500"}">${saved.includes(p.id) ? "♥" : "♡"}</button>
+        </span>
+      </div>
+      <h3 class="mt-3 text-lg font-semibold leading-snug">${esc(p.title)}</h3>
+      <p class="mt-2 text-sm text-mute flex-1">${esc(p.description)}</p>
+      <div class="mt-3 flex flex-wrap gap-1.5">${p.categories.map((c) => `<span class="text-xs text-mute border border-line rounded px-2 py-0.5">${esc(c)}</span>`).join("")}</div>
+      <button type="button" data-open="${esc(p.id)}" class="mt-4 w-full border border-pcb text-pcb font-semibold rounded-md py-2 hover:bg-pcb hover:text-on transition-colors">View Circuit &amp; Code</button>
+    </article>`).join("");
+}
+$("grid").addEventListener("click", (e) => {
+  const sv = e.target.closest("button[data-save]");
+  if (sv) { toggleSaved(sv.dataset.save); return; }
+  const b = e.target.closest("button[data-open]");
+  if (b) openProject(b.dataset.open);
+});
+
+/* ---- Arduino syntax highlighting (tokenize raw text, escape per token) ---- */
+const TYPES = new Set(["int", "long", "float", "double", "void", "bool", "boolean", "byte", "char", "const", "unsigned", "String", "Servo"]);
+const KEYWORDS = new Set(["if", "else", "for", "while", "return", "true", "false", "include", "define"]);
+const FUNCS = new Set(["pinMode", "digitalWrite", "digitalRead", "analogRead", "analogWrite", "delay", "delayMicroseconds", "millis", "pulseIn", "map", "constrain", "attach", "write", "begin", "print", "println"]);
+const CONSTS = new Set(["HIGH", "LOW", "OUTPUT", "INPUT", "INPUT_PULLUP", "PI", "A0", "A1", "A2", "Serial"]);
+function highlight(code) {
+  const re = /(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|(#\w+)|(<[A-Za-z_.]+\.h>)|(\b\d+\.?\d*\b)|(\b[A-Za-z_]\w*\b)/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(code)) !== null) {
+    out += esc(code.slice(last, m.index));
+    const t = m[0];
+    let cls = "";
+    if (m[1]) cls = "tok-c";
+    else if (m[2] || m[4]) cls = "tok-s";
+    else if (m[3]) cls = "tok-p";
+    else if (m[5]) cls = "tok-n";
+    else if (TYPES.has(t)) cls = "tok-t";
+    else if (KEYWORDS.has(t)) cls = "tok-k";
+    else if (FUNCS.has(t) || t === "setup" || t === "loop") cls = "tok-f";
+    else if (CONSTS.has(t)) cls = "tok-n";
+    out += cls ? `<span class="${cls}">${esc(t)}</span>` : esc(t);
+    last = m.index + t.length;
+  }
+  return out + esc(code.slice(last));
+}
+
+/* ---- Project modal ---- */
+function table(headers, rows, foot) {
+  return `<div class="overflow-x-auto border border-line rounded-md"><table class="w-full text-sm text-left">
+    <thead class="bg-bg text-mute"><tr>${headers.map((h, i) => `<th class="px-3 py-2 font-medium ${h.right ? "text-right" : ""}">${esc(h.t)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map((r) => `<tr class="border-t border-line">${r.map((c, i) => `<td class="px-3 py-2 ${headers[i].right ? "text-right font-mono" : ""} ${headers[i].mono ? "font-mono" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}${foot || ""}</tbody></table></div>`;
+}
+function openProject(id) {
+  const p = projects.find((x) => x.id === id);
+  if (!p) return;
+  currentProject = p;
+  const total = p.bom.reduce((s, b) => s + b.price * b.qty, 0);
+  $("pmTitle").textContent = p.title;
+  $("pmMeta").innerHTML = `${badge(p.difficulty)} <span class="ml-2 font-mono"><span class="text-cu">★</span> ${p.rating.toFixed(1)}/5</span>`;
+  const h = (t) => `<h3 class="text-base font-semibold mb-3">${t}</h3>`;
+  $("pmBody").innerHTML = `
+    <section>${h("Circuit diagram")}
+      ${p.image
+        ? `<img src="${esc(p.image)}" alt="Circuit diagram for ${esc(p.title)}" class="w-full rounded-md border border-line">`
+        : `<div class="grid-paper border border-dashed border-line rounded-md h-48 flex items-center justify-center text-center text-mute text-sm px-4"><span>Circuit diagram placeholder.<br>Set <code class="font-mono">image</code> in the projects array to show yours.</span></div>`}
+    </section>
+    <section>${h("Bill of materials")}
+      ${table([{ t: "Component" }, { t: "Qty", right: true }, { t: "Approx. price", right: true }],
+        p.bom.map((b) => [b.item, b.qty, inr(b.price * b.qty)]),
+        `<tr class="border-t border-line bg-bg font-semibold"><td class="px-3 py-2">Total (approx.)</td><td></td><td class="px-3 py-2 text-right font-mono">${inr(total)}</td></tr>`)}
+    </section>
+    <section>${h("Pin connections")}
+      ${table([{ t: "Component" }, { t: "Pin" }, { t: "Connects to" }], p.pins.map((x) => [x.comp, x.pin, x.arduino]))}
+    </section>
+    <section>${h("Working principle")}<p class="text-sm leading-relaxed text-mute">${esc(p.principle)}</p></section>
+    <section>
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-semibold">Arduino code</h3>
+        <button id="copyBtn" type="button" class="text-sm border border-pcb text-pcb rounded-md px-3 py-1.5 font-semibold hover:bg-pcb hover:text-on">Copy Code</button>
+      </div>
+      <pre class="rounded-md overflow-x-auto p-4 text-[13px] leading-relaxed font-mono text-slate-200" style="background:var(--code)"><code>${highlight(p.code)}</code></pre>
+    </section>`;
+  $("pmBody").scrollTop = 0;
+  $("projectModal").showModal();
+}
+$("pmBody").addEventListener("click", async (e) => {
+  const btn = e.target.closest("#copyBtn");
+  if (!btn || !currentProject) return;
+  const text = currentProject.code;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (err) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e2) {}
+    ta.remove();
+  }
+  btn.textContent = ok ? "Copied!" : "Copy failed";
+  setTimeout(() => { btn.textContent = "Copy Code"; }, 1800);
+});
+
+/* ---- Modals: close button + backdrop click ---- */
+document.querySelectorAll("dialog").forEach((d) => {
+  d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+  d.addEventListener("close", () => { document.body.style.overflow = ""; });
+  d.addEventListener("toggle", () => { document.body.style.overflow = d.open ? "hidden" : ""; });
+});
+
+/* ---- Submit idea (Web3Forms) ---- */
+$("openSubmit").addEventListener("click", () => openSubmitModal());
+$("ideaForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const status = $("formStatus"), btn = $("formBtn");
+  const setStatus = (msg, good) => { status.textContent = msg; status.style.color = good ? "var(--pcb)" : "#D0463B"; };
+  if (WEB3FORMS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY") {
+    setStatus("Form not connected yet: add your Web3Forms access key in the script.", false);
+    return;
+  }
+  const fd = new FormData(e.target);
+  fd.append("access_key", WEB3FORMS_KEY);
+  btn.disabled = true; btn.textContent = "Sending...";
+  setStatus("", true);
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: fd });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      setStatus("Thanks! Your idea has been sent.", true);
+      e.target.reset();
+      setTimeout(() => { $("submitModal").close(); status.textContent = ""; }, 2000);
+    } else {
+      setStatus(data.message || "Something went wrong. Please try again.", false);
+    }
+  } catch (err) {
+    setStatus("Network error. Check your connection and try again.", false);
+  } finally {
+    btn.disabled = false; btn.textContent = "Send Idea";
+  }
+});
+
+/* ---- Local storage helper ---- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let saved = store.get("hub-saved", []);
+let user = store.get("hub-user", null);
+
+/* ---- Category dropdown in the submit form (built from CATEGORIES) ---- */
+CATEGORIES.filter((c) => c !== "All" && c !== "Saved").forEach((c) => {
+  const o = document.createElement("option");
+  o.textContent = c;
+  document.querySelector('#ideaForm select[name="category"]').appendChild(o);
+});
+
+/* ---- Saved projects ---- */
+function toggleSaved(id) {
+  saved = saved.includes(id) ? saved.filter((x) => x !== id) : saved.concat(id);
+  store.set("hub-saved", saved);
+  renderPills(); renderCards(); updateUserUI();
+}
+
+/* ---- Hamburger menu ---- */
+const menuBtn = $("menuBtn"), menuPanel = $("menuPanel");
+function setMenu(open) { menuPanel.classList.toggle("hidden", !open); menuBtn.setAttribute("aria-expanded", String(open)); }
+menuBtn.addEventListener("click", (e) => { e.stopPropagation(); setMenu(menuPanel.classList.contains("hidden")); });
+document.addEventListener("click", (e) => { if (!menuPanel.contains(e.target)) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+menuPanel.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-menu]");
+  if (!b) return;
+  setMenu(false);
+  const a = b.dataset.menu;
+  if (a === "auth") { user ? logout() : openLogin(); }
+  else if (a === "profile") openProfile();
+  else if (a === "saved") {
+    activeCat = "Saved"; renderPills(); renderCards();
+    window.scrollTo({ top: $("grid").getBoundingClientRect().top + window.scrollY - 140, behavior: "smooth" });
+  }
+  else if (a === "submit") openSubmitModal();
+});
+
+/* ---- Login / profile (front-end demo, stored only in this browser) ---- */
+function updateUserUI() {
+  $("menuUser").textContent = user ? user.name : "Guest";
+  $("menuSub").textContent = user ? user.email : "Not logged in";
+  $("menuAuth").textContent = user ? "Logout" : "Login";
+  $("menuSaved").textContent = saved.length ? "(" + saved.length + ")" : "";
+}
+function openLogin() { $("loginForm").reset(); $("loginModal").showModal(); }
+function logout() { user = null; store.set("hub-user", null); updateUserUI(); if ($("profileModal").open) $("profileModal").close(); }
+function openProfile() {
+  if (!user) { openLogin(); return; }
+  $("pfName").textContent = user.name;
+  $("pfEmail").textContent = user.email;
+  $("pfJoined").textContent = user.joined;
+  const titles = saved.map((id) => projects.find((p) => p.id === id)).filter(Boolean).map((p) => p.title);
+  $("pfSaved").innerHTML = titles.length ? titles.map((t) => "<li>" + esc(t) + "</li>").join("") : '<li class="list-none -ml-5 text-mute">None yet</li>';
+  $("profileModal").showModal();
+}
+$("loginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  user = { name: fd.get("name").trim(), email: fd.get("email").trim(), joined: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) };
+  store.set("hub-user", user);
+  updateUserUI();
+  $("loginModal").close();
+});
+$("pfLogout").addEventListener("click", logout);
+
+/* ---- Open the submit modal (prefills name/email when logged in) ---- */
+function openSubmitModal() {
+  $("formStatus").textContent = "";
+  const f = $("ideaForm");
+  if (user) {
+    if (!f.elements["name"].value) f.elements["name"].value = user.name;
+    if (!f.elements["email"].value) f.elements["email"].value = user.email;
+  }
+  $("submitModal").showModal();
+}
+
+/* ---- Footer contact + social links ---- */
+$("ftEmail").textContent = CONTACT.email;
+$("ftEmail").href = "mailto:" + CONTACT.email;
+const SOCIAL_ICONS = {
+  youtube: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+  instagram: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`,
+  facebook: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>`,
+  github: `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`
+};
+
+$("ftSocial").innerHTML = [["instagram", "Instagram"], ["facebook", "Facebook"], ["youtube", "YouTube"], ["github", "GitHub"]]
+  .filter(([k]) => CONTACT[k])
+  .map(([k, label]) => `<a href="${esc(CONTACT[k])}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-line rounded-md px-3 py-1.5 hover:border-pcb hover:text-pcb transition">${SOCIAL_ICONS[k]}<span>${label}</span></a>`)
+  .join("");
+updateUserUI();
+renderPills();
+renderCards();
+</script>
+</body>
+</html>
