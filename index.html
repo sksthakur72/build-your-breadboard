@@ -72,6 +72,12 @@
           <button type="button" data-menu="profile" class="w-full text-left px-4 py-2.5 hover:bg-bg">My Profile</button>
           <button type="button" data-menu="saved" class="w-full text-left px-4 py-2.5 hover:bg-bg flex justify-between"><span>♥ Saved Projects</span><span id="menuSaved" class="font-mono text-mute"></span></button>
           <button type="button" data-menu="submit" class="w-full text-left px-4 py-2.5 hover:bg-bg">💡 Submit Your Project Idea</button>
+          <button type="button" onclick="openResistorModal()" class="w-full text-left px-4 py-2.5 hover:bg-bg flex items-center gap-2">
+  <span>🎨</span> Resistor Color Calculator
+</button>
+<button type="button" onclick="openStoreModal()" class="w-full text-left px-4 py-2.5 hover:bg-bg flex items-center gap-2 text-pcb font-medium">
+  <span>🛒</span> Buy Components & Kits
+</button>
         </nav>
       </div>
     </div>
@@ -242,16 +248,26 @@ const projects = [
     difficulty: "Beginner",
     rating: 4.8,
     description: "An LM35 reads room temperature and the Arduino Uno ramps a 12V DC fan up or down with PWM.",
-    image: "",
+    image: "automatic_room_temperature_controller.png",
     bom: [
-      { item: "Arduino Uno R3", qty: 1, price: 550 },
-      { item: "LM35 temperature sensor", qty: 1, price: 90 },
-      { item: "12V DC fan", qty: 1, price: 150 },
-      { item: "TIP122 NPN Darlington transistor", qty: 1, price: 25 },
-      { item: "1N4007 diode (flyback)", qty: 1, price: 3 },
-      { item: "1kΩ resistor", qty: 1, price: 2 },
-      { item: "12V 1A DC adapter", qty: 1, price: 200 },
-      { item: "Breadboard + jumper wires", qty: 1, price: 120 }
+      { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/product/arduino-uno-r3/" },
+      { item: "LM35 Temperature Sensor", qty: 1, price: 90, buyLink: "https://robu.in/product/lm35-temperature-sensor/" },
+      { item: "L298N Motor Driver Module", qty: 1, price: 130, buyLink: "https://robu.in/product/l298n-motor-driver-module/" },
+      { item: "16x2 LCD Display with I2C Module", qty: 1, price: 180, buyLink: "https://robu.in/product/16x2-lcd-display-with-i2c-interface/" },
+      { item: "12V DC Fan", qty: 1, price: 150, buyLink: "https://robu.in/" },
+      { item: "12V 1A DC Power Adapter", qty: 1, price: 200, buyLink: "https://robu.in/" },
+      { item: "Breadboard + Jumper Wires", qty: 1, price: 120, buyLink: "https://robu.in/" }
+    ],
+    pins: [
+      { comp: "LM35", pin: "Vout", arduino: "A0" },
+      { comp: "LM35", pin: "+Vs / GND", arduino: "5V / GND" },
+      { comp: "L298N", pin: "ENA (PWM Speed)", arduino: "D3 (PWM)" },
+      { comp: "L298N", pin: "IN1", arduino: "D5" },
+      { comp: "L298N", pin: "IN2", arduino: "D11" },
+      { comp: "L298N", pin: "12V / GND / 5V", arduino: "12V Supply + Common GND + Arduino 5V" },
+      { comp: "L298N", pin: "OUT1 / OUT2", arduino: "12V DC Fan (+ / -)" },
+      { comp: "16x2 I2C LCD", pin: "SDA / SCL", arduino: "A4 (SDA) / A5 (SCL)" },
+      { comp: "16x2 I2C LCD", pin: "VCC / GND", arduino: "5V / GND" }
     ],
     pins: [
       { comp: "LM35", pin: "Vout", arduino: "A0" },
@@ -261,45 +277,117 @@ const projects = [
       { comp: "TIP122", pin: "Collector", arduino: "Fan negative wire" },
       { comp: "1N4007", pin: "Across fan", arduino: "Cathode to +12V, anode to collector" }
     ],
-    principle: "The LM35 outputs 10 mV per °C. The Arduino's 10-bit ADC converts this to a number, the code averages 10 samples to cut noise, and converts it to °C. Below 26°C the fan is off. Between 26°C and 40°C the PWM duty on D9 rises from about 30% to 100%. The TIP122 switches the fan's 12V current, and the diode absorbs the voltage spike when the fan's coil switches off.",
-    code: `// Automatic Room Temperature Controller Fan
-const int SENSOR_PIN = A0;
-const int FAN_PIN = 9;          // PWM pin to TIP122 base via 1k
+    altCircuit: {
+  title: "",
+  note: "",
+  image: ""
+},
+simulationUrl: "",
+vivaPdfUrl: "",
+pptUrl: "",
+principle: "The LM35 outputs 10 mV per °C. Arduino averages 20 samples on A0, displays the live temperature and fan speed level (OFF, LOW, MED, MAX) on the 16x2 I2C LCD, and controls the 12V DC fan via L298N PWM (ENA on D3) using hysteresis thresholds at 22°C, 28°C, and 35°C.",    code: `// Automatic Room Temperature Controller Fan
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
 
-const float TEMP_MIN = 26.0;    // fan starts here
-const float TEMP_MAX = 40.0;    // full speed here
+LiquidCrystal_I2C lcd(0x27, 16, 2);   // 0x27 na chale to 0x3F try karo
 
-float readTemperature() {
+const int LM35_PIN = A0;
+const int ENA = 3;
+const int IN1 = 5;
+const int IN2 = 11;
+
+// Temperature limits
+const float T_LOW  = 22.0;   // isse upar low speed
+const float T_MED  = 28.0;   // isse upar medium speed
+const float T_HIGH = 35.0;   // isse upar max speed
+const float HYST   = 1.0;    // fan baar-baar on/off na ho, isliye 1 C ka gap
+
+// Speed (0 to 255), fan na chale to LOW_SPEED badha dena
+const int LOW_SPEED = 130;
+const int MED_SPEED = 190;
+const int MAX_SPEED = 255;
+
+int level = 0;   // 0 = off, 1 = low, 2 = medium, 3 = max
+
+float readTemp() {
   long sum = 0;
-  for (int i = 0; i < 10; i++) {
-    sum += analogRead(SENSOR_PIN);
+  for (int i = 0; i < 20; i++) {
+    sum += analogRead(LM35_PIN);
     delay(5);
   }
-  float volts = (sum / 10.0) * 5.0 / 1023.0;
-  return volts * 100.0;         // LM35: 10 mV per degree C
+  float v = (sum / 20.0) * 5.0 / 1023.0;
+  return v * 100.0;
+}
+
+void fanRun(int speed) {
+  digitalWrite(ENA, HIGH);
+  digitalWrite(IN2, LOW);
+  if (speed <= 0) {
+    digitalWrite(IN1, LOW);
+  } else if (speed >= 255) {
+    digitalWrite(IN1, HIGH);
+  } else {
+    analogWrite(IN1, speed);
+  }
 }
 
 void setup() {
-  pinMode(FAN_PIN, OUTPUT);
   Serial.begin(9600);
+  pinMode(ENA, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  digitalWrite(ENA, HIGH);
+
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("Fan test...");
+
+  fanRun(255);          // startup test 1.5 second
+  delay(1500);
+  fanRun(0);
+  lcd.clear();
 }
 
 void loop() {
-  float t = readTemperature();
-  int speed = 0;
+  float t = readTemp();
 
-  if (t >= TEMP_MIN) {
-    speed = map((long)(t * 10), (long)(TEMP_MIN * 10), (long)(TEMP_MAX * 10), 80, 255);
-    speed = constrain(speed, 80, 255);
+  if (t >= T_HIGH || (level == 3 && t >= T_HIGH - HYST)) {
+    level = 3;
+  } else if (t >= T_MED || (level >= 2 && t >= T_MED - HYST)) {
+    level = 2;
+  } else if (t >= T_LOW || (level >= 1 && t >= T_LOW - HYST)) {
+    level = 1;
+  } else {
+    level = 0;
   }
-  analogWrite(FAN_PIN, speed);
+
+  int speed = 0;
+  const char* name = "OFF";
+  if (level == 1) { speed = LOW_SPEED; name = "LOW"; }
+  if (level == 2) { speed = MED_SPEED; name = "MED"; }
+  if (level == 3) { speed = MAX_SPEED; name = "MAX"; }
+
+  fanRun(speed);
+
+  lcd.setCursor(0, 0);
+  lcd.print("Temp: ");
+  lcd.print(t, 1);
+  lcd.print(" C   ");
+
+  lcd.setCursor(0, 1);
+  lcd.print("Fan: ");
+  lcd.print(name);
+  lcd.print("      ");
 
   Serial.print("Temp: ");
-  Serial.print(t);
-  Serial.print(" C  PWM: ");
-  Serial.println(speed);
+  Serial.print(t, 1);
+  Serial.print(" C  Fan: ");
+  Serial.println(name);
+
   delay(500);
-}`
+}
+  `,
   },
   {
     id: "smart-dustbin",
@@ -308,10 +396,10 @@ void loop() {
     difficulty: "Beginner",
     rating: 4.6,
     description: "Wave your hand and the lid opens by itself. An HC-SR04 and servo make a touch-free bin.",
-    image: "",
+    image: "automatic_dustbin_circuit_diagram.png",
     bom: [
-      { item: "Arduino Uno R3", qty: 1, price: 550 },
-      { item: "HC-SR04 ultrasonic sensor", qty: 1, price: 80 },
+      { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/product/arduino-uno-r3/" },
+      { item: "HC-SR04 ultrasonic sensor", qty: 1, price: 80, buyLink: "https://robu.in/product/hc-sr04-ultrasonic-sensor/" },
       { item: "SG90 micro servo", qty: 1, price: 130 },
       { item: "Jumper wires (M-M / M-F)", qty: 1, price: 60 },
       { item: "Small dustbin / cardboard box", qty: 1, price: 100 },
@@ -326,49 +414,68 @@ void loop() {
     ],
     principle: "The HC-SR04 sends a 40 kHz ultrasonic burst and times the echo. Distance = (echo time × 0.034) / 2 cm. When something comes within 20 cm, the servo turns the lid arm to 90° (open). The lid stays open for 3 seconds after the hand leaves, then returns to 0° (closed).",
     code: `// Smart Ultrasonic Dustbin
+// Smart Dustbin - HC-SR04 ultrasonic sensor + SG90 servo
+// Connections:
+//   HC-SR04: VCC -> 5V, Trig -> D2, Echo -> D3, GND -> GND
+//   Servo  : VCC -> 5V, Signal -> D9, GND -> GND
+
 #include <Servo.h>
 
-const int TRIG = 9;
-const int ECHO = 10;
-const int SERVO_PIN = 6;
-const int OPEN_DIST_CM = 20;
-const unsigned long HOLD_MS = 3000;
+const int trigPin = 2;
+const int echoPin = 3;
+const int servoPin = 9;
 
-Servo lid;
-unsigned long lastSeen = 0;
-bool isOpen = false;
+const int detectDistance = 20;        // cm - isse kam distance par lid khulega
+const unsigned long closeDelay = 3000; // ms - hatne ke baad lid kitni der baad band ho
+const int openAngle = 90;
+const int closedAngle = 0;
+
+Servo lidServo;
+bool lidOpen = false;
+unsigned long lastDetected = 0;
 
 long readDistanceCm() {
-  digitalWrite(TRIG, LOW);
+  digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
-  digitalWrite(TRIG, HIGH);
+  digitalWrite(trigPin, HIGH);        // 10 us ka trigger pulse
   delayMicroseconds(10);
-  digitalWrite(TRIG, LOW);
-  long us = pulseIn(ECHO, HIGH, 30000);   // timeout 30 ms
-  if (us == 0) return 999;                // nothing detected
-  return us * 0.034 / 2;
+  digitalWrite(trigPin, LOW);
+
+  long duration = pulseIn(echoPin, HIGH, 30000); // timeout 30 ms
+  if (duration == 0) return 999;      // koi echo nahi mila
+  return duration * 0.034 / 2;        // distance in cm
 }
 
 void setup() {
-  pinMode(TRIG, OUTPUT);
-  pinMode(ECHO, INPUT);
-  lid.attach(SERVO_PIN);
-  lid.write(0);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  lidServo.attach(servoPin);
+  lidServo.write(closedAngle);        // shuru mein lid band
   Serial.begin(9600);
 }
 
 void loop() {
-  long d = readDistanceCm();
+  long distance = readDistanceCm();
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
 
-  if (d < OPEN_DIST_CM) {
-    lastSeen = millis();
-    if (!isOpen) { lid.write(90); isOpen = true; }
+  if (distance > 0 && distance < detectDistance) {
+    lastDetected = millis();
+    if (!lidOpen) {
+      lidServo.write(openAngle);      // lid kholo
+      lidOpen = true;
+    }
   }
-  if (isOpen && millis() - lastSeen > HOLD_MS) {
-    lid.write(0);
-    isOpen = false;
+
+  // koi nahi hai aur closeDelay beet gaya to lid band karo
+  if (lidOpen && (millis() - lastDetected > closeDelay)) {
+    lidServo.write(closedAngle);
+    lidOpen = false;
   }
-  delay(60);
+
+  delay(100);
+}
 }`
   },
   {
@@ -378,7 +485,7 @@ void loop() {
     difficulty: "Intermediate",
     rating: 4.7,
     description: "Build a real half-wave rectifier and let the Arduino plot Vout, peak and average on the Serial Plotter.",
-    image: "",
+    image: "Half-Wave Rectifier Simulator.png",
     bom: [
       { item: "Arduino Uno R3", qty: 1, price: 550 },
       { item: "9V-0-9V step-down transformer (500mA)", qty: 1, price: 180 },
@@ -485,25 +592,24 @@ function renderCards() {
     : activeCat === "Saved" ? "Nothing saved yet. Tap the ♡ on a project card to keep it here."
     : "No " + activeCat + " projects yet. Be the first to submit one!";
   $("grid").innerHTML = list.map((p) => `
-    <article class="flex flex-col bg-card border border-line rounded-lg p-5 hover:border-pcb transition-colors">
+    <article onclick="openProjectDetail('${esc(p.id)}')" class="cursor-pointer flex flex-col bg-card border border-line rounded-lg p-5 hover:border-pcb transition-colors">
       <div class="flex items-center justify-between">
         ${badge(p.difficulty)}
         <span class="flex items-center gap-3">
           <span class="font-mono text-sm" title="Rating"><span class="text-cu">★</span> ${p.rating.toFixed(1)}/5</span>
-          <button type="button" data-save="${esc(p.id)}" aria-pressed="${saved.includes(p.id)}" aria-label="Save project" class="text-xl leading-none ${saved.includes(p.id) ? "text-red-500" : "text-mute hover:text-red-500"}">${saved.includes(p.id) ? "♥" : "♡"}</button>
+          <button type="button" onclick="event.stopPropagation()" data-save="${esc(p.id)}" aria-pressed="${saved.includes(p.id)}" aria-label="Save project" class="text-xl leading-none ${saved.includes(p.id) ? "text-red-500" : "text-mute hover:text-red-500"}">${saved.includes(p.id) ? "♥" : "♡"}
         </span>
       </div>
       <h3 class="mt-3 text-lg font-semibold leading-snug">${esc(p.title)}</h3>
       <p class="mt-2 text-sm text-mute flex-1">${esc(p.description)}</p>
       <div class="mt-3 flex flex-wrap gap-1.5">${p.categories.map((c) => `<span class="text-xs text-mute border border-line rounded px-2 py-0.5">${esc(c)}</span>`).join("")}</div>
-      <button type="button" data-open="${esc(p.id)}" class="mt-4 w-full border border-pcb text-pcb font-semibold rounded-md py-2 hover:bg-pcb hover:text-on transition-colors">View Circuit &amp; Code</button>
+      <button type="button" class="mt-4 w-full border border-pcb text-pcb font-semibold rounded-md py-2 hover:bg-pcb hover:text-on transition-colors">View Circuit &amp; Code</button>
     </article>`).join("");
 }
 $("grid").addEventListener("click", (e) => {
   const sv = e.target.closest("button[data-save]");
   if (sv) { toggleSaved(sv.dataset.save); return; }
-  const b = e.target.closest("button[data-open]");
-  if (b) openProject(b.dataset.open);
+
 });
 
 /* ---- Arduino syntax highlighting (tokenize raw text, escape per token) ---- */
@@ -725,5 +831,356 @@ updateUserUI();
 renderPills();
 renderCards();
 </script>
+<!-- Resistor Color Code Calculator Modal -->
+<div id="resistorModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-card border border-line rounded-xl max-w-md w-full p-5 shadow-2xl">
+    <div class="flex justify-between items-center border-b border-line pb-3">
+      <h3 class="font-bold text-base">🎨 4-Band Resistor Color Calculator</h3>
+      <button type="button" onclick="document.getElementById('resistorModal').classList.add('hidden')" class="text-mute hover:text-white text-lg">✕</button>
+    </div>
+
+    <!-- Visual Resistor Preview -->
+    <div class="my-4 flex items-center justify-center">
+      <div class="h-1 w-10 bg-gray-400"></div>
+      <div class="h-10 w-48 bg-[#e6c79c] rounded-lg flex items-center justify-around px-4 border border-amber-700/40">
+        <span id="visBand1" class="w-3 h-full bg-amber-900"></span>
+        <span id="visBand2" class="w-3 h-full bg-black"></span>
+        <span id="visBand3" class="w-3 h-full bg-red-600"></span>
+        <span id="visBand4" class="w-3 h-full bg-yellow-500 ml-3"></span>
+      </div>
+      <div class="h-1 w-10 bg-gray-400"></div>
+    </div>
+
+    <!-- Band Selectors -->
+    <div class="grid grid-cols-2 gap-3 text-xs">
+      <div>
+        <label class="text-mute block mb-1">1st Band (Digit 1)</label>
+        <select id="band1" onchange="calcResistor()" class="w-full bg-bg border border-line rounded p-2">
+          <option value="1" data-color="#78350f">Brown (1)</option>
+          <option value="2" data-color="#dc2626">Red (2)</option>
+          <option value="3" data-color="#ea580c">Orange (3)</option>
+          <option value="4" data-color="#eab308">Yellow (4)</option>
+          <option value="5" data-color="#16a34a">Green (5)</option>
+          <option value="6" data-color="#2563eb">Blue (6)</option>
+          <option value="7" data-color="#9333ea">Violet (7)</option>
+          <option value="8" data-color="#52525b">Grey (8)</option>
+          <option value="9" data-color="#ffffff">White (9)</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-mute block mb-1">2nd Band (Digit 2)</label>
+        <select id="band2" onchange="calcResistor()" class="w-full bg-bg border border-line rounded p-2">
+          <option value="0" data-color="#000000">Black (0)</option>
+          <option value="1" data-color="#78350f">Brown (1)</option>
+          <option value="2" data-color="#dc2626">Red (2)</option>
+          <option value="3" data-color="#ea580c">Orange (3)</option>
+          <option value="4" data-color="#eab308">Yellow (4)</option>
+          <option value="5" data-color="#16a34a">Green (5)</option>
+          <option value="6" data-color="#2563eb">Blue (6)</option>
+          <option value="7" data-color="#9333ea">Violet (7)</option>
+          <option value="8" data-color="#52525b">Grey (8)</option>
+          <option value="9" data-color="#ffffff">White (9)</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-mute block mb-1">3rd Band (Multiplier)</label>
+        <select id="band3" onchange="calcResistor()" class="w-full bg-bg border border-line rounded p-2">
+          <option value="1" data-color="#000000">Black (×1Ω)</option>
+          <option value="10" data-color="#78350f">Brown (×10Ω)</option>
+          <option value="100" data-color="#dc2626" selected>Red (×100Ω)</option>
+          <option value="1000" data-color="#ea580c">Orange (×1kΩ)</option>
+          <option value="10000" data-color="#eab308">Yellow (×10kΩ)</option>
+          <option value="100000" data-color="#16a34a">Green (×100kΩ)</option>
+          <option value="1000000" data-color="#2563eb">Blue (×1MΩ)</option>
+          <option value="0.1" data-color="#d4af37">Gold (×0.1Ω)</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-mute block mb-1">4th Band (Tolerance)</label>
+        <select id="band4" onchange="calcResistor()" class="w-full bg-bg border border-line rounded p-2">
+          <option value="±5%" data-color="#d4af37" selected>Gold (±5%)</option>
+          <option value="±10%" data-color="#c0c0c0">Silver (±10%)</option>
+          <option value="±1%" data-color="#78350f">Brown (±1%)</option>
+          <option value="±2%" data-color="#dc2626">Red (±2%)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Output Box -->
+    <div class="mt-4 p-3 rounded-lg bg-bg border border-line text-center">
+      <p class="text-xs text-mute">Calculated Resistance Value</p>
+      <p id="resistorResult" class="text-xl font-bold text-pcb mt-0.5">1 kΩ ±5%</p>
+    </div>
+
+    <!-- Direct Buy Resistor Box CTA -->
+    <div class="mt-3 flex items-center justify-between text-xs bg-bg/60 p-2.5 rounded-lg border border-line">
+      <span>Is value ka resistor chahiye?</span>
+      <a href="https://robu.in/product-category/electronic-components/resistors/" target="_blank" class="px-3 py-1.5 rounded bg-pcb text-black font-semibold">
+        Buy Resistor Kit 🛒
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Buy Products / E-Commerce Component Store Modal -->
+<div id="storeModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-card border border-line rounded-xl max-w-lg w-full p-5 shadow-2xl max-h-[85vh] overflow-y-auto">
+    <div class="flex justify-between items-center border-b border-line pb-3">
+      <div>
+        <h3 class="font-bold text-base">🛒 Verified Electronics Store</h3>
+        <p class="text-xs text-mute">Tested components & kits — direct trusted links</p>
+      </div>
+      <button type="button" onclick="document.getElementById('storeModal').classList.add('hidden')" class="text-mute hover:text-white text-lg">✕</button>
+    </div>
+
+    <!-- Yahan apne e-commerce / Amazon / Robu / Meesho links update karein -->
+    <div class="mt-4 space-y-3 text-sm">
+      <div class="p-3 border border-line rounded-lg flex items-center justify-between gap-3">
+        <div>
+          <p class="font-semibold">Arduino Uno R3 + USB Cable</p>
+          <p class="text-xs text-mute">ATmega328P DIP/SMD • Beginner Essential (~₹450)</p>
+        </div>
+        <a href="https://robu.in/product/arduino-uno-r3/" target="_blank" class="shrink-0 px-3 py-1.5 rounded bg-pcb text-black font-semibold text-xs">Buy Now ↗</a>
+      </div>
+
+      <div class="p-3 border border-line rounded-lg flex items-center justify-between gap-3">
+        <div>
+          <p class="font-semibold">830-Point Breadboard + 65 Jumper Wires</p>
+          <p class="text-xs text-mute">Male-Male, Male-Female & Female-Female combo (~₹180)</p>
+        </div>
+        <a href="https://robu.in/" target="_blank" class="shrink-0 px-3 py-1.5 rounded bg-pcb text-black font-semibold text-xs">Buy Now ↗</a>
+      </div>
+
+      <div class="p-3 border border-line rounded-lg flex items-center justify-between gap-3">
+        <div>
+          <p class="font-semibold">600-Pcs Resistor Assortment Kit (10Ω to 1MΩ)</p>
+          <p class="text-xs text-mute">1/4W Metal Film • Har college lab ke liye best (~₹150)</p>
+        </div>
+        <a href="https://robu.in/" target="_blank" class="shrink-0 px-3 py-1.5 rounded bg-pcb text-black font-semibold text-xs">Buy Now ↗</a>
+      </div>
+
+      <div class="p-3 border border-line rounded-lg flex items-center justify-between gap-3">
+        <div>
+          <p class="font-semibold">Sensors & Motor Driver Combo (LM35, IR, L298N, 16x2 I2C)</p>
+          <p class="text-xs text-mute">Smart Dustbin & Temp Fan projects ke liye (~₹420)</p>
+        </div>
+        <a href="https://robu.in/" target="_blank" class="shrink-0 px-3 py-1.5 rounded bg-pcb text-black font-semibold text-xs">Buy Now ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Resistor Color Code Calculator Modal -->
+<script>
+  function openResistorModal() {
+    document.getElementById('menuPanel')?.classList.add('hidden');
+    document.getElementById('resistorModal').classList.remove('hidden');
+    calcResistor();
+  }
+
+  function openStoreModal() {
+    document.getElementById('menuPanel')?.classList.add('hidden');
+    document.getElementById('storeModal').classList.remove('hidden');
+  }
+
+  function calcResistor() {
+    const b1 = document.getElementById('band1');
+    const b2 = document.getElementById('band2');
+    const b3 = document.getElementById('band3');
+    const b4 = document.getElementById('band4');
+
+    document.getElementById('visBand1').style.backgroundColor = b1.selectedOptions[0].dataset.color;
+    document.getElementById('visBand2').style.backgroundColor = b2.selectedOptions[0].dataset.color;
+    document.getElementById('visBand3').style.backgroundColor = b3.selectedOptions[0].dataset.color;
+    document.getElementById('visBand4').style.backgroundColor = b4.selectedOptions[0].dataset.color;
+
+    const base = parseInt(b1.value + b2.value);
+    const mult = parseFloat(b3.value);
+    const ohms = base * mult;
+
+    let formatted = ohms + " Ω";
+    if (ohms >= 1000000) formatted = (ohms / 1000000) + " MΩ";
+    else if (ohms >= 1000) formatted = (ohms / 1000) + " kΩ";
+
+    document.getElementById('resistorResult').textContent = `${formatted} ${b4.value}`;
+  }
+</script>
+<!-- Universal Project Details Modal -->
+<div id="projectDetailModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+  <div class="bg-card border border-line rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+    
+    <!-- Header -->
+    <div class="flex items-start justify-between gap-4 border-b border-line pb-4">
+      <div>
+        <div id="pdBadges" class="flex flex-wrap items-center gap-2 text-xs mb-1"></div>
+        <h2 id="pdTitle" class="text-xl sm:text-2xl font-bold"></h2>
+      </div>
+      <button type="button" onclick="closeProjectDetail()" class="text-mute hover:text-white text-xl px-2">✕</button>
+    </div>
+
+    <!-- Description -->
+    <p id="pdDesc" class="text-sm text-mute mt-3 leading-relaxed"></p>
+
+    <!-- 1. Circuit Diagram Image -->
+    <div id="pdImgWrap" class="hidden mt-4 border border-line rounded-xl overflow-hidden bg-bg">
+      <img id="pdImage" src="" alt="Circuit Diagram" class="w-full max-h-80 object-contain mx-auto">
+    </div>
+
+    <!-- 2. Bill of Materials (BOM) + Buy Links -->
+    <div class="mt-6">
+      <h3 class="font-bold text-base mb-2">📦 Bill of Materials (Components & Buy Links)</h3>
+      <div class="overflow-x-auto border border-line rounded-xl">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-bg border-b border-line text-mute text-xs uppercase">
+            <tr>
+              <th class="px-3 py-2.5">Component</th>
+              <th class="px-3 py-2.5">Qty</th>
+              <th class="px-3 py-2.5">Est. Price</th>
+              <th class="px-3 py-2.5 text-right">Buy Link</th>
+            </tr>
+          </thead>
+          <tbody id="pdBomBody" class="divide-y divide-line"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. Source Code -->
+    <div class="mt-6">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-bold text-base">💻 Source Code</h3>
+        <button type="button" onclick="copyPdCode()" id="pdCopyBtn" class="px-3 py-1 rounded-md bg-bg border border-line text-xs hover:border-pcb">
+          Copy Code
+        </button>
+      </div>
+      <pre class="bg-bg border border-line rounded-xl p-4 text-xs overflow-x-auto leading-relaxed"><code id="pdCode"></code></pre>
+    </div>
+
+    <!-- 4. Alternative Circuit (If Available) -->
+    <div id="pdAltBox" class="hidden mt-6 p-4 border border-line rounded-xl bg-bg/50">
+      <h3 class="font-bold text-sm text-amber-400">🔄 Alternative Circuit Option</h3>
+      <p id="pdAltTitle" class="font-semibold text-sm mt-1"></p>
+      <p id="pdAltNote" class="text-xs text-mute mt-1 leading-relaxed"></p>
+      <img id="pdAltImg" src="" alt="Alternative Circuit" class="hidden mt-3 max-h-60 rounded-lg border border-line object-contain">
+    </div>
+
+    <!-- 5. Blank-Ready Slots: Simulation + Viva PDF + Presentation PPT -->
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      
+      <!-- Simulation Slot -->
+      <div class="p-3.5 border border-line rounded-xl bg-bg/60 flex flex-col justify-between">
+        <div>
+          <p class="font-semibold text-sm">🖥️ Live Simulation</p>
+          <p class="text-xs text-mute mt-1">Test circuit online (Wokwi / Tinkercad)</p>
+        </div>
+        <div id="pdSimSlot" class="mt-3"></div>
+      </div>
+
+      <!-- Viva Questions PDF Slot -->
+      <div class="p-3.5 border border-line rounded-xl bg-bg/60 flex flex-col justify-between">
+        <div>
+          <p class="font-semibold text-sm">🎓 Viva Questions (PDF)</p>
+          <p class="text-xs text-mute mt-1">Lab exam Q&A & working principle PDF</p>
+        </div>
+        <div id="pdVivaSlot" class="mt-3"></div>
+      </div>
+
+      <!-- Presentation PPT Slot -->
+      <div class="p-3.5 border border-line rounded-xl bg-bg/60 flex flex-col justify-between">
+        <div>
+          <p class="font-semibold text-sm">📊 Presentation PPT</p>
+          <p class="text-xs text-mute mt-1">Project slides & block diagram file</p>
+        </div>
+        <div id="pdPptSlot" class="mt-3"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function openProjectDetail(projectId) {
+    const p = projects.find(item => String(item.id) === String(projectId));
+    if (!p) return;
+
+    // Badges (Difficulty + Categories)
+    const cats = (p.categories || []).map(c => `<span class="px-2.5 py-0.5 rounded-full bg-pcb/15 text-pcb font-medium">${esc(c)}</span>`).join('');
+    document.getElementById('pdBadges').innerHTML = `${badge(p.difficulty || "DIY")} ${cats}`;
+    document.getElementById('pdTitle').textContent = p.title;
+    document.getElementById('pdDesc').textContent = p.description;
+
+    // Circuit Image
+    const imgWrap = document.getElementById('pdImgWrap');
+    const imgEl = document.getElementById('pdImage');
+    if (p.image && p.image.trim() !== "") {
+      imgEl.src = p.image;
+      imgWrap.classList.remove('hidden');
+    } else {
+      imgWrap.classList.add('hidden');
+    }
+
+    // BOM Table (supports both b.item and b.name)
+    const bomBody = document.getElementById('pdBomBody');
+    bomBody.innerHTML = (p.bom || []).map(b => `
+      <tr>
+        <td class="px-3 py-2 font-medium">${esc(b.item || b.name || "")}</td>
+        <td class="px-3 py-2 text-mute">${esc(b.qty || "1")}</td>
+        <td class="px-3 py-2 text-mute">${esc(b.price || "—")}</td>
+        <td class="px-3 py-2 text-right">
+          ${b.buyLink && b.buyLink.trim() !== ""
+            ? `<a href="${esc(b.buyLink)}" target="_blank" rel="noopener" class="inline-block px-2.5 py-1 rounded bg-pcb text-black font-semibold text-xs hover:opacity-90">Buy ↗</a>`
+            : `<span class="text-xs text-mute">—</span>`
+          }
+        </td>
+      </tr>
+    `).join('');
+
+    // Code
+    document.getElementById('pdCode').textContent = p.code || "// Code coming soon";
+
+    // Alternative Circuit
+    const altBox = document.getElementById('pdAltBox');
+    if (p.altCircuit && p.altCircuit.title && p.altCircuit.title.trim() !== "") {
+      document.getElementById('pdAltTitle').textContent = p.altCircuit.title;
+      document.getElementById('pdAltNote').textContent = p.altCircuit.note || "";
+      const altImg = document.getElementById('pdAltImg');
+      if (p.altCircuit.image && p.altCircuit.image.trim() !== "") {
+        altImg.src = p.altCircuit.image;
+        altImg.classList.remove('hidden');
+      } else {
+        altImg.classList.add('hidden');
+      }
+      altBox.classList.remove('hidden');
+    } else {
+      altBox.classList.add('hidden');
+    }
+
+    // Blank-Ready Resource Slots
+    const renderSlot = (url, activeLabel) => {
+      if (url && url.trim() !== "") {
+        return `<a href="${esc(url)}" target="_blank" rel="noopener" class="block w-full text-center px-3 py-2 rounded-lg bg-pcb text-black font-bold text-xs hover:opacity-90">${activeLabel} ↗</a>`;
+      }
+      return `<span class="block w-full text-center px-3 py-2 rounded-lg border border-dashed border-line text-mute text-xs">Link Coming Soon</span>`;
+    };
+
+    document.getElementById('pdSimSlot').innerHTML = renderSlot(p.simulationUrl, "Open Simulation");
+    document.getElementById('pdVivaSlot').innerHTML = renderSlot(p.vivaPdfUrl, "Download Viva PDF");
+    document.getElementById('pdPptSlot').innerHTML = renderSlot(p.pptUrl, "Download PPT");
+
+    document.getElementById('projectDetailModal').classList.remove('hidden');
+  }
+
+  function closeProjectDetail() {
+    document.getElementById('projectDetailModal').classList.add('hidden');
+  }
+
+  function copyPdCode() {
+    const codeText = document.getElementById('pdCode').textContent;
+    navigator.clipboard.writeText(codeText);
+    const btn = document.getElementById('pdCopyBtn');
+    btn.textContent = "Copied! ✓";
+    setTimeout(() => btn.textContent = "Copy Code", 2000);
+  }
+</script>
+
 </body>
 </html>
