@@ -276,7 +276,7 @@ const projects = [
     difficulty: "Beginner",
     rating: 4.8,
     description: "An LM35 reads room temperature and the Arduino Uno ramps a 12V DC fan up or down with PWM.",
-    image: "automatic_room_temperature_controller.png",
+    image: "images/automatic_room_temperature_controller.png",
     bom: [
       { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/product/arduino-uno-r3/" },
       { item: "LM35 Temperature Sensor", qty: 1, price: 90, buyLink: "https://robu.in/product/lm35-temperature-sensor/" },
@@ -424,7 +424,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Detects LPG gas or smoke concentration using an MQ-2 sensor, displays live PPM/status on a 16x2 I2C LCD, triggers buzzer and LED alerts, and automatically turns ON an exhaust fan via a 5V relay.",
-      image: "lpg_gas_detector.png",
+      image: "images/lpg_gas_detector.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/product/arduino-uno-r3/" },
         { item: "MQ-2 Gas & Smoke Sensor Module", qty: 1, price: 110, buyLink: "https://robu.in/product/mq2-gas-smoke-sensor-module/" },
@@ -565,7 +565,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Scans 13.56 MHz RFID cards/tags via MFRC522, verifies UID authorization, displays student/user access status on a 16x2 I2C LCD, unlocks a door latch using an SG90 servo motor, and logs attendance over Serial.",
-      image: "rfid_door_lock.png",
+      image: "images/rfid_door_lock.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/product/arduino-uno-r3/" },
         { item: "MFRC522 RFID Reader Module + Tags", qty: 1, price: 140, buyLink: "https://robu.in/product/mifare-rc522-rfid-card-reader-module/" },
@@ -705,7 +705,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.7,
       description: "A microcontroller-free sound-operated toggle switch using an electret microphone, BC547 preamplifier, NE555 monostable pulse shaper, and CD4017 decade counter to turn an AC appliance ON and OFF with a clap.",
-      image: "clap_switch_circuit.png",
+      image: "images/clap_switch_circuit.png",
       bom: [
         { item: "NE555 Timer IC + 8-Pin Socket", qty: 1, price: 20, buyLink: "https://robu.in/" },
         { item: "CD4017 Decade Counter IC + 16-Pin Socket", qty: 1, price: 25, buyLink: "https://robu.in/" },
@@ -815,7 +815,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Tracks people or objects entering and exiting a room using two directional IR obstacle sensors, calculates net occupancy in real time, and displays live Entry/Exit counts on a 16x2 I2C LCD.",
-      image: "visitor_counter_circuit.png",
+      image: "images/visitor_counter_circuit.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/product/arduino-uno-r3/" },
         { item: "IR Obstacle Avoidance Sensor Modules", qty: 2, price: 90, buyLink: "https://robu.in/product/ir-infrared-obstacle-avoidance-sensor-module/" },
@@ -926,7 +926,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Monitors soil moisture level in real time using a capacitive soil sensor, displays moisture percentage and pump status on a 16x2 I2C LCD, and automatically switches a 5V submersible water pump via a relay when the soil becomes dry.",
-      image: "soil_moisture_watering.png",
+      image: "images/soil_moisture_watering.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/product/arduino-uno-r3/" },
         { item: "Capacitive Soil Moisture Sensor v1.2 / v2.0", qty: 1, price: 85, buyLink: "https://robu.in/product/capacitive-soil-moisture-sensor-v1-2/" },
@@ -1080,7 +1080,7 @@ void loop() {
     difficulty: "Beginner",
     rating: 4.6,
     description: "Wave your hand and the lid opens by itself. An HC-SR04 and servo make a touch-free bin.",
-    image: "automatic_dustbin_circuit_diagram.png",
+    image: "images/automatic_dustbin_circuit_diagram.png",
     bom: [
       { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/product/arduino-uno-r3/" },
       { item: "HC-SR04 ultrasonic sensor", qty: 1, price: 80, buyLink: "https://robu.in/product/hc-sr04-ultrasonic-sensor/" },
@@ -1169,7 +1169,7 @@ void loop() {
     difficulty: "Intermediate",
     rating: 4.7,
     description: "Build a real half-wave rectifier and let the Arduino plot Vout, peak and average on the Serial Plotter.",
-    image: "Half-Wave Rectifier Simulator.png",
+    image: "images/Half-Wave Rectifier Simulator.png",
     bom: [
       { item: "Arduino Uno R3", qty: 1, price: 550 },
       { item: "9V-0-9V step-down transformer (500mA)", qty: 1, price: 180 },
@@ -1225,7 +1225,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Tracks the brightest sunlight position in real time using Left and Right LDR voltage dividers, rotates a solar panel via an SG90/MG995 servo motor for maximum energy harvest, and displays live sensor readings and panel angle on a 16x2 I2C LCD.",
-      image: "solar_tracker_circuit.png",
+      image: "images/solar_tracker_circuit.png",
       bom: [
         { "item": "Arduino Uno R3", "qty": 1, "price": 550, "buyLink": "https://robu.in/product/arduino-uno-r3/" },
         { "item": "LDR Light Dependent Resistors (5mm)", "qty": 2, "price": 20, "buyLink": "https://robu.in/" },
@@ -1329,7 +1329,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Monitors AC mains voltage continuously via a step-down transformer, bridge rectifier, and voltage divider; automatically disconnects the AC load through a 5V relay whenever supply voltage falls below 180V or rises above 245V.",
-      image: "voltage_protection_circuit.png",
+      image: "images/voltage_protection_circuit.png",
       bom: [
         { "item": "Arduino Uno R3", "qty": 1, "price": 550, "buyLink": "https://robu.in/product/arduino-uno-r3/" },
         { "item": "230V to 12V AC Step-Down Transformer (500mA)", "qty": 1, "price": 130, "buyLink": "https://robu.in/" },
@@ -1458,7 +1458,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Saves electrical energy on highways by keeping 12V LED street lights OFF during daylight, dimming them to 30% PWM brightness at night, and boosting each zone to 100% brightness only when IR sensors detect passing vehicles.",
-      image: "smart_street_light_circuit.png",
+      image: "images/smart_street_light_circuit.png",
       bom: [
         { "item": "Arduino Uno R3", "qty": 1, "price": 550, "buyLink": "https://robu.in/product/arduino-uno-r3/" },
         { "item": "LDR Sensor + 10kΩ Resistor", "qty": 1, "price": 15, "buyLink": "https://robu.in/" },
@@ -1553,7 +1553,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.7,
       description: "Demonstrates resonant inductive power transmission across an air gap without physical wires using a 2N2222A high-frequency transistor oscillator, a center-tapped copper transmitter coil, and an inductive receiver coil with a diode rectifier driving an LED load.",
-      image: "wireless_power_transfer_circuit.png",
+      image: "images/wireless_power_transfer_circuit.png",
       bom: [
         { "item": "2N2222A (or TIP31C) NPN Transistor", "qty": 1, "price": 15, "buyLink": "https://robu.in/" },
         { "item": "Enamelled Copper Winding Wire (24–26 AWG, 5 meters)", "qty": 1, "price": 60, "buyLink": "https://robu.in/" },
@@ -1607,7 +1607,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Monitors primary Mains Grid and secondary Inverter/Generator availability, automatically transfers the connected AC load to backup power within about half a second of a grid outage, and restores Mains supply after it has been stable for 5 seconds.",
-      image: "automatic_ats_circuit.png",
+      image: "images/automatic_ats_circuit.png",
       bom: [
         { "item": "Arduino Uno R3", "qty": 1, "price": 550, "buyLink": "https://robu.in/product/arduino-uno-r3/" },
         { "item": "5V 1-Channel Relay Module (SPDT Changeover)", "qty": 1, "price": 65, "buyLink": "https://robu.in/product/5v-1-channel-relay-module/" },
@@ -1740,7 +1740,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Assists visually impaired users by measuring front obstacle distance via an HC-SR04 ultrasonic sensor and detecting puddles/water ahead with a rain sensor, giving proportional buzzer beeps and haptic vibration alerts.",
-      image: "smart_blind_stick_circuit.png",
+      image: "images/smart_blind_stick_circuit.png",
       bom: [
         { item: "Arduino Uno / Nano R3", qty: 1, price: 450, buyLink: "https://robu.in/" },
         { item: "HC-SR04 Ultrasonic Distance Sensor", qty: 1, price: 80, buyLink: "https://robu.in/" },
@@ -1813,7 +1813,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.9,
       description: "Controls up to four household AC appliances wirelessly from a smartphone over UART Bluetooth using an HC-05 module and a 4-channel 5V opto-isolated relay board.",
-      image: "bluetooth_home_automation_circuit.png",
+      image: "images/bluetooth_home_automation_circuit.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/" },
         { item: "HC-05 Bluetooth Transceiver Module", qty: 1, price: 240, buyLink: "https://robu.in/" },
@@ -1882,7 +1882,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Autonomous wheeled robot that tracks a black path on a white surface using Left and Right IR reflectance sensors and differential PWM motor steering via an L298N dual H-bridge driver.",
-      image: "line_follower_robot_circuit.png",
+      image: "images/line_follower_robot_circuit.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/" },
         { item: "L298N Dual H-Bridge Motor Driver Module", qty: 1, price: 150, buyLink: "https://robu.in/" },
@@ -1952,7 +1952,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.8,
       description: "Electronic combination lock using a 4x4 matrix membrane keypad, 16x2 I2C LCD feedback, SG90 servo deadbolt actuator, and intrusion alarm after three consecutive wrong PIN attempts.",
-      image: "keypad_door_lock_circuit.png",
+      image: "images/keypad_door_lock_circuit.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/" },
         { item: "4x4 Matrix Membrane Keypad", qty: 1, price: 95, buyLink: "https://robu.in/" },
@@ -2059,7 +2059,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Non-invasive fingertip photoplethysmography (PPG) monitor using a MAX30102 optical pulse oximeter sensor and a 0.96-inch I2C OLED screen to display real-time heart rate (BPM) and blood oxygen saturation (SpO2%).",
-      image: "pulse_spo2_monitor_circuit.png",
+      image: "images/pulse_spo2_monitor_circuit.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/" },
         { item: "MAX30102 Pulse Oximeter & Heart-Rate Sensor", qty: 1, price: 220, buyLink: "https://robu.in/" },
@@ -2202,7 +2202,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.7,
       description: "A microcontroller-free multi-tone electronic organ built with an NE555 astable oscillator and a resistor ladder where pressing each tactile key generates a distinct musical pitch through an 8-ohm speaker.",
-      image: "ne555_piano_circuit.png",
+      image: "images/ne555_piano_circuit.png",
       bom: [
         { item: "NE555 Timer IC + 8-Pin Socket", qty: 1, price: 20, buyLink: "https://robu.in/" },
         { item: "Tactile Push-Button Switches", qty: 7, price: 25, buyLink: "https://robu.in/" },
@@ -2238,7 +2238,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Automates overhead water tank refilling using Low/High level probes and safeguards the water pump against dry-run burnout by verifying sump water availability before energizing the relay.",
-      image: "water_level_controller_circuit.png",
+      image: "images/water_level_controller_circuit.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/" },
         { item: "5V Single-Channel Relay Module", qty: 1, price: 65, buyLink: "https://robu.in/" },
@@ -2328,7 +2328,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Samples isolated voltage and current sensor waveforms to calculate RMS values, real power, and energy on a 16x2 I2C LCD. Sensor calibration is required before readings are enabled.",
-      image: "digital_energy_meter_circuit.png",
+      image: "images/digital_energy_meter_circuit.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/" },
         { item: "Isolated current sensor with conditioned 0-5V output", qty: 1, price: 135, buyLink: "https://robu.in/" },
@@ -2449,7 +2449,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Monitors distribution transformer winding/oil temperature via an LM35 sensor and load current via an ACS712 sensor—activating forced cooling fans at 45°C and tripping the load relay at critical thermal or overcurrent limits.",
-      image: "transformer_protection_circuit.png",
+      image: "images/transformer_protection_circuit.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/" },
         { item: "LM35 Precision Temperature Sensor", qty: 1, price: 65, buyLink: "https://robu.in/" },
@@ -2558,7 +2558,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Monitors 12V battery terminal voltage via a precision resistor divider and automatically disconnects the charging relay at 13.8V full charge while resuming charging when voltage drops below 12.2V.",
-      image: "smart_battery_charger_circuit.png",
+      image: "images/smart_battery_charger_circuit.png",
       images: [
         "smart_battery_charger_circuit.png",
         "smart_battery_charger_circuit2.png"
@@ -2657,7 +2657,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Measures the phase angle lag between AC voltage and inductive load current using zero-crossing detectors and switches shunt AC capacitor stages via relays to restore Power Factor close to unity (0.95+).",
-      image: "apfc_panel_circuit.png",
+      image: "images/apfc_panel_circuit.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/" },
         { item: "4N35 / PC817 Optocouplers (Zero-Crossing)", qty: 2, price: 40, buyLink: "https://robu.in/" },
@@ -2801,7 +2801,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Pinpoints the exact kilometer distance of an underground line-to-ground cable fault using a precision series resistor ladder (2 km per section) and voltage-divider ADC measurement displayed on a 16x2 I2C LCD.",
-      image: "cable_fault_locator_circuit.png",
+      image: "images/cable_fault_locator_circuit.png",
       bom: [
         { item: "Arduino Uno R3", qty: 1, price: 550, buyLink: "https://robu.in/" },
         { item: "1kΩ 1% Precision Resistors (Cable Section Ladder)", qty: 5, price: 15, buyLink: "https://robu.in/" },
@@ -2877,7 +2877,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Samples AC voltage and current waveforms on ESP32 12-bit ADC channels using isolated ZMPT101B and SCT-013-030 sensors to calculate live Wattage and display it on an I2C OLED and local Wi-Fi web dashboard.",
-      image: "esp32_smart_energy_monitor_circuit.png",
+      image: "images/esp32_smart_energy_monitor_circuit.png",
       bom: [
         { item: "ESP32 DevKit V1 (30-Pin)", qty: 1, price: 420, buyLink: "https://robu.in/" },
         { item: "SCT-013-030 Non-Invasive CT Sensor", qty: 1, price: 320, buyLink: "https://robu.in/" },
@@ -2948,7 +2948,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.8,
       description: "Wireless electronic door lock controlled over ESP32 Bluetooth Serial (SPP), driving a 12V solenoid deadbolt via an opto-isolated relay with 1N4007 flyback protection.",
-      image: "esp32_ble_smart_door_lock_circuit.png",
+      image: "images/esp32_ble_smart_door_lock_circuit.png",
       bom: [
         { item: "ESP32 DevKit V1 (30-Pin)", qty: 1, price: 420, buyLink: "https://robu.in/" },
         { item: "12V DC Solenoid Door Lock", qty: 1, price: 380, buyLink: "https://robu.in/" },
@@ -3002,7 +3002,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.9,
       description: "Monitors indoor CO2/VOC air quality, temperature, and humidity using MQ-135 (with a safe 3.3V resistor divider) and DHT22, showing live AQI status on an OLED display with buzzer alerts.",
-      image: "esp32_aqi_station_circuit.png",
+      image: "images/esp32_aqi_station_circuit.png",
       bom: [
         { item: "ESP32 DevKit V1 (30-Pin)", qty: 1, price: 420, buyLink: "https://robu.in/" },
         { item: "MQ-135 Air Quality Sensor Module", qty: 1, price: 130, buyLink: "https://robu.in/" },
@@ -3063,7 +3063,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Corrosion-resistant capacitive soil moisture monitor powered by ESP32 that automatically waters plants via a 5V relay and submersible pump with hysteresis control.",
-      image: "esp32_smart_plant_irrigation_circuit.png",
+      image: "images/esp32_smart_plant_irrigation_circuit.png",
       bom: [
         { item: "ESP32 DevKit V1 (30-Pin)", qty: 1, price: 420, buyLink: "https://robu.in/" },
         { item: "Capacitive Soil Moisture Sensor v1.2", qty: 1, price: 95, buyLink: "https://robu.in/" },
@@ -3115,7 +3115,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.8,
       description: "Non-contact waterproof JSN-SR04T ultrasonic water tank monitor that displays live tank percentage on a Wi-Fi web page and automates pump cut-off.",
-      image: "esp32_ultrasonic_tank_level_circuit.png",
+      image: "images/esp32_ultrasonic_tank_level_circuit.png",
       bom: [
         { item: "ESP32 DevKit V1 (30-Pin)", qty: 1, price: 420, buyLink: "https://robu.in/" },
         { item: "JSN-SR04T Waterproof Ultrasonic Sensor", qty: 1, price: 290, buyLink: "https://robu.in/" },
@@ -3179,7 +3179,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Contactless student attendance system using an MFRC522 13.56MHz RFID reader and ESP32 that logs unique card UIDs directly to a live Wi-Fi web page.",
-      image: "esp32_rfid_attendance_circuit.png",
+      image: "images/esp32_rfid_attendance_circuit.png",
       bom: [
         { item: "ESP32 DevKit V1 (30-Pin)", qty: 1, price: 420, buyLink: "https://robu.in/" },
         { item: "MFRC522 RFID Reader + Keychain Tags", qty: 1, price: 140, buyLink: "https://robu.in/" },
@@ -3238,7 +3238,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.8,
       description: "Wearable elderly safety device using an MPU6050 6-axis accelerometer to detect sudden impact (>2.5g) and trigger an audible SOS buzzer with a manual cancel button.",
-      image: "esp32_fall_detector_circuit.png",
+      image: "images/esp32_fall_detector_circuit.png",
       bom: [
         { item: "ESP32 DevKit V1 (30-Pin)", qty: 1, price: 420, buyLink: "https://robu.in/" },
         { item: "MPU6050 6-Axis Accel/Gyro Module", qty: 1, price: 145, buyLink: "https://robu.in/" },
@@ -3295,7 +3295,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Addressable WS2812B NeoPixel ambient desk lamp controlled wirelessly from any phone or laptop browser via an ESP32 web interface.",
-      image: "esp32_wifi_rgb_lamp_circuit.png",
+      image: "images/esp32_wifi_rgb_lamp_circuit.png",
       bom: [
         { item: "ESP32 DevKit V1 (30-Pin)", qty: 1, price: 420, buyLink: "https://robu.in/" },
         { item: "WS2812B NeoPixel RGB Strip (16 LEDs)", qty: 1, price: 190, buyLink: "https://robu.in/" },
@@ -3351,7 +3351,7 @@ void loop() { server.handleClient(); }`,
       difficulty: "Intermediate",
       rating: 4.9,
       description: "High-side DC solar panel monitor using an INA219 I2C current/voltage sensor and OLED display to track real-time solar voltage, current, and Wattage.",
-      image: "esp32_solar_telemetry_circuit.png",
+      image: "images/esp32_solar_telemetry_circuit.png",
       bom: [
         { item: "ESP32 DevKit V1 (30-Pin)", qty: 1, price: 420, buyLink: "https://robu.in/" },
         { item: "INA219 High-Side DC Current/Voltage Sensor", qty: 1, price: 185, buyLink: "https://robu.in/" },
@@ -3402,7 +3402,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Tracks 3 parking bays in real time using IR obstacle sensors, controls an SG90 entry barrier servo, and broadcasts free slot counts over an ESP32 web dashboard.",
-      image: "esp32_smart_parking_circuit.png",
+      image: "images/esp32_smart_parking_circuit.png",
       bom: [
         { item: "ESP32 DevKit V1 (30-Pin)", qty: 1, price: 420, buyLink: "https://robu.in/" },
         { item: "IR Obstacle Sensor Modules", qty: 3, price: 120, buyLink: "https://robu.in/" },
@@ -3457,7 +3457,7 @@ void loop() { server.handleClient(); }`,
       difficulty: "Beginner",
       rating: 4.8,
       description: "Pocket-sized digital distance meter built with Arduino Nano, HC-SR04 ultrasonic sensor, OLED readout in cm/inches, and a measurement HOLD button.",
-      image: "nano_digital_tape_circuit.png",
+      image: "images/nano_digital_tape_circuit.png",
       bom: [
         { item: "Arduino Nano R3 (ATmega328P)", qty: 1, price: 380, buyLink: "https://robu.in/" },
         { item: "HC-SR04 Ultrasonic Distance Sensor", qty: 1, price: 80, buyLink: "https://robu.in/" },
@@ -3518,7 +3518,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.9,
       description: "Contactless forehead and surface IR thermometer using an MLX90614 sensor, dual °C/°F OLED readout, and automatic fever buzzer alert above 37.8°C.",
-      image: "nano_ir_thermometer_circuit.png",
+      image: "images/nano_ir_thermometer_circuit.png",
       bom: [
         { item: "Arduino Nano R3 (ATmega328P)", qty: 1, price: 380, buyLink: "https://robu.in/" },
         { item: "MLX90614 GY-906 IR Temp Sensor", qty: 1, price: 450, buyLink: "https://robu.in/" },
@@ -3571,7 +3571,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.8,
       description: "Precision dual-axis digital carpenter's level using an MPU6050 IMU sensor, live X/Y tilt angle OLED display, and a green LED indicator when perfectly flat.",
-      image: "nano_spirit_level_circuit.png",
+      image: "images/nano_spirit_level_circuit.png",
       bom: [
         { item: "Arduino Nano R3 (ATmega328P)", qty: 1, price: 380, buyLink: "https://robu.in/" },
         { item: "MPU6050 6-Axis IMU Module", qty: 1, price: 145, buyLink: "https://robu.in/" },
@@ -3626,7 +3626,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Glove-mounted wireless robot controller using an Arduino Nano, ADXL335 3-axis analog accelerometer, and nRF24L01 2.4GHz RF transceiver.",
-      image: "nano_gesture_tx_circuit.png",
+      image: "images/nano_gesture_tx_circuit.png",
       bom: [
         { item: "Arduino Nano R3 (ATmega328P)", qty: 1, price: 380, buyLink: "https://robu.in/" },
         { item: "ADXL335 3-Axis Analog Accelerometer", qty: 1, price: 160, buyLink: "https://robu.in/" },
@@ -3679,7 +3679,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.7,
       description: "Programmable countdown timer for DIY UV PCB exposure boxes with a 4-digit TM1637 display, relay cut-off, and completion buzzer.",
-      image: "nano_pcb_uv_timer_circuit.png",
+      image: "images/nano_pcb_uv_timer_circuit.png",
       bom: [
         { item: "Arduino Nano R3 (ATmega328P)", qty: 1, price: 380, buyLink: "https://robu.in/" },
         { item: "TM1637 4-Digit 7-Segment Display", qty: 1, price: 90, buyLink: "https://robu.in/" },
@@ -3744,7 +3744,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Instant Wi-Fi intruder alarm using a NodeMCU ESP8266 and HC-SR501 PIR motion sensor that pushes live HTTPS alerts to your Telegram mobile app.",
-      image: "esp8266_telegram_pir_circuit.png",
+      image: "images/esp8266_telegram_pir_circuit.png",
       bom: [
         { item: "NodeMCU ESP8266 (ESP-12E)", qty: 1, price: 260, buyLink: "https://robu.in/" },
         { item: "HC-SR501 PIR Motion Sensor", qty: 1, price: 85, buyLink: "https://robu.in/" },
@@ -3800,7 +3800,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Compact desktop weather monitor using NodeMCU ESP8266 and BMP280 barometric pressure sensor to display live temperature and atmospheric pressure in hPa.",
-      image: "esp8266_weather_station_circuit.png",
+      image: "images/esp8266_weather_station_circuit.png",
       bom: [
         { item: "NodeMCU ESP8266 (ESP-12E)", qty: 1, price: 260, buyLink: "https://robu.in/" },
         { item: "BMP280 Barometric Pressure Sensor", qty: 1, price: 120, buyLink: "https://robu.in/" },
@@ -3848,7 +3848,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Millisecond-accurate human reflex game built with Raspberry Pi Pico (RP2040), a 16x2 I2C LCD, LED cue, and tactile response button.",
-      image: "pico_reaction_tester_circuit.png",
+      image: "images/pico_reaction_tester_circuit.png",
       bom: [
         { item: "Raspberry Pi Pico (RP2040)", qty: 1, price: 360, buyLink: "https://robu.in/" },
         { item: "16x2 I2C LCD Display", qty: 1, price: 180, buyLink: "https://robu.in/" },
@@ -3901,7 +3901,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Plug-and-play programmable 4-key USB shortcut keyboard built with Raspberry Pi Pico's native USB HID support for instant VS Code commands.",
-      image: "pico_usb_macropad_circuit.png",
+      image: "images/pico_usb_macropad_circuit.png",
       bom: [
         { item: "Raspberry Pi Pico (RP2040)", qty: 1, price: 360, buyLink: "https://robu.in/" },
         { item: "Mechanical Key Switches", qty: 4, price: 120, buyLink: "https://robu.in/" },
@@ -3948,7 +3948,7 @@ void loop() {
       difficulty: "Advanced",
       rating: 4.9,
       description: "Pocket waveform visualizer leveraging the 72MHz ARM Cortex-M3 STM32F103C8T6 12-bit ADC to capture and plot live analog signals on an I2C OLED screen.",
-      image: "stm32_pocket_dso_circuit.png",
+      image: "images/stm32_pocket_dso_circuit.png",
       bom: [
         { item: "STM32F103C8T6 Blue Pill Board", qty: 1, price: 280, buyLink: "https://robu.in/" },
         { item: "0.96-inch I2C OLED Display", qty: 1, price: 210, buyLink: "https://robu.in/" },
@@ -3997,7 +3997,7 @@ void loop() {
       difficulty: "Advanced",
       rating: 4.9,
       description: "Closed-loop motor speed controller using an STM32 Blue Pill, LM393 IR optical encoder, and IRFZ44N MOSFET to maintain constant RPM under changing loads.",
-      image: "stm32_pid_tachometer_circuit.png",
+      image: "images/stm32_pid_tachometer_circuit.png",
       bom: [
         { item: "STM32F103C8T6 Blue Pill Board", qty: 1, price: 280, buyLink: "https://robu.in/" },
         { item: "LM393 IR Slot Optocoupler Speed Sensor", qty: 1, price: 65, buyLink: "https://robu.in/" },
@@ -4048,7 +4048,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.7,
       description: "Tiny 8-pin microcontroller dusk-to-dawn LED candle that senses darkness via an LDR and creates realistic flame flicker using randomized dual-channel PWM.",
-      image: "attiny85_candle_lamp_circuit.png",
+      image: "images/attiny85_candle_lamp_circuit.png",
       bom: [
         { item: "ATtiny85 8-Pin DIP Microcontroller", qty: 1, price: 135, buyLink: "https://robu.in/" },
         { item: "LDR Photoresistor + 10kΩ Resistor", qty: 1, price: 15, buyLink: "https://robu.in/" },
@@ -4093,7 +4093,7 @@ void loop() {
       difficulty: "Beginner",
       rating: 4.8,
       description: "Prevents USB power banks from auto-shutting down when powering low-current microcontroller projects by drawing a brief 100mA load pulse every 8 seconds.",
-      image: "attiny85_keepalive_circuit.png",
+      image: "images/attiny85_keepalive_circuit.png",
       bom: [
         { item: "ATtiny85 8-Pin DIP Microcontroller", qty: 1, price: 135, buyLink: "https://robu.in/" },
         { item: "2N2222 NPN Transistor + 1kΩ Resistor", qty: 1, price: 15, buyLink: "https://robu.in/" },
@@ -4129,7 +4129,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Manages 4 independent plant irrigation zones simultaneously using Arduino Mega 2560, four soil moisture sensors, a DHT22 climate sensor, a 4-channel relay, and a 20x4 I2C LCD.",
-      image: "mega2560_greenhouse_circuit.png",
+      image: "images/mega2560_greenhouse_circuit.png",
       bom: [
         { item: "Arduino Mega 2560 R3", qty: 1, price: 1150, buyLink: "https://robu.in/" },
         { item: "Soil Moisture Sensors", qty: 4, price: 360, buyLink: "https://robu.in/" },
@@ -4185,7 +4185,7 @@ void loop() {
       difficulty: "Intermediate",
       rating: 4.9,
       description: "Compact Wi-Fi security camera built with an AI-Thinker ESP32-CAM (OV2640) and PIR motion sensor that serves live JPEG snapshots over a local web server.",
-      image: "esp32_cam_surveillance_circuit.png",
+      image: "images/esp32_cam_surveillance_circuit.png",
       bom: [
         { item: "ESP32-CAM (OV2640) + MB Programmer", qty: 1, price: 580, buyLink: "https://robu.in/" },
         { item: "HC-SR501 PIR Motion Sensor", qty: 1, price: 85, buyLink: "https://robu.in/" },
@@ -4253,10 +4253,3474 @@ void loop() { server.handleClient(); }`,
       vivaPdfUrl: "",
       pptUrl: ""
     },
+  {
+    id: "cnc-mini-plotter",
+    title: "Arduino Uno CNC Mini Plotter (28BYJ-48)",
+    categories: ["Arduino", "Stepper", "CNC"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "Two 28BYJ-48 steppers move a pen in X/Y while a micro servo lifts it; send simple step coordinates over USB serial.",
+    image: "images/cnc-mini-plotter.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "28BYJ-48 5V Stepper Motor", qty: 2, price: 120 },
+      { item: "ULN2003 Driver Board", qty: 2, price: 45 },
+      { item: "SG90 Micro Servo", qty: 1, price: 100 },
+      { item: "5V 2A Regulated Supply", qty: 1, price: 180 },
+      { item: "Plotter frame, pen holder and linkages", qty: 1, price: 350 },
+      { item: "Breadboard and jumper wires", qty: 1, price: 120 }
+    ],
+    pins: [
+      { comp: "X-axis ULN2003", pin: "IN1-IN4", arduino: "D2, D3, D4, D5" },
+      { comp: "Y-axis ULN2003", pin: "IN1-IN4", arduino: "D6, D7, D8, D10" },
+      { comp: "SG90 servo", pin: "Signal / VCC / GND", arduino: "D9 / external 5V / common GND" },
+      { comp: "Stepper driver boards", pin: "VCC / GND", arduino: "External regulated 5V / common GND" },
+      { comp: "USB serial", pin: "Commands", arduino: "Send G x y (steps), P1 (pen down), P0 (pen up)" }
+    ],
+    principle: "The Uno interprets simple serial G x y step coordinates and advances both geared stepper motors in small interpolated increments. P1/P0 moves the pen servo down or up. This is a small educational plotter protocol, not full G-code or a machine-safety controller.",
+    code: `// Arduino Uno mini plotter: serial commands G x y, P1, and P0.
+#include <Stepper.h>
+#include <Servo.h>
+
+const int STEPS_PER_REV = 2048;
+Stepper xMotor(STEPS_PER_REV, 2, 4, 3, 5);
+Stepper yMotor(STEPS_PER_REV, 6, 8, 7, 10);
+Servo pen;
+long xPosition = 0, yPosition = 0;
+
+void moveTo(long xTarget, long yTarget) {
+xTarget = constrain(xTarget, -1500, 1500);
+yTarget = constrain(yTarget, -1500, 1500);
+long dx = xTarget - xPosition, dy = yTarget - yPosition;
+long steps = max(labs(dx), labs(dy));
+if (steps == 0) return;
+long xError = 0, yError = 0;
+int xDir = dx < 0 ? -1 : 1, yDir = dy < 0 ? -1 : 1;
+for (long i = 0; i < steps; i++) {
+  xError += labs(dx);
+  yError += labs(dy);
+  if (xError >= steps) { xMotor.step(xDir); xPosition += xDir; xError -= steps; }
+  if (yError >= steps) { yMotor.step(yDir); yPosition += yDir; yError -= steps; }
+}
+}
+
+void setup() {
+Serial.begin(115200);
+xMotor.setSpeed(8);
+yMotor.setSpeed(8);
+pen.attach(9);
+pen.write(35);  // Pen lifted
+Serial.println(F("Ready: G x y (steps), P1 down, P0 up"));
+}
+
+void loop() {
+if (!Serial.available()) return;
+String line = Serial.readStringUntil('\\n');
+line.trim();
+if (line == "P1") pen.write(75);
+else if (line == "P0") pen.write(35);
+else if (line.startsWith("G ")) {
+  long x, y;
+  if (sscanf(line.c_str(), "G %ld %ld", &x, &y) == 2) moveTo(x, y);
+  else Serial.println(F("Use: G x y"));
+}
+Serial.print(F("Position ")); Serial.print(xPosition);
+Serial.print(','); Serial.println(yPosition);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "ultrasonic-radar-scanner",
+    title: "Ultrasonic Radar Scanner with Processing UI",
+    categories: ["Arduino", "Sensors", "Radar"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "An HC-SR04 sweeps on a servo and streams angle,distance CSV over USB for a live Processing radar display.",
+    image: "images/ultrasonic-radar-scanner.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "HC-SR04 Ultrasonic Sensor", qty: 1, price: 65 },
+      { item: "SG90 Micro Servo", qty: 1, price: 100 },
+      { item: "5V 1A USB power supply", qty: 1, price: 120 },
+      { item: "Breadboard, jumper wires and sensor bracket", qty: 1, price: 180 }
+    ],
+    pins: [
+      { comp: "HC-SR04", pin: "TRIG / ECHO", arduino: "D10 / D11" },
+      { comp: "HC-SR04", pin: "VCC / GND", arduino: "5V / GND" },
+      { comp: "SG90 servo", pin: "Signal / VCC / GND", arduino: "D9 / 5V / GND" },
+      { comp: "Processing UI", pin: "USB serial", arduino: "Select Uno port at 115200 baud; reads angle,distance lines" }
+    ],
+    principle: "A servo sweeps the sensor from 15° to 165°. Each measurement is printed as angle,distance in centimetres, allowing a Processing sketch to draw a sweep and detected range. The serial stream remains plain CSV for easy plotting.",
+    code: `// HC-SR04 servo radar: serial output is angle,distance_cm.
+#include <Servo.h>
+
+const byte TRIG_PIN = 10, ECHO_PIN = 11, SERVO_PIN = 9;
+Servo scanner;
+int angle = 15, direction = 1;
+
+float measureCm() {
+digitalWrite(TRIG_PIN, LOW);
+delayMicroseconds(3);
+digitalWrite(TRIG_PIN, HIGH);
+delayMicroseconds(10);
+digitalWrite(TRIG_PIN, LOW);
+unsigned long duration = pulseIn(ECHO_PIN, HIGH, 25000UL);
+if (duration == 0) return -1.0;
+return duration * 0.0343f / 2.0f;
+}
+
+void setup() {
+pinMode(TRIG_PIN, OUTPUT);
+pinMode(ECHO_PIN, INPUT);
+scanner.attach(SERVO_PIN);
+Serial.begin(115200);
+}
+
+void loop() {
+scanner.write(angle);
+delay(35);  // Let the servo settle before taking a reading.
+float distance = measureCm();
+Serial.print(angle);
+Serial.print(',');
+if (distance < 0) Serial.println(-1);
+else Serial.println(distance, 1);
+angle += direction;
+if (angle >= 165 || angle <= 15) direction = -direction;
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "oled-dino-game",
+    title: "OLED Dino Runner Game Console",
+    categories: ["Arduino Nano", "Games", "OLED"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A Nano, 128×64 SSD1306 OLED and one button make a pocket runner with jumping, obstacles and a restart screen.",
+    image: "images/oled-dino-game.png",
+    bom: [
+      { item: "Arduino Nano", qty: 1, price: 350 },
+      { item: "0.96-inch SSD1306 I2C OLED", qty: 1, price: 180 },
+      { item: "Tactile push button", qty: 1, price: 5 },
+      { item: "Breadboard and jumper wires", qty: 1, price: 100 },
+      { item: "USB cable and 5V supply", qty: 1, price: 150 }
+    ],
+    pins: [
+      { comp: "SSD1306 OLED", pin: "SDA / SCL", arduino: "A4 / A5 (Nano I2C)" },
+      { comp: "SSD1306 OLED", pin: "VCC / GND", arduino: "3.3V or 5V as supported by module / GND" },
+      { comp: "Jump button", pin: "One side / other side", arduino: "D2 / GND (INPUT_PULLUP)" }
+    ],
+    principle: "The Nano redraws the player, ground and cactus obstacle on the SSD1306 display. A button press produces a jump; collision ends the run, and another press restarts. Install Adafruit GFX and Adafruit SSD1306 libraries and set the I2C address to match the display.",
+    code: `// OLED Dino runner. Libraries: Adafruit_GFX and Adafruit_SSD1306.
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+Adafruit_SSD1306 display(128, 64, &Wire, -1);
+const byte BUTTON_PIN = 2;
+int dinoY = 44, velocity = 0, obstacleX = 128, score = 0;
+bool running = true;
+unsigned long lastFrame = 0;
+
+void setup() {
+pinMode(BUTTON_PIN, INPUT_PULLUP);
+if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) while (true) {}
+display.clearDisplay();
+display.display();
+}
+
+void loop() {
+if (millis() - lastFrame < 35) return;
+lastFrame = millis();
+bool pressed = digitalRead(BUTTON_PIN) == LOW;
+if (!running) {
+  if (pressed) {
+    running = true; score = 0; obstacleX = 128; dinoY = 44; velocity = 0;
+  }
+  display.clearDisplay();
+  display.setTextColor(SSD1306_WHITE);
+  display.setTextSize(2); display.setCursor(12, 18); display.print(F("GAME OVER"));
+  display.setTextSize(1); display.setCursor(15, 44); display.print(F("Press to restart"));
+  display.display();
+  return;
+}
+if (pressed && dinoY >= 44) velocity = -8;
+dinoY += velocity;
+if (dinoY < 44) velocity++;
+else { dinoY = 44; velocity = 0; }
+obstacleX -= 3;
+if (obstacleX < -8) { obstacleX = 128 + random(0, 50); score++; }
+if (obstacleX < 24 && obstacleX > 8 && dinoY > 30) running = false;
+
+display.clearDisplay();
+display.drawLine(0, 55, 127, 55, SSD1306_WHITE);
+display.fillRect(12, dinoY, 12, 11, SSD1306_WHITE);
+display.fillRect(obstacleX, 43, 7, 12, SSD1306_WHITE);
+display.setTextColor(SSD1306_WHITE); display.setTextSize(1);
+display.setCursor(92, 3); display.print(F("Score:")); display.print(score);
+display.display();
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "smart-medicine-reminder",
+    title: "Smart Medicine Pill Reminder Box (DS3231 RTC)",
+    categories: ["Arduino", "Automation", "Safety"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A DS3231 clock triggers audible and LED reminders at two configurable daily times; it reminds only and never dispenses medicine.",
+    image: "images/smart-medicine-reminder.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "DS3231 RTC module with battery", qty: 1, price: 140 },
+      { item: "5V active buzzer", qty: 1, price: 25 },
+      { item: "Red LED and 220Ω resistor", qty: 1, price: 5 },
+      { item: "Push button to acknowledge", qty: 1, price: 5 },
+      { item: "Breadboard and jumper wires", qty: 1, price: 100 }
+    ],
+    pins: [
+      { comp: "DS3231 RTC", pin: "SDA / SCL", arduino: "A4 / A5" },
+      { comp: "DS3231 RTC", pin: "VCC / GND", arduino: "5V / GND" },
+      { comp: "Active buzzer", pin: "+ / -", arduino: "D8 / GND" },
+      { comp: "LED", pin: "Anode through 220Ω / cathode", arduino: "D7 / GND" },
+      { comp: "Acknowledge button", pin: "One side / other side", arduino: "D2 / GND (INPUT_PULLUP)" }
+    ],
+    principle: "The DS3231 supplies date and time over I2C. At each configured minute, the Uno flashes an LED and beeps until acknowledged. The reminder is a prototype notification only; use a separately verified medication schedule and do not rely on this device for dosing or medical decisions.",
+    code: `// Daily reminder only; it does not dispense or identify medication.
+// Library: RTClib by Adafruit.
+#include <Wire.h>
+#include <RTClib.h>
+
+RTC_DS3231 rtc;
+const byte BUZZER_PIN = 8, LED_PIN = 7, ACK_PIN = 2;
+const byte reminderHours[] = {8, 20};
+const byte reminderMinutes[] = {0, 0};
+int lastTriggeredDay = -1, lastTriggeredHour = -1, lastTriggeredMinute = -1;
+bool alarmActive = false;
+unsigned long lastBeep = 0;
+bool buzzerOn = false;
+
+void setup() {
+pinMode(BUZZER_PIN, OUTPUT); pinMode(LED_PIN, OUTPUT);
+pinMode(ACK_PIN, INPUT_PULLUP);
+Wire.begin();
+if (!rtc.begin()) while (true) { digitalWrite(LED_PIN, !digitalRead(LED_PIN)); delay(250); }
+if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
+}
+
+void loop() {
+DateTime now = rtc.now();
+for (byte i = 0; i < sizeof(reminderHours); i++) {
+  bool due = now.hour() == reminderHours[i] && now.minute() == reminderMinutes[i];
+  bool already = lastTriggeredDay == now.day() && lastTriggeredHour == now.hour()
+                 && lastTriggeredMinute == now.minute();
+  if (due && !already) {
+    alarmActive = true;
+    lastTriggeredDay = now.day(); lastTriggeredHour = now.hour();
+    lastTriggeredMinute = now.minute();
+  }
+}
+if (digitalRead(ACK_PIN) == LOW) alarmActive = false;
+if (alarmActive && millis() - lastBeep >= 400) {
+  lastBeep = millis(); buzzerOn = !buzzerOn;
+  digitalWrite(BUZZER_PIN, buzzerOn); digitalWrite(LED_PIN, buzzerOn);
+}
+if (!alarmActive) {
+  digitalWrite(BUZZER_PIN, LOW); digitalWrite(LED_PIN, LOW); buzzerOn = false;
+}
+delay(20);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "laser-tripwire-alarm",
+    title: "Laser Security Tripwire Alarm (LDR + Buzzer)",
+    categories: ["Arduino", "Security", "Sensors"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A low-power visible laser and LDR divider detect a broken beam; an Arduino latches a buzzer until reset.",
+    image: "images/laser-tripwire-alarm.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "Low-power Class 2 laser module", qty: 1, price: 90 },
+      { item: "Photoresistor (LDR)", qty: 1, price: 10 },
+      { item: "10kΩ resistor", qty: 1, price: 2 },
+      { item: "Active buzzer", qty: 1, price: 25 },
+      { item: "Reset button, breadboard and wires", qty: 1, price: 110 }
+    ],
+    pins: [
+      { comp: "LDR divider", pin: "5V -> LDR -> junction -> 10kΩ -> GND", arduino: "Junction to A0 (ADC rises when illuminated)" },
+      { comp: "Laser module", pin: "VCC / GND", arduino: "Rated supply / common GND; point only at LDR" },
+      { comp: "Active buzzer", pin: "+ / -", arduino: "D8 / GND" },
+      { comp: "Reset button", pin: "One side / other side", arduino: "D2 / GND (INPUT_PULLUP)" }
+    ],
+    principle: "At startup the Uno averages the illuminated LDR reading as a baseline. A sustained drop means the beam is interrupted and latches the alarm. This is a tabletop demonstration, not a certified alarm; use only a low-power Class 2 visible module and never aim it at eyes, vehicles or aircraft.",
+    code: `// LDR beam-break demo. Divider ADC should rise when the beam is on the LDR.
+const byte LDR_PIN = A0, BUZZER_PIN = 8, RESET_PIN = 2;
+int baseline = 0;
+bool alarmLatched = false;
+unsigned long beamLostAt = 0;
+
+void setup() {
+pinMode(BUZZER_PIN, OUTPUT);
+pinMode(RESET_PIN, INPUT_PULLUP);
+Serial.begin(9600);
+long sum = 0;
+for (byte i = 0; i < 50; i++) { sum += analogRead(LDR_PIN); delay(20); }
+baseline = sum / 50;
+Serial.print(F("Beam baseline ADC: ")); Serial.println(baseline);
+}
+
+void loop() {
+int light = analogRead(LDR_PIN);
+bool beamBroken = light < baseline - 120;
+if (beamBroken) {
+  if (beamLostAt == 0) beamLostAt = millis();
+  if (millis() - beamLostAt >= 150) alarmLatched = true;
+} else {
+  beamLostAt = 0;
+}
+if (digitalRead(RESET_PIN) == LOW) {
+  alarmLatched = false;
+  beamLostAt = 0;
+}
+digitalWrite(BUZZER_PIN, alarmLatched ? HIGH : LOW);
+static unsigned long reportAt = 0;
+if (millis() - reportAt >= 500) {
+  reportAt = millis(); Serial.print(F("LDR=")); Serial.println(light);
+}
+delay(10);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "bluetooth-notice-board",
+    title: "Bluetooth Scrolling Notice Board (MAX7219)",
+    categories: ["Arduino", "IoT", "Display"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "Send a short notice from a phone over HC-05 Bluetooth; an Arduino scrolls it across a four-module MAX7219 matrix.",
+    image: "images/bluetooth-notice-board.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "MAX7219 4-in-1 LED matrix", qty: 1, price: 240 },
+      { item: "HC-05 Bluetooth serial module", qty: 1, price: 280 },
+      { item: "5V 2A regulated supply", qty: 1, price: 180 },
+      { item: "Voltage divider resistors for Uno TX", qty: 1, price: 5 },
+      { item: "Jumper wires and enclosure", qty: 1, price: 120 }
+    ],
+    pins: [
+      { comp: "MAX7219 matrix", pin: "DIN / CLK / CS", arduino: "D11 / D13 / D10 (SPI)" },
+      { comp: "MAX7219 matrix", pin: "VCC / GND", arduino: "5V regulated supply / common GND" },
+      { comp: "HC-05", pin: "TXD / RXD", arduino: "D2 / D3 through a 5V-to-3.3V divider on Uno TX" },
+      { comp: "HC-05", pin: "VCC / GND", arduino: "Module breakout's rated VCC / common GND" }
+    ],
+    principle: "The HC-05 provides a Bluetooth serial link to a phone terminal. New-line-terminated text received by the Uno is handed to MD_Parola for leftward scrolling on the MAX7219 display. Use the module's documented input voltage and level-shift the Uno TX signal to HC-05 RX.",
+    code: `// Libraries: MD_Parola and MD_MAX72XX. Phone sends a line ending in newline.
+#include <SoftwareSerial.h>
+#include <MD_Parola.h>
+#include <MD_MAX72xx.h>
+#include <SPI.h>
+
+#define HARDWARE_TYPE MD_MAX72XX::FC16_HW
+#define MAX_DEVICES 4
+const byte CS_PIN = 10;
+MD_Parola matrix(HARDWARE_TYPE, CS_PIN, MAX_DEVICES);
+SoftwareSerial bluetooth(2, 3);  // Arduino RX, TX
+char message[81] = "HELLO";
+
+void setMessage(const char *text) {
+strncpy(message, text, sizeof(message) - 1);
+message[sizeof(message) - 1] = '\\0';
+matrix.displayClear();
+matrix.displayText(message, PA_CENTER, 45, 0, PA_SCROLL_LEFT, PA_SCROLL_LEFT);
+}
+
+void setup() {
+Serial.begin(9600);
+bluetooth.begin(9600);
+matrix.begin();
+matrix.setIntensity(2);
+setMessage("HELLO");
+}
+
+void loop() {
+static char incoming[81];
+static byte length = 0;
+while (bluetooth.available()) {
+  char ch = bluetooth.read();
+  if (ch == '\\r') continue;
+  if (ch == '\\n') {
+    incoming[length] = '\\0';
+    if (length > 0) setMessage(incoming);
+    length = 0;
+  } else if (length < sizeof(incoming) - 1) {
+    incoming[length++] = ch;
+  }
+}
+if (matrix.displayAnimate()) matrix.displayReset();
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "esp32-qr-scanner",
+    title: "ESP32-CAM QR Code Door Unlock Scanner",
+    categories: ["ESP32-CAM", "Security", "IoT"],
+    difficulty: "Advanced",
+    rating: 4.9,
+    description: "An AI-Thinker ESP32-CAM recognizes a configured QR token and pulses a relay output for a low-voltage lock demo.",
+    image: "images/esp32-qr-scanner.png",
+    bom: [
+      { item: "AI-Thinker ESP32-CAM with OV2640", qty: 1, price: 480 },
+      { item: "ESP32-CAM MB programmer", qty: 1, price: 100 },
+      { item: "5V 2A regulated supply", qty: 1, price: 160 },
+      { item: "5V relay module for low-voltage demonstration", qty: 1, price: 60 },
+      { item: "Low-voltage indicator lamp and test wiring", qty: 1, price: 80 }
+    ],
+    pins: [
+      { comp: "ESP32-CAM", pin: "5V / GND", arduino: "Regulated 5V supply / GND" },
+      { comp: "Relay module", pin: "IN / VCC / GND", arduino: "GPIO13 / module-rated VCC / common GND" },
+      { comp: "Relay contacts", pin: "COM / NO", arduino: "Low-voltage test lamp circuit only; never connect mains or a real door lock" },
+      { comp: "Programmer", pin: "U0R / U0T / GND", arduino: "Programmer TX / RX / GND; disconnect GPIO0 from GND to run" }
+    ],
+    principle: "The ESP32QRCodeReader library decodes camera frames and compares the payload with a locally configured demonstration token. A match pulses GPIO13 to operate a low-voltage indicator relay. This prototype is not a secure access-control system: QR codes can be copied, and the token is visible in firmware.",
+    code: `// AI-Thinker ESP32-CAM demo. Install ESP32QRCodeReader library.
+// Use only a low-voltage indicator load; this is not secure door access control.
+#include <ESP32QRCodeReader.h>
+
+ESP32QRCodeReader reader(CAMERA_MODEL_AI_THINKER);
+const int RELAY_PIN = 13;
+const char AUTHORIZED_QR[] = "DEMO-ACCESS-42";
+unsigned long lastGrantAt = 0;
+
+void setup() {
+Serial.begin(115200);
+pinMode(RELAY_PIN, OUTPUT);
+digitalWrite(RELAY_PIN, HIGH);  // Common active-low relay modules remain off.
+reader.setup();
+reader.beginOnCore(1);
+Serial.println("Show a QR containing the configured demo token.");
+}
+
+void loop() {
+QRCodeData qrCodeData;
+if (reader.receiveQrCode(&qrCodeData, 100) &&
+    qrCodeData.valid &&
+    strcmp((const char *)qrCodeData.payload, AUTHORIZED_QR) == 0 &&
+    millis() - lastGrantAt > 2000) {
+  lastGrantAt = millis();
+  Serial.println("Demo token matched; pulsing low-voltage output.");
+  digitalWrite(RELAY_PIN, LOW);
+  delay(500);
+  digitalWrite(RELAY_PIN, HIGH);
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "dual-axis-solar-tracker",
+    title: "Dual-Axis Automatic Solar Tracker (4x LDR)",
+    categories: ["Arduino", "Renewable", "Automation"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "Four light-dependent resistors guide two servos to point a small demonstration panel toward the brightest direction.",
+    image: "images/dual-axis-solar-tracker.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "LDR photoresistor", qty: 4, price: 10 },
+      { item: "10kΩ resistor", qty: 4, price: 2 },
+      { item: "SG90 or MG90S servo", qty: 2, price: 140 },
+      { item: "Small lightweight solar panel", qty: 1, price: 180 },
+      { item: "Servo bracket and cross-divider", qty: 1, price: 200 },
+      { item: "5V 2A supply and jumper wires", qty: 1, price: 220 }
+    ],
+    pins: [
+      { comp: "Top-left / top-right LDR dividers", pin: "Junction outputs", arduino: "A0 / A1" },
+      { comp: "Bottom-left / bottom-right LDR dividers", pin: "Junction outputs", arduino: "A2 / A3" },
+      { comp: "Horizontal servo", pin: "Signal / power / GND", arduino: "D9 / external 5V / common GND" },
+      { comp: "Vertical servo", pin: "Signal / power / GND", arduino: "D10 / external 5V / common GND" },
+      { comp: "Each LDR divider", pin: "5V -> LDR -> junction -> 10kΩ -> GND", arduino: "Junction goes to its assigned analog input" }
+    ],
+    principle: "The four LDRs sit in quadrants separated by a small cross-shaped shade. The Uno compares left/right and top/bottom averages, then nudges two servos within safe angle limits. Power servos from a separate 5V supply and join its ground to Arduino ground.",
+    code: `// Four-LDR, two-axis tracker for a small lightweight panel.
+#include <Servo.h>
+
+const byte tlPin = A0, trPin = A1, blPin = A2, brPin = A3;
+const byte panPin = 9, tiltPin = 10;
+Servo panServo, tiltServo;
+int panAngle = 90, tiltAngle = 90;
+const int DEAD_BAND = 35;
+
+int averageRead(byte pin) {
+long total = 0;
+for (byte i = 0; i < 5; i++) { total += analogRead(pin); delay(2); }
+return total / 5;
+}
+
+void setup() {
+panServo.attach(panPin);
+tiltServo.attach(tiltPin);
+panServo.write(panAngle); tiltServo.write(tiltAngle);
+}
+
+void loop() {
+int tl = averageRead(tlPin), tr = averageRead(trPin);
+int bl = averageRead(blPin), br = averageRead(brPin);
+int left = (tl + bl) / 2, right = (tr + br) / 2;
+int top = (tl + tr) / 2, bottom = (bl + br) / 2;
+int horizontalError = left - right;
+int verticalError = top - bottom;
+if (abs(horizontalError) > DEAD_BAND) panAngle += horizontalError > 0 ? -1 : 1;
+if (abs(verticalError) > DEAD_BAND) tiltAngle += verticalError > 0 ? 1 : -1;
+panAngle = constrain(panAngle, 15, 165);
+tiltAngle = constrain(tiltAngle, 25, 155);
+panServo.write(panAngle); tiltServo.write(tiltAngle);
+delay(40);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "morse-code-translator",
+    title: "Morse Code Translator & Audio Keyer",
+    categories: ["Arduino", "Audio", "Tools"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A push key generates audio Morse; the Uno measures dot/dash timing and decodes letters to the Serial Monitor.",
+    image: "images/morse-code-translator.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "Push button or telegraph key", qty: 1, price: 25 },
+      { item: "Passive piezo buzzer", qty: 1, price: 30 },
+      { item: "10kΩ pull-up resistor (optional)", qty: 1, price: 2 },
+      { item: "Breadboard and jumper wires", qty: 1, price: 100 }
+    ],
+    pins: [
+      { comp: "Morse key", pin: "One contact / other contact", arduino: "D2 / GND (INPUT_PULLUP)" },
+      { comp: "Passive piezo", pin: "+ / -", arduino: "D9 / GND" },
+      { comp: "USB serial", pin: "Decode output", arduino: "Serial Monitor at 9600 baud" }
+    ],
+    principle: "Press duration under 250ms is a dot; a longer press is a dash. The buzzer sounds while pressed. A gap of 700ms ends a character and a longer gap ends a word; the sketch maps A-Z and 0-9 to readable serial text.",
+    code: `// Morse keyer and decoder for letters A-Z and digits 0-9.
+const byte KEY_PIN = 2, BUZZER_PIN = 9;
+const char *const morse[] = {
+".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---",
+"-.-", ".-..", "--", "-.", "---", ".--.", "--.-", ".-.", "...", "-",
+"..-", "...-", ".--", "-..-", "-.--", "--..",
+"-----", ".----", "..---", "...--", "....-", ".....", "-....",
+"--...", "---..", "----."
+};
+char symbol[8];
+byte symbolLength = 0;
+bool keyDown = false, hadCharacter = false;
+unsigned long pressedAt = 0, releasedAt = 0;
+
+char decodeSymbol() {
+for (byte i = 0; i < 36; i++)
+  if (strcmp(symbol, morse[i]) == 0) return i < 26 ? 'A' + i : '0' + (i - 26);
+return '?';
+}
+
+void finishCharacter() {
+if (!symbolLength) return;
+symbol[symbolLength] = '\\0';
+Serial.print(decodeSymbol());
+symbolLength = 0;
+hadCharacter = true;
+}
+
+void setup() {
+pinMode(KEY_PIN, INPUT_PULLUP);
+pinMode(BUZZER_PIN, OUTPUT);
+Serial.begin(9600);
+Serial.println(F("Morse key ready; dot <250ms, dash >=250ms"));
+}
+
+void loop() {
+unsigned long now = millis();
+bool pressed = digitalRead(KEY_PIN) == LOW;
+if (pressed && !keyDown) {
+  keyDown = true; pressedAt = now; tone(BUZZER_PIN, 700);
+} else if (!pressed && keyDown) {
+  keyDown = false; noTone(BUZZER_PIN);
+  if (symbolLength < sizeof(symbol) - 1)
+    symbol[symbolLength++] = (now - pressedAt < 250) ? '.' : '-';
+  releasedAt = now;
+}
+if (!keyDown && symbolLength && now - releasedAt >= 700) finishCharacter();
+if (!keyDown && hadCharacter && now - releasedAt >= 1400) {
+  Serial.print(' '); hadCharacter = false;
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "auto-railway-crossing",
+    title: "Automated Railway Level Crossing Gate",
+    categories: ["Arduino", "Automation", "Sensors"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "Two IR sensors sequence a servo gate, warning LEDs and buzzer on a tabletop railway model.",
+    image: "images/auto-railway-crossing.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "IR obstacle sensor modules", qty: 2, price: 90 },
+      { item: "SG90 servo and crossing arm", qty: 1, price: 110 },
+      { item: "Red and green LEDs with 220Ω resistors", qty: 2, price: 10 },
+      { item: "Active buzzer", qty: 1, price: 25 },
+      { item: "5V supply, model track and jumper wires", qty: 1, price: 250 }
+    ],
+    pins: [
+      { comp: "Approach IR sensor", pin: "OUT / VCC / GND", arduino: "D2 / 5V / GND (active LOW)" },
+      { comp: "Exit IR sensor", pin: "OUT / VCC / GND", arduino: "D3 / 5V / GND (active LOW)" },
+      { comp: "Gate servo", pin: "Signal / power / GND", arduino: "D9 / external 5V / common GND" },
+      { comp: "Red / green LEDs", pin: "Anodes through 220Ω", arduino: "D6 / D7; cathodes to GND" },
+      { comp: "Buzzer", pin: "+ / -", arduino: "D8 / GND" }
+    ],
+    principle: "A train model triggers the approach sensor and the servo lowers the gate. The exit sensor must detect the train and then remain clear for one second before the gate opens. This is a classroom model only; it is not suitable for real railways, road traffic or safety-critical control.",
+    code: `// Tabletop crossing model. IR sensor outputs are active LOW.
+#include <Servo.h>
+
+const byte APPROACH_PIN = 2, EXIT_PIN = 3, SERVO_PIN = 9;
+const byte RED_LED = 6, GREEN_LED = 7, BUZZER_PIN = 8;
+Servo gate;
+enum State { OPEN, WAIT_FOR_TRAIN_EXIT, WAIT_FOR_CLEAR };
+State state = OPEN;
+unsigned long exitClearedAt = 0, lastFlash = 0;
+bool redOn = false;
+
+void setWarning(bool closed) {
+gate.write(closed ? 90 : 0);
+digitalWrite(RED_LED, closed ? HIGH : LOW);
+digitalWrite(GREEN_LED, closed ? LOW : HIGH);
+if (!closed) { noTone(BUZZER_PIN); redOn = false; }
+}
+
+void setup() {
+pinMode(APPROACH_PIN, INPUT_PULLUP);
+pinMode(EXIT_PIN, INPUT_PULLUP);
+pinMode(RED_LED, OUTPUT); pinMode(GREEN_LED, OUTPUT);
+gate.attach(SERVO_PIN);
+setWarning(false);
+}
+
+void loop() {
+unsigned long now = millis();
+if (state == OPEN && digitalRead(APPROACH_PIN) == LOW) {
+  setWarning(true);
+  state = WAIT_FOR_TRAIN_EXIT;
+}
+if (state != OPEN && now - lastFlash >= 400) {
+  lastFlash = now; redOn = !redOn;
+  digitalWrite(RED_LED, redOn);
+  if (redOn) tone(BUZZER_PIN, 1800); else noTone(BUZZER_PIN);
+}
+if (state == WAIT_FOR_TRAIN_EXIT && digitalRead(EXIT_PIN) == LOW) {
+  state = WAIT_FOR_CLEAR; exitClearedAt = 0;
+}
+if (state == WAIT_FOR_CLEAR) {
+  if (digitalRead(EXIT_PIN) == LOW) exitClearedAt = 0;
+  else if (exitClearedAt == 0) exitClearedAt = now;
+  else if (now - exitClearedAt >= 1000) {
+    setWarning(false); state = OPEN;
+  }
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "voice-ac-dimmer",
+    title: "Voice-Controlled AC Lamp Dimmer (TRIAC)",
+    categories: ["Arduino", "Power", "Automation"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "An HC-05 receives phone speech-to-text brightness commands; an isolated 24VAC TRIAC demo dims a small lamp.",
+    image: "images/voice-ac-dimmer.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "HC-05 Bluetooth serial module", qty: 1, price: 280 },
+      { item: "H11AA1 optocoupler zero-cross detector", qty: 1, price: 55 },
+      { item: "MOC3021 optotriac and BT136 TRIAC", qty: 1, price: 70 },
+      { item: "24VAC isolated transformer and 24VAC lamp", qty: 1, price: 650 },
+      { item: "Resistors, fuse and insulated test enclosure", qty: 1, price: 220 }
+    ],
+    pins: [
+      { comp: "Isolated zero-cross module", pin: "Logic OUT / VCC / GND", arduino: "D2 interrupt / 5V / GND" },
+      { comp: "MOC3021 optotriac", pin: "LED anode / cathode", arduino: "D9 through 330Ω / low-voltage GND" },
+      { comp: "HC-05", pin: "TXD / RXD", arduino: "D10 / D11 through a 5V-to-3.3V divider on Uno TX" },
+      { comp: "TRIAC load path", pin: "MT1 / MT2", arduino: "Series with 24VAC lamp only; optically isolated gate drive" },
+      { comp: "24VAC transformer", pin: "Secondary", arduino: "Fused isolated 24VAC demonstration circuit; never connect mains" }
+    ],
+    principle: "A phone's speech-to-text app sends a numeric brightness value over HC-05. The Uno synchronizes firing to an optically isolated zero-cross detector and phase-controls a TRIAC on a 24VAC isolated lamp circuit. Do not adapt this classroom prototype to mains voltage.",
+    code: `// Voice-to-text Bluetooth phase dimmer for an isolated 24VAC lamp demo only.
+// Phone app sends a number 0..100 followed by newline.
+#include <SoftwareSerial.h>
+
+const byte ZERO_CROSS_PIN = 2, GATE_PIN = 9;
+SoftwareSerial bluetooth(10, 11);  // Arduino RX, TX
+volatile byte brightness = 0;
+char command[8];
+byte commandLength = 0;
+
+void zeroCross() {
+digitalWrite(GATE_PIN, LOW);
+TIMSK1 &= ~(_BV(OCIE1A) | _BV(OCIE1B));
+if (brightness == 0) return;
+TCNT1 = 0;
+OCR1A = (uint16_t)((100 - brightness) * 200UL);  // 0.5us ticks, up to 10ms at 50Hz
+TIFR1 = _BV(OCF1A) | _BV(OCF1B);
+TIMSK1 |= _BV(OCIE1A);
+}
+
+ISR(TIMER1_COMPA_vect) {
+digitalWrite(GATE_PIN, HIGH);
+OCR1B = TCNT1 + 100;  // 50us gate pulse
+TIMSK1 &= ~_BV(OCIE1A);
+TIMSK1 |= _BV(OCIE1B);
+}
+
+ISR(TIMER1_COMPB_vect) {
+digitalWrite(GATE_PIN, LOW);
+TIMSK1 &= ~_BV(OCIE1B);
+}
+
+void setup() {
+pinMode(GATE_PIN, OUTPUT); digitalWrite(GATE_PIN, LOW);
+pinMode(ZERO_CROSS_PIN, INPUT_PULLUP);
+bluetooth.begin(9600);
+TCCR1A = 0; TCCR1B = _BV(CS11); TIMSK1 = 0;  // Timer1 prescaler /8
+attachInterrupt(digitalPinToInterrupt(ZERO_CROSS_PIN), zeroCross, FALLING);
+}
+
+void loop() {
+while (bluetooth.available()) {
+  char ch = bluetooth.read();
+  if (ch == '\\r') continue;
+  if (ch == '\\n') {
+    command[commandLength] = '\\0';
+    if (commandLength) brightness = constrain(atoi(command), 0, 100);
+    commandLength = 0;
+  } else if (commandLength < sizeof(command) - 1) {
+    command[commandLength++] = ch;
+  }
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "capacitive-touch-piano",
+    title: "8-Key Capacitive Touch Piano (TTP223)",
+    categories: ["Arduino", "Audio", "Sensors"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "Eight TTP223 touch pads trigger a C-major octave on a piezo buzzer, with one-note-at-a-time polyphony.",
+    image: "images/capacitive-touch-piano.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "TTP223 capacitive touch modules", qty: 8, price: 25 },
+      { item: "Passive piezo buzzer", qty: 1, price: 30 },
+      { item: "Breadboard and jumper wires", qty: 1, price: 120 },
+      { item: "5V USB supply", qty: 1, price: 100 }
+    ],
+    pins: [
+      { comp: "TTP223 keys 1-8", pin: "OUT", arduino: "D2, D3, D4, D5, D6, D7, D8, D9" },
+      { comp: "All TTP223 modules", pin: "VCC / GND", arduino: "5V / GND" },
+      { comp: "Passive piezo buzzer", pin: "+ / -", arduino: "D10 / GND" }
+    ],
+    principle: "Each TTP223 module outputs a digital HIGH while its pad is touched. The Uno maps the eight inputs to C4-D5 frequencies and sounds the selected note using tone(). Check whether your module is configured for momentary active-HIGH output.",
+    code: `// Eight-key touch piano, one key sounding at a time.
+const byte keyPins[8] = {2, 3, 4, 5, 6, 7, 8, 9};
+const unsigned int notes[8] = {262, 294, 330, 349, 392, 440, 494, 523};
+const byte BUZZER_PIN = 10;
+
+void setup() {
+for (byte i = 0; i < 8; i++) pinMode(keyPins[i], INPUT);
+pinMode(BUZZER_PIN, OUTPUT);
+}
+
+void loop() {
+int pressedKey = -1;
+for (byte i = 0; i < 8; i++) {
+  if (digitalRead(keyPins[i]) == HIGH) { pressedKey = i; break; }
+}
+if (pressedKey >= 0) tone(BUZZER_PIN, notes[pressedKey]);
+else noTone(BUZZER_PIN);
+delay(5);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "lora-sensor-node",
+    title: "LoRa Long-Range Weather Sensor Node (SX1278)",
+    categories: ["ESP32", "Wireless", "IoT"],
+    difficulty: "Advanced",
+    rating: 4.9,
+    description: "An ESP32 samples a BME280 and broadcasts temperature, humidity and pressure packets with an SX1278 LoRa radio.",
+    image: "images/lora-sensor-node.png",
+    bom: [
+      { item: "ESP32 DevKit V1", qty: 1, price: 450 },
+      { item: "SX1278 LoRa 433MHz module with antenna", qty: 1, price: 420 },
+      { item: "BME280 temperature/humidity/pressure sensor", qty: 1, price: 260 },
+      { item: "3.3V-compatible antenna connector and enclosure", qty: 1, price: 180 },
+      { item: "Regulated 5V USB supply", qty: 1, price: 120 }
+    ],
+    pins: [
+      { comp: "SX1278 LoRa", pin: "SCK / MISO / MOSI / NSS", arduino: "GPIO18 / GPIO19 / GPIO23 / GPIO5" },
+      { comp: "SX1278 LoRa", pin: "RST / DIO0 / VCC / GND", arduino: "GPIO14 / GPIO26 / 3.3V / GND" },
+      { comp: "BME280 I2C", pin: "SDA / SCL / VCC / GND", arduino: "GPIO21 / GPIO22 / 3.3V / GND" },
+      { comp: "LoRa antenna", pin: "ANT", arduino: "Attach correct 433MHz antenna before powering the transmitter" }
+    ],
+    principle: "The ESP32 reads the BME280 over I2C and transmits a compact CSV weather packet through the SX1278 every 10 seconds. Install the LoRa and Adafruit BME280 libraries. Use the specified band only where permitted by local radio regulations and always connect the antenna before transmitting.",
+    code: `// ESP32 weather transmitter. Libraries: LoRa and Adafruit BME280.
+#include <Wire.h>
+#include <SPI.h>
+#include <LoRa.h>
+#include <Adafruit_BME280.h>
+
+const long LORA_FREQUENCY = 433E6;  // Verify that this band is legal at your location.
+Adafruit_BME280 bme;
+unsigned long packetNumber = 0;
+
+void setup() {
+Serial.begin(115200);
+Wire.begin(21, 22);
+if (!bme.begin(0x76)) {
+  Serial.println("BME280 not found at 0x76"); while (true) delay(1000);
+}
+LoRa.setPins(5, 14, 26);  // NSS, RESET, DIO0
+if (!LoRa.begin(LORA_FREQUENCY)) {
+  Serial.println("LoRa init failed"); while (true) delay(1000);
+}
+LoRa.setTxPower(14);
+}
+
+void loop() {
+float temperature = bme.readTemperature();
+float humidity = bme.readHumidity();
+float pressure = bme.readPressure() / 100.0F;
+if (isnan(temperature) || isnan(humidity) || isnan(pressure)) {
+  Serial.println("Sensor reading invalid");
+  delay(2000);
+  return;
+}
+String packet = String(++packetNumber) + "," + String(temperature, 1) + "," +
+                String(humidity, 1) + "," + String(pressure, 1);
+LoRa.beginPacket();
+LoRa.print(packet);
+if (LoRa.endPacket() == 1) Serial.println(packet);
+else Serial.println("LoRa send failed");
+delay(10000);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "rotary-volume-knob",
+    title: "USB Rotary Encoder Volume Knob (Pro Micro)",
+    categories: ["Arduino", "Tools", "Embedded"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A Pro Micro reads a rotary encoder and sends USB media-volume keys; pressing the knob toggles mute.",
+    image: "images/rotary-volume-knob.png",
+    bom: [
+      { item: "Arduino Pro Micro ATmega32U4 (5V/16MHz)", qty: 1, price: 420 },
+      { item: "Rotary encoder with push switch", qty: 1, price: 60 },
+      { item: "100nF encoder debounce capacitors", qty: 2, price: 4 },
+      { item: "USB cable, knob and enclosure", qty: 1, price: 200 }
+    ],
+    pins: [
+      { comp: "Rotary encoder", pin: "A / B / common", arduino: "D2 / D3 / GND (INPUT_PULLUP)" },
+      { comp: "Encoder push switch", pin: "SW / common", arduino: "D4 / GND (INPUT_PULLUP)" },
+      { comp: "USB HID", pin: "USB data", arduino: "Connect Pro Micro directly to host; no external serial adapter required" }
+    ],
+    principle: "The ATmega32U4 enumerates as a USB HID device. The sketch decodes quadrature transitions and emits consumer-control volume-up/down reports; the encoder switch emits mute. Install NicoHood's HID-Project library and select the correct Pro Micro board/processor.",
+    code: `// USB volume controller. Library: NicoHood HID-Project.
+#include <HID-Project.h>
+
+const byte ENCODER_A = 2, ENCODER_B = 3, SWITCH_PIN = 4;
+byte previousAB = 0;
+bool previousSwitch = HIGH;
+unsigned long lastSwitchChange = 0;
+const int8_t transition[16] = {
+ 0, -1,  1,  0,  1,  0,  0, -1,
+-1,  0,  0,  1,  0,  1, -1,  0
+};
+
+void setup() {
+pinMode(ENCODER_A, INPUT_PULLUP);
+pinMode(ENCODER_B, INPUT_PULLUP);
+pinMode(SWITCH_PIN, INPUT_PULLUP);
+previousAB = (digitalRead(ENCODER_A) << 1) | digitalRead(ENCODER_B);
+Consumer.begin();
+}
+
+void loop() {
+byte currentAB = (digitalRead(ENCODER_A) << 1) | digitalRead(ENCODER_B);
+int8_t movement = transition[(previousAB << 2) | currentAB];
+static int8_t quarterSteps = 0;
+quarterSteps += movement;
+if (quarterSteps >= 4) {
+  Consumer.write(MEDIA_VOLUME_UP); Consumer.release(); quarterSteps = 0;
+} else if (quarterSteps <= -4) {
+  Consumer.write(MEDIA_VOLUME_DOWN); Consumer.release(); quarterSteps = 0;
+}
+previousAB = currentAB;
+
+bool switchState = digitalRead(SWITCH_PIN);
+if (switchState != previousSwitch && millis() - lastSwitchChange > 30) {
+  lastSwitchChange = millis();
+  previousSwitch = switchState;
+  if (switchState == LOW) { Consumer.write(MEDIA_VOLUME_MUTE); Consumer.release(); }
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "digital-resistance-meter",
+    title: "Digital Resistance & Continuity Meter",
+    categories: ["Arduino Nano", "Tools", "Electrical"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "A Nano measures resistance with a 10kΩ divider, displays the result on I2C LCD and beeps for continuity.",
+    image: "images/digital-resistance-meter.png",
+    bom: [
+      { item: "Arduino Nano", qty: 1, price: 350 },
+      { item: "16x2 I2C LCD", qty: 1, price: 180 },
+      { item: "1% 10kΩ reference resistor", qty: 1, price: 5 },
+      { item: "Active buzzer", qty: 1, price: 25 },
+      { item: "Test leads, breadboard and jumper wires", qty: 1, price: 150 }
+    ],
+    pins: [
+      { comp: "10kΩ divider", pin: "5V -> 10kΩ -> junction -> test lead -> GND", arduino: "Junction to A0; unknown resistor connects between junction and GND" },
+      { comp: "16x2 I2C LCD", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / 5V / GND" },
+      { comp: "Active buzzer", pin: "+ / -", arduino: "D8 / GND" },
+      { comp: "Test terminals", pin: "Probe ends", arduino: "Measure only disconnected, de-energized components" }
+    ],
+    principle: "The Nano measures the divider midpoint, calculates the unknown resistance against a 1% 10kΩ reference, and displays ohms or kilohms. Readings are approximate and must be calibrated; never attach the probes to a powered circuit or charged capacitor.",
+    code: `// Low-voltage resistance / continuity meter; measure unpowered parts only.
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+const byte SENSE_PIN = A0, BUZZER_PIN = 8;
+const float REFERENCE_OHMS = 10000.0f;
+const float ADC_SUPPLY_VOLTS = 5.0f;
+
+void setup() {
+pinMode(BUZZER_PIN, OUTPUT);
+lcd.init(); lcd.backlight();
+lcd.print(F("Resistance meter"));
+delay(1000);
+}
+
+void loop() {
+long total = 0;
+for (byte i = 0; i < 16; i++) { total += analogRead(SENSE_PIN); delay(2); }
+float adc = total / 16.0f;
+float volts = adc * ADC_SUPPLY_VOLTS / 1023.0f;
+lcd.clear();
+if (adc < 2) {
+  lcd.print(F("Short/continuity"));
+  lcd.setCursor(0, 1); lcd.print(F("Check probe leads"));
+  digitalWrite(BUZZER_PIN, HIGH);
+} else if (adc > 1018) {
+  lcd.print(F("Open / > range"));
+  digitalWrite(BUZZER_PIN, LOW);
+} else {
+  float resistance = REFERENCE_OHMS * volts / (ADC_SUPPLY_VOLTS - volts);
+  lcd.print(F("R: "));
+  if (resistance >= 1000.0f) {
+    lcd.print(resistance / 1000.0f, 2); lcd.print(F(" kohm"));
+  } else {
+    lcd.print(resistance, 0); lcd.print(F(" ohm"));
+  }
+  lcd.setCursor(0, 1);
+  if (resistance < 30.0f) {
+    lcd.print(F("Continuity")); digitalWrite(BUZZER_PIN, HIGH);
+  } else {
+    lcd.print(F("No continuity")); digitalWrite(BUZZER_PIN, LOW);
+  }
+}
+delay(250);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "pid-ball-on-beam",
+    title: "PID Self-Balancing Ball-on-Beam System",
+    categories: ["Arduino", "Robotics", "Power"],
+    difficulty: "Advanced",
+    rating: 4.9,
+    description: "A Sharp IR distance sensor measures ball position while an Arduino PID loop tilts the beam with a servo.",
+    image: "images/pid-ball-on-beam.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "Sharp GP2Y0A21YK0F analog distance sensor", qty: 1, price: 450 },
+      { item: "Metal-gear servo (torque suited to beam)", qty: 1, price: 320 },
+      { item: "Lightweight beam, ball and servo linkage", qty: 1, price: 260 },
+      { item: "5V 2A servo supply and jumper wires", qty: 1, price: 220 }
+    ],
+    pins: [
+      { comp: "Sharp GP2Y0A21 sensor", pin: "Vout / VCC / GND", arduino: "A0 / 5V / GND" },
+      { comp: "Beam servo", pin: "Signal / power / GND", arduino: "D9 / external 5V supply / common GND" },
+      { comp: "Servo supply", pin: "+5V / GND", arduino: "Dedicated regulated supply; do not power servo from Uno 5V" },
+      { comp: "Mechanical assembly", pin: "Sensor alignment", arduino: "Mount sensor at a beam end aimed along the ball path; calibrate distance" }
+    ],
+    principle: "The Sharp sensor estimates ball distance along the beam. A PID controller compares measured position to the setpoint and adjusts servo angle around a level center. Tune gains with the ball restrained and keep the mechanism low-force; the voltage-to-distance conversion is approximate and needs calibration.",
+    code: `// PID beam demo. Calibrate the Sharp sensor formula for your mounting.
+#include <Servo.h>
+
+const byte SENSOR_PIN = A0, SERVO_PIN = 9;
+Servo beamServo;
+const float TARGET_CM = 18.0f;
+const float KP = 1.8f, KI = 0.08f, KD = 0.65f;
+float integral = 0, previousError = 0;
+unsigned long previousAt = 0;
+
+float readDistanceCm() {
+long sum = 0;
+for (byte i = 0; i < 8; i++) { sum += analogRead(SENSOR_PIN); delay(2); }
+float voltage = (sum / 8.0f) * (5.0f / 1023.0f);
+if (voltage < 0.45f) return 40.0f;
+return constrain(27.86f / (voltage - 0.42f), 10.0f, 35.0f);
+}
+
+void setup() {
+Serial.begin(115200);
+beamServo.attach(SERVO_PIN);
+beamServo.write(90);
+previousAt = millis();
+}
+
+void loop() {
+unsigned long now = millis();
+if (now - previousAt < 25) return;
+float dt = (now - previousAt) / 1000.0f;
+previousAt = now;
+float position = readDistanceCm();
+float error = TARGET_CM - position;
+integral = constrain(integral + error * dt, -30.0f, 30.0f);
+float derivative = (error - previousError) / dt;
+previousError = error;
+float output = KP * error + KI * integral + KD * derivative;
+int servoAngle = constrain((int)(90 + output), 65, 115);
+beamServo.write(servoAngle);
+Serial.print(position, 1); Serial.print(',');
+Serial.print(error, 1); Serial.print(',');
+Serial.println(servoAngle);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "thermal-grid-viewer",
+    title: "ESP32 Thermal Camera Grid Viewer (AMG8833)",
+    categories: ["ESP32", "Sensors", "Biomedical"],
+    difficulty: "Advanced",
+    rating: 4.9,
+    description: "An AMG8833 8×8 thermal array streams pixel temperatures and renders a monochrome heat grid on an OLED.",
+    image: "images/thermal-grid-viewer.png",
+    bom: [
+      { item: "ESP32 DevKit V1", qty: 1, price: 450 },
+      { item: "Panasonic AMG8833 Grid-EYE thermal sensor", qty: 1, price: 1850 },
+      { item: "128x64 SSD1306 I2C OLED", qty: 1, price: 180 },
+      { item: "3.3V-compatible jumper wires and enclosure", qty: 1, price: 120 },
+      { item: "USB power supply", qty: 1, price: 120 }
+    ],
+    pins: [
+      { comp: "AMG8833 sensor", pin: "SDA / SCL / VIN / GND", arduino: "GPIO21 / GPIO22 / 3.3V / GND" },
+      { comp: "SSD1306 OLED", pin: "SDA / SCL / VCC / GND", arduino: "GPIO21 / GPIO22 / 3.3V / GND" },
+      { comp: "ESP32", pin: "USB", arduino: "Power and upload; both I2C modules share the bus" }
+    ],
+    principle: "The AMG8833 supplies 64 infrared temperature samples over I2C. The ESP32 scales each sample against the current frame minimum and maximum, paints an 8×8 grayscale-style grid on the OLED and logs the values to Serial. This educational sensor is not a medical or diagnostic device.",
+    code: `// ESP32 thermal grid. Libraries: Adafruit_AMG88xx, Adafruit_GFX, Adafruit_SSD1306.
+#include <Wire.h>
+#include <Adafruit_AMG88xx.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+Adafruit_AMG88xx thermal;
+Adafruit_SSD1306 display(128, 64, &Wire, -1);
+float pixels[64];
+
+void setup() {
+Serial.begin(115200);
+Wire.begin(21, 22);
+if (!thermal.begin(0x69)) { Serial.println("AMG8833 not found"); while (true) delay(1000); }
+if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { while (true) delay(1000); }
+display.clearDisplay();
+}
+
+void loop() {
+thermal.readPixels(pixels);
+float low = pixels[0], high = pixels[0];
+for (byte i = 1; i < 64; i++) {
+  if (pixels[i] < low) low = pixels[i];
+  if (pixels[i] > high) high = pixels[i];
+}
+display.clearDisplay();
+display.setTextSize(1); display.setTextColor(SSD1306_WHITE);
+display.setCursor(0, 0); display.print("Thermal 8x8  C");
+for (byte i = 0; i < 64; i++) {
+  int level = (high - low < 0.1f) ? 0 : (int)(7.0f * (pixels[i] - low) / (high - low));
+  int x = 16 + (i % 8) * 13, y = 13 + (i / 8) * 6;
+  if (level >= 4) display.fillRect(x, y, 11, 5, SSD1306_WHITE);
+  else display.drawRect(x, y, 11, 5, SSD1306_WHITE);
+  Serial.print(pixels[i], 1); Serial.print(i % 8 == 7 ? '\\n' : ',');
+}
+display.display();
+delay(250);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "arduino-metal-detector",
+    title: "Inductive Coil Metal Detector (LC Tank)",
+    categories: ["Arduino Nano", "Analog", "Sensors"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "An LC oscillator and 74HC14 feed a pulse counter; nearby metal shifts the coil frequency and triggers a buzzer.",
+    image: "images/arduino-metal-detector.png",
+    bom: [
+      { item: "Arduino Nano", qty: 1, price: 350 },
+      { item: "74HC14 Schmitt trigger IC", qty: 1, price: 25 },
+      { item: "2N3904 NPN transistor", qty: 1, price: 8 },
+      { item: "Search coil (approx. 20 turns, 8cm diameter)", qty: 1, price: 30 },
+      { item: "Capacitors, resistors and 10kΩ potentiometer", qty: 1, price: 35 },
+      { item: "Active buzzer and breadboard", qty: 1, price: 125 }
+    ],
+    pins: [
+      { comp: "LC oscillator", pin: "Buffered square-wave output", arduino: "74HC14 output to Nano D2 (interrupt)" },
+      { comp: "74HC14", pin: "VCC / GND / input", arduino: "5V / GND / transistor oscillator output" },
+      { comp: "Active buzzer", pin: "+ / -", arduino: "D8 / GND" },
+      { comp: "LC tank", pin: "Coil / capacitor", arduino: "Parallel tank at oscillator transistor collector; tune for stable frequency" }
+    ],
+    principle: "The transistor oscillator's LC tank frequency changes slightly when metal alters the coil's inductance and losses. A 74HC14 squares the signal for the Nano's interrupt counter. Calibrate with the coil away from metal; coil geometry and component values strongly affect sensitivity.",
+    code: `// LC oscillator frequency-shift detector; calibrate away from metal.
+const byte OSC_PIN = 2, BUZZER_PIN = 8;
+volatile uint32_t pulseCount = 0;
+uint32_t baseline = 0;
+void countPulse() { pulseCount++; }
+
+uint32_t sampleFrequencyCount() {
+noInterrupts();
+pulseCount = 0;
+interrupts();
+delay(250);
+noInterrupts();
+uint32_t count = pulseCount;
+interrupts();
+return count;
+}
+
+void setup() {
+pinMode(OSC_PIN, INPUT);
+pinMode(BUZZER_PIN, OUTPUT);
+Serial.begin(115200);
+attachInterrupt(digitalPinToInterrupt(OSC_PIN), countPulse, RISING);
+Serial.println(F("Keep coil clear of metal while calibrating"));
+uint32_t sum = 0;
+for (byte i = 0; i < 8; i++) sum += sampleFrequencyCount();
+baseline = sum / 8;
+Serial.print(F("Baseline counts/250ms: ")); Serial.println(baseline);
+}
+
+void loop() {
+uint32_t count = sampleFrequencyCount();
+uint32_t difference = count > baseline ? count - baseline : baseline - count;
+uint32_t threshold = max(3UL, baseline / 25);  // About 4% shift
+bool detected = difference > threshold;
+digitalWrite(BUZZER_PIN, detected ? HIGH : LOW);
+Serial.print(F("count=")); Serial.print(count);
+Serial.print(F(" delta=")); Serial.println(difference);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "color-sorting-belt",
+    title: "Color Sorting Conveyor Belt (TCS3200)",
+    categories: ["Arduino", "Robotics", "Automation"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "A TCS3200 measures colored objects on a mini conveyor; a servo diverter sorts red, green and blue samples.",
+    image: "images/color-sorting-belt.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "TCS3200 color sensor module", qty: 1, price: 180 },
+      { item: "6V geared DC motor and conveyor", qty: 1, price: 280 },
+      { item: "Logic-level N-MOSFET and flyback diode", qty: 1, price: 35 },
+      { item: "SG90 diverter servo", qty: 1, price: 100 },
+      { item: "IR object sensor, 5V supply and frame", qty: 1, price: 280 }
+    ],
+    pins: [
+      { comp: "TCS3200", pin: "S0 / S1 / S2 / S3 / OUT", arduino: "D3 / D4 / D5 / D6 / D8" },
+      { comp: "TCS3200", pin: "VCC / GND", arduino: "5V / GND" },
+      { comp: "Object IR sensor", pin: "OUT / VCC / GND", arduino: "D2 / 5V / GND (active LOW)" },
+      { comp: "Conveyor MOSFET", pin: "Gate / Source / Drain", arduino: "D11 through 100Ω / GND / motor negative" },
+      { comp: "Diverter servo", pin: "Signal / external 5V / GND", arduino: "D9 / supply / common GND" }
+    ],
+    principle: "When the IR sensor detects an object, the Uno briefly stops the conveyor and reads TCS3200 red, green and blue pulse widths. After calibration under the final lighting, it moves a servo flap to a matching bin and restarts the belt. Drive the motor through a MOSFET and flyback diode.",
+    code: `// Mini color sorter. Calibrate the pulse-width comparisons under final lighting.
+#include <Servo.h>
+
+const byte IR_PIN = 2, S0 = 3, S1 = 4, S2 = 5, S3 = 6, COLOR_OUT = 8;
+const byte MOTOR_PIN = 11, SERVO_PIN = 9;
+Servo diverter;
+bool waitingForObject = true;
+
+unsigned long readColor(bool s2, bool s3) {
+digitalWrite(S2, s2); digitalWrite(S3, s3);
+delay(8);
+return pulseIn(COLOR_OUT, LOW, 50000UL);
+}
+
+void setup() {
+pinMode(IR_PIN, INPUT_PULLUP);
+pinMode(S0, OUTPUT); pinMode(S1, OUTPUT);
+pinMode(S2, OUTPUT); pinMode(S3, OUTPUT);
+pinMode(COLOR_OUT, INPUT);
+pinMode(MOTOR_PIN, OUTPUT);
+digitalWrite(S0, HIGH); digitalWrite(S1, LOW);  // 20% output scaling
+diverter.attach(SERVO_PIN);
+diverter.write(90);
+Serial.begin(115200);
+analogWrite(MOTOR_PIN, 180);
+}
+
+void loop() {
+if (digitalRead(IR_PIN) == LOW && waitingForObject) {
+  waitingForObject = false;
+  analogWrite(MOTOR_PIN, 0);
+  delay(150);  // Let the object settle under the sensor.
+  unsigned long red = readColor(LOW, LOW);
+  unsigned long blue = readColor(LOW, HIGH);
+  unsigned long green = readColor(HIGH, HIGH);
+  Serial.print(red); Serial.print(','); Serial.print(green);
+  Serial.print(','); Serial.println(blue);
+
+  if (red && red * 100UL < green * 78UL && red * 100UL < blue * 78UL)
+    diverter.write(40);       // Red bin
+  else if (green && green * 100UL < red * 78UL && green * 100UL < blue * 78UL)
+    diverter.write(90);       // Green bin
+  else if (blue && blue * 100UL < red * 78UL && blue * 100UL < green * 78UL)
+    diverter.write(140);      // Blue bin
+  else diverter.write(90);    // Unclassified / neutral bin
+  delay(450);
+  analogWrite(MOTOR_PIN, 180);
+}
+if (digitalRead(IR_PIN) == HIGH) waitingForObject = true;
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "18650-capacity-tester",
+    title: "Li-Ion 18650 Battery Capacity Tester",
+    categories: ["Arduino Nano", "Power", "Tools"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "An INA219 logs discharge current and capacity to a safe 3.2V cutoff using a switched resistor load.",
+    image: "images/18650-capacity-tester.png",
+    bom: [
+      { item: "Arduino Nano", qty: 1, price: 350 },
+      { item: "INA219 current/voltage sensor module", qty: 1, price: 160 },
+      { item: "Logic-level N-MOSFET with heatsink", qty: 1, price: 80 },
+      { item: "5Ω 10W load resistor with ventilation", qty: 1, price: 90 },
+      { item: "18650 holder and protected Li-ion cell", qty: 1, price: 180 },
+      { item: "100kΩ and 33kΩ voltage divider resistors", qty: 1, price: 5 },
+      { item: "Start button, fuse and wiring", qty: 1, price: 60 }
+    ],
+    pins: [
+      { comp: "INA219", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / 5V / GND" },
+      { comp: "Cell voltage divider", pin: "Cell+ -> 100kΩ -> A0 -> 33kΩ -> GND", arduino: "A0; cell negative and Nano GND common" },
+      { comp: "Load MOSFET", pin: "Gate / Source / Drain", arduino: "D6 through 100Ω / GND / load resistor negative" },
+      { comp: "Discharge path", pin: "Cell+ / INA219 VIN+ / VIN-", arduino: "Cell+ -> VIN+; VIN- -> load resistor -> MOSFET -> cell-" },
+      { comp: "Start button", pin: "One side / other side", arduino: "D2 / GND (INPUT_PULLUP)" }
+    ],
+    principle: "The tester integrates INA219 load current over time to estimate discharged mAh and Wh. It disconnects the resistor at 3.2V under load or on a sensor fault. Use a protected cell, fuse, ventilated resistor enclosure and supervision; this unit is a discharge tester, not a charger or battery safety certification instrument.",
+    code: `// 18650 discharge capacity tester. Library: Adafruit INA219.
+// Protected cell, fuse and supervised low-voltage discharge only; never charge here.
+#include <Wire.h>
+#include <Adafruit_INA219.h>
+
+Adafruit_INA219 ina219;
+const byte CELL_PIN = A0, LOAD_GATE = 6, START_PIN = 2;
+const float DIVIDER_RATIO = (100000.0f + 33000.0f) / 33000.0f;
+const float CELL_CUTOFF = 3.20f;
+bool running = false, finished = false;
+float capacityMah = 0, energyWh = 0;
+unsigned long previousSample = 0;
+
+float readCellVoltage() {
+long sum = 0;
+for (byte i = 0; i < 8; i++) { sum += analogRead(CELL_PIN); delay(2); }
+return (sum / 8.0f) * (5.0f / 1023.0f) * DIVIDER_RATIO;
+}
+
+void stopTest(const char *reason) {
+digitalWrite(LOAD_GATE, LOW);
+running = false; finished = true;
+Serial.print("Test stopped: "); Serial.println(reason);
+Serial.print("Capacity mAh: "); Serial.println(capacityMah, 1);
+Serial.print("Energy Wh: "); Serial.println(energyWh, 2);
+}
+
+void setup() {
+Serial.begin(115200);
+pinMode(LOAD_GATE, OUTPUT); digitalWrite(LOAD_GATE, LOW);
+pinMode(START_PIN, INPUT_PULLUP);
+Wire.begin();
+if (!ina219.begin()) { Serial.println("INA219 not detected"); while (true) delay(1000); }
+Serial.println("Insert protected cell; press start to discharge to 3.20V.");
+}
+
+void loop() {
+if (!running && !finished && digitalRead(START_PIN) == LOW) {
+  delay(30);
+  if (digitalRead(START_PIN) == LOW && readCellVoltage() > CELL_CUTOFF + 0.1f) {
+    capacityMah = 0; energyWh = 0;
+    previousSample = millis();
+    running = true; digitalWrite(LOAD_GATE, HIGH);
+    Serial.println("Discharge started.");
+  }
+}
+if (!running || millis() - previousSample < 1000) return;
+unsigned long now = millis();
+float hours = (now - previousSample) / 3600000.0f;
+previousSample = now;
+float voltage = readCellVoltage();
+float currentMa = ina219.getCurrent_mA();
+if (isnan(voltage) || isnan(currentMa) || currentMa < 0 || currentMa > 3000) {
+  stopTest("invalid sensor reading"); return;
+}
+capacityMah += currentMa * hours;
+energyWh += voltage * currentMa / 1000.0f * hours;
+Serial.print("V="); Serial.print(voltage, 3);
+Serial.print(" I_mA="); Serial.print(currentMa, 1);
+Serial.print(" capacity_mAh="); Serial.println(capacityMah, 1);
+if (voltage <= CELL_CUTOFF) stopTest("3.20V cutoff reached");
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "auto-pet-feeder",
+    title: "Automated Scheduled Pet Feeder (DS3231)",
+    categories: ["Arduino", "Automation", "Sensors"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A DS3231 keeps time while an Arduino rotates a calibrated servo gate at two daily feeding schedules.",
+    image: "images/auto-pet-feeder.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "DS3231 RTC module with battery", qty: 1, price: 140 },
+      { item: "Metal-gear servo suited to feeder gate", qty: 1, price: 300 },
+      { item: "Food hopper and measured outlet", qty: 1, price: 220 },
+      { item: "5V 2A servo supply and jumper wires", qty: 1, price: 220 }
+    ],
+    pins: [
+      { comp: "DS3231 RTC", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / 5V / GND" },
+      { comp: "Feeder servo", pin: "Signal / external 5V / GND", arduino: "D9 / regulated supply / common GND" },
+      { comp: "Servo linkage", pin: "Arm", arduino: "Couple to a measured gate; test portions without an animal present" }
+    ],
+    principle: "The DS3231 triggers two configurable daily schedules. The servo opens a mechanical gate briefly, then returns to its closed position; tune the gate opening to the desired portion. This prototype is not a substitute for supervised feeding or veterinary feeding instructions.",
+    code: `// Scheduled pet-feeder gate prototype. Library: RTClib by Adafruit.
+#include <Wire.h>
+#include <RTClib.h>
+#include <Servo.h>
+
+RTC_DS3231 rtc;
+Servo gate;
+const byte SERVO_PIN = 9;
+const byte feedHours[] = {8, 20};
+const byte feedMinutes[] = {0, 0};
+uint32_t lastFeedDate[2] = {0, 0};
+bool dispensing = false;
+unsigned long closeGateAt = 0;
+
+uint32_t dateKey(const DateTime &now) {
+return (uint32_t)now.year() * 10000UL + now.month() * 100UL + now.day();
+}
+
+void beginPortion() {
+gate.attach(SERVO_PIN);
+gate.write(75);  // Calibrate angle for your mechanical gate.
+dispensing = true;
+closeGateAt = millis() + 700;
+}
+
+void setup() {
+Serial.begin(9600);
+Wire.begin();
+if (!rtc.begin()) { Serial.println("RTC not found"); while (true) delay(1000); }
+if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
+gate.attach(SERVO_PIN);
+gate.write(5);   // Closed position
+delay(300);
+gate.detach();
+}
+
+void loop() {
+DateTime now = rtc.now();
+uint32_t today = dateKey(now);
+if (!dispensing) {
+  for (byte i = 0; i < 2; i++) {
+    if (now.hour() == feedHours[i] && now.minute() == feedMinutes[i] &&
+        lastFeedDate[i] != today) {
+      lastFeedDate[i] = today;
+      Serial.print("Scheduled portion "); Serial.println(i + 1);
+      beginPortion();
+      break;
+    }
+  }
+}
+if (dispensing && (long)(millis() - closeGateAt) >= 0) {
+  gate.write(5);
+  delay(300);
+  gate.detach();
+  dispensing = false;
+}
+delay(100);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "fft-spectrum-analyzer",
+    title: "Audio FFT Spectrum Analyzer on OLED",
+    categories: ["Arduino Nano", "Audio", "Embedded"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "An electret microphone feeds 64 samples to an Arduino Nano FFT; a 128×64 OLED displays the spectrum and peak.",
+    image: "images/fft-spectrum-analyzer.png",
+    bom: [
+      { item: "Arduino Nano", qty: 1, price: 350 },
+      { item: "Electret microphone amplifier module", qty: 1, price: 80 },
+      { item: "0.96-inch SSD1306 I2C OLED", qty: 1, price: 180 },
+      { item: "Breadboard and jumper wires", qty: 1, price: 100 },
+      { item: "USB power supply", qty: 1, price: 120 }
+    ],
+    pins: [
+      { comp: "Microphone amplifier", pin: "Analog OUT / VCC / GND", arduino: "A0 / 5V / GND" },
+      { comp: "SSD1306 OLED", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / 3.3V or 5V as supported / GND" },
+      { comp: "Audio input", pin: "Module output", arduino: "Keep signal within 0-5V ADC range; use module analog output" }
+    ],
+    principle: "The Nano collects 64 microphone samples at approximately 4kHz, applies a Hamming window and computes an FFT. Magnitudes are drawn as OLED bars and the strongest bin is reported over Serial. Install the legacy-compatible arduinoFFT library, Adafruit GFX and Adafruit SSD1306.",
+    code: `// 64-point audio spectrum. Libraries: arduinoFFT, Adafruit_GFX, Adafruit_SSD1306.
+#include <Wire.h>
+#include <arduinoFFT.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+const uint16_t SAMPLES = 64;
+const double SAMPLE_RATE = 4000.0;
+double realSamples[SAMPLES], imagSamples[SAMPLES];
+arduinoFFT FFT = arduinoFFT(realSamples, imagSamples, SAMPLES, SAMPLE_RATE);
+Adafruit_SSD1306 display(128, 64, &Wire, -1);
+const byte MIC_PIN = A0;
+
+void setup() {
+Serial.begin(115200);
+if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) while (true) {}
+display.clearDisplay();
+display.display();
+}
+
+void loop() {
+const unsigned long samplePeriodUs = 1000000UL / SAMPLE_RATE;
+unsigned long nextSample = micros();
+for (uint16_t i = 0; i < SAMPLES; i++) {
+  while ((long)(micros() - nextSample) < 0) {}
+  realSamples[i] = analogRead(MIC_PIN);
+  imagSamples[i] = 0;
+  nextSample += samplePeriodUs;
+}
+FFT.Windowing(FFT_WIN_TYP_HAMMING, FFT_FORWARD);
+FFT.Compute(FFT_FORWARD);
+FFT.ComplexToMagnitude();
+double peakHz = FFT.MajorPeak();
+
+display.clearDisplay();
+display.setTextSize(1); display.setTextColor(SSD1306_WHITE);
+display.setCursor(0, 0); display.print("Peak "); display.print(peakHz, 0); display.print(" Hz");
+for (byte x = 0; x < 32; x++) {
+  double magnitude = realSamples[x + 1];
+  int barHeight = constrain((int)(magnitude / 18.0), 0, 48);
+  display.drawFastVLine(x * 4, 63 - barHeight, barHeight, SSD1306_WHITE);
+}
+display.display();
+Serial.println(peakHz, 1);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "fingerprint-ignition-lock",
+    title: "Fingerprint Vehicle Ignition Lock (R307)",
+    categories: ["Arduino", "Security", "Automotive"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "An R307 fingerprint reader authorizes a momentary low-voltage ignition indicator for a bench-top vehicle model.",
+    image: "images/fingerprint-ignition-lock.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "R307 optical fingerprint sensor", qty: 1, price: 700 },
+      { item: "5V relay module for indicator demo", qty: 1, price: 60 },
+      { item: "5V lamp/LED and current-limiting resistor", qty: 1, price: 25 },
+      { item: "5V supply, jumper wires and enclosure", qty: 1, price: 160 }
+    ],
+    pins: [
+      { comp: "R307 fingerprint module", pin: "TX / RX / VCC / GND", arduino: "D2 / D3 through 5V-to-3.3V divider / module-rated VCC / GND" },
+      { comp: "Demo relay module", pin: "IN / VCC / GND", arduino: "D8 / 5V / GND (active-low module assumed)" },
+      { comp: "Relay contact output", pin: "COM / NO", arduino: "Low-voltage lamp indicator only; never splice into a real vehicle" }
+    ],
+    principle: "The R307 compares a scanned fingerprint against templates enrolled separately into the sensor. A match pulses a relay controlling a low-voltage indicator for a model vehicle. This educational demo is not a secure immobilizer; do not connect it to an actual vehicle ignition or safety system.",
+    code: `// Fingerprint authorization demo. Library: Adafruit Fingerprint Sensor Library.
+// Relay output operates a low-voltage indicator only, not a real vehicle.
+#include <SoftwareSerial.h>
+#include <Adafruit_Fingerprint.h>
+
+SoftwareSerial fingerSerial(2, 3);  // Arduino RX, TX
+Adafruit_Fingerprint finger(&fingerSerial);
+const byte RELAY_PIN = 8;
+unsigned long nextScanAt = 0;
+
+void setup() {
+Serial.begin(9600);
+pinMode(RELAY_PIN, OUTPUT);
+digitalWrite(RELAY_PIN, HIGH);  // Active-low relay off
+finger.begin(57600);
+if (!finger.verifyPassword()) {
+  Serial.println("Fingerprint sensor not found or password mismatch");
+  while (true) delay(1000);
+}
+Serial.println("Place an enrolled finger on the reader.");
+}
+
+void loop() {
+if (millis() < nextScanAt) return;
+nextScanAt = millis() + 700;
+uint8_t result = finger.getImage();
+if (result != FINGERPRINT_OK) return;
+result = finger.image2Tz();
+if (result != FINGERPRINT_OK) {
+  Serial.println("Image conversion failed"); return;
+}
+result = finger.fingerSearch();
+if (result == FINGERPRINT_OK) {
+  Serial.print("Matched template "); Serial.println(finger.fingerID);
+  digitalWrite(RELAY_PIN, LOW);
+  delay(800);
+  digitalWrite(RELAY_PIN, HIGH);
+} else if (result == FINGERPRINT_NOTFOUND) {
+  Serial.println("No matching enrolled template");
+} else {
+  Serial.println("Fingerprint search error");
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "rain-sensing-clothesline",
+    title: "Smart Rain-Sensing Automatic Clothesline",
+    categories: ["Arduino", "Automation", "Sensors"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A rain sensor retracts a model clothesline with a geared motor; limit switches stop motion and drying resumes after a dry delay.",
+    image: "images/rain-sensing-clothesline.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "Rain sensor module", qty: 1, price: 70 },
+      { item: "TB6612FNG dual motor driver", qty: 1, price: 100 },
+      { item: "6V geared DC motor and clothesline model", qty: 1, price: 280 },
+      { item: "Two limit switches", qty: 2, price: 15 },
+      { item: "Motor supply, wiring and rain shield", qty: 1, price: 180 }
+    ],
+    pins: [
+      { comp: "Rain sensor module", pin: "DO / VCC / GND", arduino: "D2 / 5V / GND (configure active LOW when wet)" },
+      { comp: "Retract / extend limit switches", pin: "COM / NO", arduino: "D3 / GND and D4 / GND (INPUT_PULLUP)" },
+      { comp: "TB6612FNG", pin: "AIN1 / AIN2 / PWMA / STBY", arduino: "D7 / D8 / D6 / D5" },
+      { comp: "TB6612FNG", pin: "VM / VCC / GND", arduino: "Motor supply / 5V logic / common GND" },
+      { comp: "Motor A", pin: "A01 / A02", arduino: "Geared clothesline motor terminals" }
+    ],
+    principle: "When the rain sensor becomes wet, the Uno retracts the model line until the retract limit switch opens. After the sensor remains dry for five minutes, it extends to the other limit switch. A 20-second motion timeout stops a stalled motor; outdoor high-force mechanisms require independent safety hardware.",
+    code: `// Rain-aware model clothesline with motor limits and a travel timeout.
+const byte RAIN_PIN = 2, RETRACT_LIMIT = 3, EXTEND_LIMIT = 4;
+const byte STBY = 5, PWM_PIN = 6, AIN1 = 7, AIN2 = 8;
+const unsigned long DRY_DELAY_MS = 300000UL, MOVE_TIMEOUT_MS = 20000UL;
+enum Motion { STOPPED, RETRACTING, EXTENDING };
+Motion motion = STOPPED;
+unsigned long drySince = 0, motionStarted = 0;
+bool motionFault = false;
+
+void stopMotor() {
+analogWrite(PWM_PIN, 0);
+digitalWrite(AIN1, LOW); digitalWrite(AIN2, LOW);
+digitalWrite(STBY, LOW);
+motion = STOPPED;
+}
+
+void startMotor(bool retract) {
+digitalWrite(STBY, HIGH);
+digitalWrite(AIN1, retract ? HIGH : LOW);
+digitalWrite(AIN2, retract ? LOW : HIGH);
+analogWrite(PWM_PIN, 180);
+motion = retract ? RETRACTING : EXTENDING;
+motionStarted = millis();
+}
+
+void setup() {
+pinMode(RAIN_PIN, INPUT_PULLUP);
+pinMode(RETRACT_LIMIT, INPUT_PULLUP);
+pinMode(EXTEND_LIMIT, INPUT_PULLUP);
+pinMode(STBY, OUTPUT); pinMode(PWM_PIN, OUTPUT);
+pinMode(AIN1, OUTPUT); pinMode(AIN2, OUTPUT);
+stopMotor();
+Serial.begin(9600);
+}
+
+void loop() {
+unsigned long now = millis();
+bool raining = digitalRead(RAIN_PIN) == LOW;
+if (raining) {
+  drySince = 0;
+  if (!motionFault && motion != RETRACTING && digitalRead(RETRACT_LIMIT) == HIGH) startMotor(true);
+} else if (drySince == 0) {
+  drySince = now;
+} else if (!motionFault && motion == STOPPED && now - drySince >= DRY_DELAY_MS &&
+           digitalRead(EXTEND_LIMIT) == HIGH) {
+  startMotor(false);
+}
+
+if (motion == RETRACTING && digitalRead(RETRACT_LIMIT) == LOW) stopMotor();
+if (motion == EXTENDING && digitalRead(EXTEND_LIMIT) == LOW) stopMotor();
+if (motion != STOPPED && now - motionStarted >= MOVE_TIMEOUT_MS) {
+  stopMotor(); motionFault = true;
+  Serial.println("Travel timeout: inspect hardware and power-cycle to clear fault");
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "gps-speedometer",
+    title: "GPS Digital Speedometer & Odometer (NEO-6M)",
+    categories: ["Arduino Nano", "Sensors", "Tools"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "A NEO-6M reports GPS speed on an OLED while a Nano integrates travel distance and saves total metres to EEPROM.",
+    image: "images/gps-speedometer.png",
+    bom: [
+      { item: "Arduino Nano", qty: 1, price: 350 },
+      { item: "NEO-6M GPS module with antenna", qty: 1, price: 450 },
+      { item: "0.96-inch SSD1306 I2C OLED", qty: 1, price: 180 },
+      { item: "3.3V-compatible serial divider and wiring", qty: 1, price: 20 },
+      { item: "USB supply and dashboard enclosure", qty: 1, price: 180 }
+    ],
+    pins: [
+      { comp: "NEO-6M GPS", pin: "TX / RX / VCC / GND", arduino: "D4 / optional D3 through level divider / rated supply / GND" },
+      { comp: "SSD1306 OLED", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / module-rated supply / GND" },
+      { comp: "GPS antenna", pin: "Antenna connector", arduino: "Place near a window or clear sky for a valid fix" }
+    ],
+    principle: "TinyGPSPlus parses NMEA messages from the NEO-6M. The Nano displays reported ground speed and integrates distance only while valid GPS speed is available; total metres are saved to EEPROM every 100m. GPS is not a precision instrument and this is not an automotive certified speedometer.",
+    code: `// GPS display and session odometer. Libraries: TinyGPSPlus, Adafruit_GFX, SSD1306.
+#include <Wire.h>
+#include <SoftwareSerial.h>
+#include <TinyGPSPlus.h>
+#include <EEPROM.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+SoftwareSerial gpsSerial(4, 3);  // Nano RX, TX
+TinyGPSPlus gps;
+Adafruit_SSD1306 display(128, 64, &Wire, -1);
+const byte EEPROM_MARKER_ADDR = 4;
+const byte EEPROM_MARKER = 0xA5;
+uint32_t totalMeters = 0, nextSaveAt = 100;
+float fractionalMeters = 0;
+unsigned long lastUpdate = 0;
+
+void setup() {
+gpsSerial.begin(9600);
+Serial.begin(9600);
+if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) while (true) {}
+if (EEPROM.read(EEPROM_MARKER_ADDR) == EEPROM_MARKER) EEPROM.get(0, totalMeters);
+else { totalMeters = 0; EEPROM.put(0, totalMeters); EEPROM.update(EEPROM_MARKER_ADDR, EEPROM_MARKER); }
+nextSaveAt = (totalMeters / 100 + 1) * 100;
+lastUpdate = millis();
+}
+
+void loop() {
+while (gpsSerial.available()) gps.encode(gpsSerial.read());
+unsigned long now = millis();
+if (now - lastUpdate < 500) return;
+float elapsedSeconds = (now - lastUpdate) / 1000.0f;
+lastUpdate = now;
+bool valid = gps.speed.isValid() && gps.speed.age() < 2000;
+if (valid && gps.speed.kmph() < 250.0f) {
+  fractionalMeters += gps.speed.kmph() * elapsedSeconds / 3.6f;
+  while (fractionalMeters >= 1.0f) { totalMeters++; fractionalMeters -= 1.0f; }
+  if (totalMeters >= nextSaveAt) {
+    EEPROM.put(0, totalMeters);
+    nextSaveAt = (totalMeters / 100 + 1) * 100;
+  }
+}
+display.clearDisplay();
+display.setTextColor(SSD1306_WHITE);
+display.setTextSize(1); display.setCursor(0, 0);
+display.print(valid ? "GPS FIX" : "Waiting for GPS");
+display.setTextSize(2); display.setCursor(0, 18);
+display.print(valid ? gps.speed.kmph() : 0, 1); display.print(" km/h");
+display.setTextSize(1); display.setCursor(0, 48);
+display.print("Odo "); display.print(totalMeters / 1000.0f, 2); display.print(" km");
+display.display();
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "robotic-arm-4dof",
+    title: "4-DOF Joystick-Controlled Robotic Arm",
+    categories: ["Arduino", "Robotics", "Automation"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "Two joysticks manually position a four-servo arm; push switches actuate the gripper and shoulder axes.",
+    image: "images/robotic-arm-4dof.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "Small 4-DOF acrylic arm frame", qty: 1, price: 650 },
+      { item: "Micro and standard servos", qty: 4, price: 600 },
+      { item: "Dual-axis joystick modules", qty: 2, price: 120 },
+      { item: "5V 5A regulated servo supply", qty: 1, price: 450 },
+      { item: "Capacitor, wiring and fasteners", qty: 1, price: 120 }
+    ],
+    pins: [
+      { comp: "Joystick 1", pin: "VRx / VRy / SW", arduino: "A0 / A1 / D2" },
+      { comp: "Joystick 2", pin: "VRx / VRy / SW", arduino: "A2 / A3 / D3" },
+      { comp: "Base / shoulder / elbow / gripper servos", pin: "Signal", arduino: "D5 / D6 / D9 / D10" },
+      { comp: "All servos", pin: "Power / GND", arduino: "Dedicated 5V supply / common ground with Uno" }
+    ],
+    principle: "Each joystick axis changes one servo target in small steps, while the two switches open or close the gripper and adjust the fourth joint. Angle limits protect the mechanism; power servos from a separate supply and test without a payload before operation.",
+    code: `// Direct manual 4-DOF arm control; adjust servo limits for your frame.
+#include <Servo.h>
+
+const byte axisPins[4] = {A0, A1, A2, A3};
+const byte servoPins[4] = {5, 6, 9, 10};
+const byte buttonPins[2] = {2, 3};
+const int minAngle[4] = {10, 25, 20, 25};
+const int maxAngle[4] = {170, 150, 160, 120};
+Servo servos[4];
+int angles[4] = {90, 90, 90, 70};
+unsigned long lastMoveAt = 0;
+
+void setup() {
+for (byte i = 0; i < 4; i++) {
+  servos[i].attach(servoPins[i]);
+  servos[i].write(angles[i]);
+}
+for (byte i = 0; i < 2; i++) pinMode(buttonPins[i], INPUT_PULLUP);
+}
+
+void loop() {
+if (millis() - lastMoveAt < 25) return;
+lastMoveAt = millis();
+for (byte i = 0; i < 4; i++) {
+  int reading = analogRead(axisPins[i]);
+  if (reading < 430) angles[i]--;
+  else if (reading > 593) angles[i]++;
+  angles[i] = constrain(angles[i], minAngle[i], maxAngle[i]);
+}
+if (digitalRead(buttonPins[0]) == LOW) angles[3] = min(maxAngle[3], angles[3] + 1);
+if (digitalRead(buttonPins[1]) == LOW) angles[3] = max(minAngle[3], angles[3] - 1);
+for (byte i = 0; i < 4; i++) servos[i].write(angles[i]);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "alcohol-ignition-cutoff",
+    title: "Alcohol Detection Car Ignition Cut-off (MQ-3)",
+    categories: ["Arduino", "Safety", "Sensors"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "An MQ-3 alcohol sensor inhibits a low-voltage model ignition lamp above a calibrated threshold; never use on a real vehicle.",
+    image: "images/alcohol-ignition-cutoff.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "MQ-3 alcohol sensor module", qty: 1, price: 160 },
+      { item: "5V relay module for lamp demo", qty: 1, price: 60 },
+      { item: "Red/green status LEDs and 220Ω resistors", qty: 2, price: 12 },
+      { item: "5V indicator lamp, supply and wires", qty: 1, price: 180 }
+    ],
+    pins: [
+      { comp: "MQ-3 module", pin: "AO / VCC / GND", arduino: "A0 / 5V / GND" },
+      { comp: "Demo relay", pin: "IN / VCC / GND", arduino: "D8 / 5V / GND (active-low module assumed)" },
+      { comp: "Status LEDs", pin: "Anode through 220Ω", arduino: "Green D6 / red D7; cathodes to GND" },
+      { comp: "Relay contacts", pin: "COM / NO", arduino: "Low-voltage indicator lamp only; never connect vehicle wiring" }
+    ],
+    principle: "After a sensor warm-up period, the Uno compares MQ-3 analog output with a threshold calibrated for this specific module. Above threshold it disables a low-voltage indicator relay and lights the warning LED. This is a classroom demo, not a breathalyzer, legal test or real vehicle interlock.",
+    code: `// MQ-3 threshold demonstration; never connect to a real ignition system.
+const byte MQ3_PIN = A0, RELAY_PIN = 8, GREEN_LED = 6, RED_LED = 7;
+const int CALIBRATED_THRESHOLD = 420;  // Calibrate after warm-up; not an alcohol reading.
+const unsigned long WARMUP_MS = 30000UL;
+unsigned long startedAt;
+
+void setup() {
+Serial.begin(9600);
+pinMode(RELAY_PIN, OUTPUT);
+pinMode(GREEN_LED, OUTPUT); pinMode(RED_LED, OUTPUT);
+digitalWrite(RELAY_PIN, HIGH);  // Active-low demo relay off by default.
+startedAt = millis();
+}
+
+void loop() {
+int sensor = analogRead(MQ3_PIN);
+bool ready = millis() - startedAt >= WARMUP_MS;
+bool detected = ready && sensor >= CALIBRATED_THRESHOLD;
+digitalWrite(GREEN_LED, ready && !detected ? HIGH : LOW);
+digitalWrite(RED_LED, detected || !ready ? HIGH : LOW);
+digitalWrite(RELAY_PIN, detected ? HIGH : LOW);  // Inhibit demo lamp when detected.
+Serial.print(ready ? "ADC=" : "WARMUP ADC=");
+Serial.println(sensor);
+delay(200);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "aquarium-auto-topup",
+    title: "Automatic Aquarium Water Level Top-Up",
+    categories: ["Arduino", "Automation", "Sensors"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "Low and high float switches run a small top-up pump only when needed, with a run timeout and fault stop.",
+    image: "images/aquarium-auto-topup.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "Float switch sensors", qty: 2, price: 80 },
+      { item: "5V relay module or MOSFET pump driver", qty: 1, price: 60 },
+      { item: "Low-voltage 5V DC pump and tubing", qty: 1, price: 220 },
+      { item: "5V supply, tubing clips and drip loop", qty: 1, price: 180 }
+    ],
+    pins: [
+      { comp: "Low-level float switch", pin: "One lead / other lead", arduino: "D2 / GND (LOW when water is below level)" },
+      { comp: "High-level float switch", pin: "One lead / other lead", arduino: "D3 / GND (LOW when target level reached)" },
+      { comp: "Pump driver", pin: "IN / VCC / GND", arduino: "D8 / rated logic supply / common GND" },
+      { comp: "Pump", pin: "Supply / driver output", arduino: "Dedicated low-voltage supply through driver; keep electronics dry" }
+    ],
+    principle: "The lower float starts a low-voltage pump and the upper float stops it. A 60-second timeout prevents continuous pumping if a sensor fails; both active switches are treated as a wiring fault. Use an air gap/backflow preventer and keep water away from energized electronics.",
+    code: `// Aquarium model top-up controller: active-low float switches, relay active LOW.
+const byte LOW_FLOAT = 2, HIGH_FLOAT = 3, PUMP_RELAY = 8;
+const unsigned long MAX_PUMP_MS = 60000UL;
+bool pumping = false;
+unsigned long pumpStartedAt = 0;
+bool pumpFault = false;
+
+void stopPump() {
+digitalWrite(PUMP_RELAY, HIGH);
+pumping = false;
+}
+
+void setup() {
+pinMode(LOW_FLOAT, INPUT_PULLUP);
+pinMode(HIGH_FLOAT, INPUT_PULLUP);
+pinMode(PUMP_RELAY, OUTPUT);
+stopPump();
+Serial.begin(9600);
+}
+
+void loop() {
+bool lowLevel = digitalRead(LOW_FLOAT) == LOW;
+bool highLevel = digitalRead(HIGH_FLOAT) == LOW;
+if (lowLevel && highLevel) {
+  stopPump();
+  Serial.println(F("Float switch fault: both active"));
+} else if (highLevel) {
+  stopPump();
+} else if (lowLevel && !pumping && !pumpFault) {
+  digitalWrite(PUMP_RELAY, LOW);
+  pumping = true;
+  pumpStartedAt = millis();
+  Serial.println(F("Top-up started"));
+}
+if (pumping && millis() - pumpStartedAt >= MAX_PUMP_MS) {
+  stopPump();
+  pumpFault = true;
+  Serial.println(F("Timeout: inspect water supply and floats"));
+}
+delay(100);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "arduino-function-gen",
+    title: "DIY AD9833 DDS Function Generator",
+    categories: ["Arduino Nano", "Tools", "Analog"],
+    difficulty: "Advanced",
+    rating: 4.9,
+    description: "A Nano programs the AD9833 DDS chip for sine, triangle or square output with a potentiometer-set frequency.",
+    image: "images/arduino-function-gen.png",
+    bom: [
+      { item: "Arduino Nano", qty: 1, price: 350 },
+      { item: "AD9833 DDS module with reference clock", qty: 1, price: 500 },
+      { item: "10kΩ frequency potentiometer", qty: 1, price: 10 },
+      { item: "Waveform select push button", qty: 1, price: 5 },
+      { item: "BNC connector, enclosure and short leads", qty: 1, price: 180 },
+      { item: "Breadboard and jumper wires", qty: 1, price: 100 }
+    ],
+    pins: [
+      { comp: "AD9833 module", pin: "SCLK / SDATA / FSYNC", arduino: "D13 / D11 / D10" },
+      { comp: "AD9833 module", pin: "VCC / GND", arduino: "3.3V-compatible module supply / common GND" },
+      { comp: "Frequency potentiometer", pin: "Ends / wiper", arduino: "5V / GND / A0" },
+      { comp: "Waveform button", pin: "One side / other side", arduino: "D2 / GND (INPUT_PULLUP)" },
+      { comp: "AD9833 output", pin: "SIGNAL / GND", arduino: "High-impedance test instrument input; never connect to mains" }
+    ],
+    principle: "The Uno shifts 16-bit control and frequency words into the AD9833 over SPI-style pins. A0 maps the potentiometer to 100Hz–100kHz; the button cycles sine, triangle and square modes. Output amplitude and frequency response depend on the DDS module and its output conditioning.",
+    code: `// AD9833 simple DDS controller; potentiometer sets frequency, button cycles waveforms.
+const byte FSYNC_PIN = 10, DATA_PIN = 11, CLOCK_PIN = 13;
+const byte FREQ_PIN = A0, MODE_BUTTON = 2;
+const double MCLK_HZ = 25000000.0;  // Match the oscillator fitted on your module.
+uint8_t waveform = 0;
+bool previousButton = HIGH;
+unsigned long lastButtonAt = 0, lastUpdateAt = 0;
+
+void writeRegister(uint16_t value) {
+digitalWrite(FSYNC_PIN, LOW);
+shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, highByte(value));
+shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, lowByte(value));
+digitalWrite(FSYNC_PIN, HIGH);
+}
+
+void setFrequency(float frequencyHz) {
+uint32_t word = (uint32_t)((frequencyHz * 268435456.0) / MCLK_HZ);
+writeRegister(0x2100);  // Reset, enable 28-bit frequency writes.
+writeRegister(0x4000 | (word & 0x3FFF));
+writeRegister(0x4000 | ((word >> 14) & 0x3FFF));
+writeRegister(0xC000);  // Phase register 0 = 0 degrees.
+const uint16_t modeBits[] = {0x2000, 0x2002, 0x2028};
+writeRegister(modeBits[waveform]);
+}
+
+void setup() {
+pinMode(FSYNC_PIN, OUTPUT); pinMode(DATA_PIN, OUTPUT); pinMode(CLOCK_PIN, OUTPUT);
+pinMode(MODE_BUTTON, INPUT_PULLUP);
+digitalWrite(FSYNC_PIN, HIGH); digitalWrite(CLOCK_PIN, LOW);
+setFrequency(1000.0f);
+Serial.begin(9600);
+}
+
+void loop() {
+bool pressed = digitalRead(MODE_BUTTON);
+if (previousButton == HIGH && pressed == LOW && millis() - lastButtonAt > 40) {
+  waveform = (waveform + 1) % 3;
+  lastButtonAt = millis();
+  lastUpdateAt = 0;
+}
+previousButton = pressed;
+if (millis() - lastUpdateAt >= 100) {
+  lastUpdateAt = millis();
+  float frequency = map(analogRead(FREQ_PIN), 0, 1023, 100, 100000);
+  setFrequency(frequency);
+  Serial.print(frequency); Serial.print(" Hz, waveform ");
+  Serial.println(waveform);
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "led-cube-3x3x3",
+    title: "3x3x3 Multiplexed LED Cube Sequencer",
+    categories: ["Arduino", "Digital IC", "Automation"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "Nine column lines and three transistor-switched layers multiplex 27 LEDs into animated cube patterns.",
+    image: "images/led-cube-3x3x3.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "5mm LEDs (matched color)", qty: 27, price: 4 },
+      { item: "220Ω column resistors", qty: 9, price: 2 },
+      { item: "2N2222 NPN layer transistors", qty: 3, price: 8 },
+      { item: "1kΩ transistor base resistors", qty: 3, price: 2 },
+      { item: "Perfboard, wire and cube frame", qty: 1, price: 180 }
+    ],
+    pins: [
+      { comp: "Nine LED anode columns", pin: "Column 0-8 through 220Ω", arduino: "D2-D10, one resistor per column" },
+      { comp: "Three NPN layer drivers", pin: "Base through 1kΩ", arduino: "D11 / D12 / D13" },
+      { comp: "Layer driver transistors", pin: "Emitter / collector", arduino: "Emitter to GND / collector to that layer's common cathode" },
+      { comp: "LED cube", pin: "Anodes / cathodes", arduino: "Anodes grouped into columns; cathodes grouped by layer" }
+    ],
+    principle: "The Uno lights one cathode layer at a time through three NPN transistors and drives nine current-limited anode columns. Rapid scanning creates a 3D pattern. Use one resistor per column, observe LED polarity and keep total pin current within Arduino limits.",
+    code: `// 3x3x3 multiplexed LED cube. One resistor per anode column is required.
+const byte columnPins[9] = {2, 3, 4, 5, 6, 7, 8, 9, 10};
+const byte layerPins[3] = {11, 12, 13};  // NPN bases; HIGH enables layer.
+const uint16_t patterns[][3] = {
+{0x001, 0x010, 0x100},
+{0x111, 0x111, 0x111},
+{0x1FF, 0x0FE, 0x07C},
+{0x155, 0x0AA, 0x155},
+{0x007, 0x038, 0x1C0},
+{0x049, 0x092, 0x124}
+};
+const byte PATTERN_COUNT = sizeof(patterns) / sizeof(patterns[0]);
+byte currentPattern = 0;
+unsigned long patternStartedAt = 0;
+
+void showLayer(byte layer, uint16_t columns) {
+for (byte i = 0; i < 3; i++) digitalWrite(layerPins[i], LOW);
+for (byte i = 0; i < 9; i++)
+  digitalWrite(columnPins[i], (columns & (1U << i)) ? HIGH : LOW);
+digitalWrite(layerPins[layer], HIGH);
+delayMicroseconds(1800);
+digitalWrite(layerPins[layer], LOW);
+}
+
+void setup() {
+for (byte i = 0; i < 9; i++) { pinMode(columnPins[i], OUTPUT); digitalWrite(columnPins[i], LOW); }
+for (byte i = 0; i < 3; i++) { pinMode(layerPins[i], OUTPUT); digitalWrite(layerPins[i], LOW); }
+}
+
+void loop() {
+if (millis() - patternStartedAt >= 900) {
+  patternStartedAt = millis();
+  currentPattern = (currentPattern + 1) % PATTERN_COUNT;
+}
+for (byte layer = 0; layer < 3; layer++)
+  showLayer(layer, patterns[currentPattern][layer]);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "auto-grow-light",
+    title: "Automated Plant Grow-Light Timer (RTC + Relay)",
+    categories: ["Arduino", "Renewable", "Automation"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A DS3231 RTC switches a low-voltage grow-light panel on and off at a configurable daily photoperiod.",
+    image: "images/auto-grow-light.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "DS3231 RTC module with battery", qty: 1, price: 140 },
+      { item: "5V relay module", qty: 1, price: 60 },
+      { item: "12V LED grow-light panel", qty: 1, price: 350 },
+      { item: "12V regulated supply and enclosure", qty: 1, price: 250 }
+    ],
+    pins: [
+      { comp: "DS3231 RTC", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / 5V / GND" },
+      { comp: "Relay module", pin: "IN / VCC / GND", arduino: "D8 / 5V / GND (active-low module assumed)" },
+      { comp: "LED grow light", pin: "12V supply through relay contacts", arduino: "Switch the low-voltage positive lead only" },
+      { comp: "Power grounds", pin: "Supply negative / Arduino GND", arduino: "Common low-voltage ground" }
+    ],
+    principle: "The DS3231 time is checked once per second. The relay energizes a 12V demonstration grow-light between configured start and stop times, including schedules that cross midnight. Use a properly rated low-voltage DC light and keep this project separate from mains lighting.",
+    code: `// RTC photoperiod timer for a 12V low-voltage grow-light only.
+// Library: RTClib by Adafruit. Relay module is assumed active LOW.
+#include <Wire.h>
+#include <RTClib.h>
+
+RTC_DS3231 rtc;
+const byte RELAY_PIN = 8;
+const int START_MINUTE = 6 * 60;    // 06:00
+const int STOP_MINUTE = 18 * 60;    // 18:00
+const bool RELAY_ACTIVE_LOW = true;
+
+void setLight(bool on) {
+digitalWrite(RELAY_PIN, (on == RELAY_ACTIVE_LOW) ? LOW : HIGH);
+}
+
+void setup() {
+pinMode(RELAY_PIN, OUTPUT);
+setLight(false);
+Wire.begin();
+if (!rtc.begin()) while (true) delay(1000);
+if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
+}
+
+void loop() {
+DateTime now = rtc.now();
+int minuteOfDay = now.hour() * 60 + now.minute();
+bool lightOn;
+if (START_MINUTE < STOP_MINUTE)
+  lightOn = minuteOfDay >= START_MINUTE && minuteOfDay < STOP_MINUTE;
+else
+  lightOn = minuteOfDay >= START_MINUTE || minuteOfDay < STOP_MINUTE;
+setLight(lightOn);
+delay(1000);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "esp32-wifi-walkie-talkie",
+    title: "ESP32 Wi-Fi Audio Walkie-Talkie (I2S)",
+    categories: ["ESP32", "Audio", "IoT"],
+    difficulty: "Advanced",
+    rating: 4.9,
+    description: "Two ESP32 nodes exchange microphone PCM over local Wi-Fi UDP and play it through I2S amplifier modules.",
+    image: "images/esp32-wifi-walkie-talkie.png",
+    bom: [
+      { item: "ESP32 DevKit V1 boards", qty: 2, price: 450 },
+      { item: "INMP441 I2S microphone modules", qty: 2, price: 180 },
+      { item: "MAX98357A I2S amplifier modules", qty: 2, price: 180 },
+      { item: "8Ω 1W speakers", qty: 2, price: 100 },
+      { item: "USB power supplies and enclosures", qty: 2, price: 240 }
+    ],
+    pins: [
+      { comp: "INMP441 microphone", pin: "SCK / WS / SD / L-R", arduino: "GPIO14 / GPIO15 / GPIO34 / GND (left channel)" },
+      { comp: "MAX98357A amplifier", pin: "BCLK / LRC / DIN", arduino: "GPIO26 / GPIO25 / GPIO22" },
+      { comp: "I2S modules", pin: "3V3 / GND", arduino: "3.3V / GND; use a separate speaker supply if required" },
+      { comp: "Wi-Fi network", pin: "Peer address", arduino: "Set THIS_NODE to 1 on one unit and 2 on the other; update SSID/password" }
+    ],
+    principle: "Each ESP32 samples an INMP441 microphone through I2S, compresses 32-bit microphone frames to 16-bit PCM, sends them as local-network UDP packets and plays received packets through a MAX98357A. Flash two units with opposite THIS_NODE values on the same trusted Wi-Fi network; this is a low-latency prototype, not an emergency communications device.",
+    code: `// ESP32 UDP audio intercom node. Flash one with THIS_NODE=1 and one with 2.
+// Install ESP32 Arduino core; configure both devices for the same trusted Wi-Fi.
+#include <WiFi.h>
+#include <WiFiUdp.h>
+#include "driver/i2s.h"
+
+#define THIS_NODE 1  // Change to 2 on the peer board.
+const char *WIFI_SSID = "YOUR_WIFI_SSID";
+const char *WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
+const uint16_t UDP_PORT = 4210;
+#if THIS_NODE == 1
+IPAddress LOCAL_IP(192, 168, 1, 101), PEER_IP(192, 168, 1, 102);
+#else
+IPAddress LOCAL_IP(192, 168, 1, 102), PEER_IP(192, 168, 1, 101);
+#endif
+IPAddress GATEWAY(192, 168, 1, 1), SUBNET(255, 255, 255, 0), DNS(192, 168, 1, 1);
+WiFiUDP udp;
+int32_t micSamples[128];
+int16_t audioFrame[128];
+int16_t playFrame[128];
+
+void configureI2S() {
+i2s_config_t rx = {};
+rx.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_RX);
+rx.sample_rate = 16000;
+rx.bits_per_sample = I2S_BITS_PER_SAMPLE_32BIT;
+rx.channel_format = I2S_CHANNEL_FMT_ONLY_LEFT;
+rx.communication_format = I2S_COMM_FORMAT_STAND_I2S;
+rx.intr_alloc_flags = 0; rx.dma_buf_count = 8; rx.dma_buf_len = 128;
+rx.use_apll = false; rx.tx_desc_auto_clear = false; rx.fixed_mclk = 0;
+i2s_pin_config_t rxPins = {};
+rxPins.bck_io_num = 14; rxPins.ws_io_num = 15;
+rxPins.data_out_num = I2S_PIN_NO_CHANGE; rxPins.data_in_num = 34;
+i2s_driver_install(I2S_NUM_1, &rx, 0, NULL);
+i2s_set_pin(I2S_NUM_1, &rxPins);
+
+i2s_config_t tx = rx;
+tx.mode = (i2s_mode_t)(I2S_MODE_MASTER | I2S_MODE_TX);
+tx.bits_per_sample = I2S_BITS_PER_SAMPLE_16BIT;
+tx.channel_format = I2S_CHANNEL_FMT_ONLY_LEFT;
+tx.tx_desc_auto_clear = true;
+i2s_pin_config_t txPins = {};
+txPins.bck_io_num = 26; txPins.ws_io_num = 25;
+txPins.data_out_num = 22; txPins.data_in_num = I2S_PIN_NO_CHANGE;
+i2s_driver_install(I2S_NUM_0, &tx, 0, NULL);
+i2s_set_pin(I2S_NUM_0, &txPins);
+}
+
+void setup() {
+Serial.begin(115200);
+WiFi.mode(WIFI_STA);
+WiFi.config(LOCAL_IP, GATEWAY, SUBNET, DNS);
+WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+while (WiFi.status() != WL_CONNECTED) delay(250);
+udp.begin(UDP_PORT);
+configureI2S();
+}
+
+void loop() {
+size_t bytesRead = 0;
+if (i2s_read(I2S_NUM_1, micSamples, sizeof(micSamples), &bytesRead, 0) == ESP_OK && bytesRead) {
+  size_t count = min((size_t)128, bytesRead / sizeof(int32_t));
+  for (size_t i = 0; i < count; i++) audioFrame[i] = (int16_t)(micSamples[i] >> 14);
+  udp.beginPacket(PEER_IP, UDP_PORT);
+  udp.write((const uint8_t *)audioFrame, count * sizeof(int16_t));
+  udp.endPacket();
+}
+int packetSize = udp.parsePacket();
+if (packetSize > 0) {
+  int received = udp.read((uint8_t *)playFrame, sizeof(playFrame));
+  if (received > 0) {
+    size_t bytesWritten = 0;
+    i2s_write(I2S_NUM_0, playFrame, received, &bytesWritten, 0);
+  }
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "seismic-vibration-logger",
+    title: "Earthquake Vibration Seismic Data Logger",
+    categories: ["Arduino", "Safety", "Sensors"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "An ADXL345 accelerometer records three-axis vibration samples and timestamps to a microSD CSV log.",
+    image: "images/seismic-vibration-logger.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "ADXL345 3-axis accelerometer module", qty: 1, price: 180 },
+      { item: "MicroSD card module and 8GB card", qty: 1, price: 200 },
+      { item: "DS3231 RTC module", qty: 1, price: 140 },
+      { item: "5V supply, breadboard and enclosure", qty: 1, price: 220 }
+    ],
+    pins: [
+      { comp: "ADXL345", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / 3.3V or module-rated supply / GND" },
+      { comp: "MicroSD module", pin: "CS / MOSI / MISO / SCK", arduino: "D10 / D11 / D12 / D13 (use 3.3V-safe module)" },
+      { comp: "DS3231 RTC", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / 5V / GND" },
+      { comp: "Logger storage", pin: "SD card", arduino: "Format FAT16/FAT32; file vibration.csv is appended" }
+    ],
+    principle: "The ADXL345 reports X/Y/Z acceleration at 10Hz. The Uno records ISO-like RTC time and acceleration components as CSV on microSD. It is an educational vibration logger, not an earthquake early-warning system, seismograph or structural-safety monitor.",
+    code: `// Vibration logger. Libraries: Adafruit ADXL345 Unified, RTClib, SD.
+#include <Wire.h>
+#include <SPI.h>
+#include <SD.h>
+#include <RTClib.h>
+#include <Adafruit_Sensor.h>
+#include <Adafruit_ADXL345_U.h>
+
+const byte SD_CS = 10;
+RTC_DS3231 rtc;
+Adafruit_ADXL345_Unified accel(12345);
+File logFile;
+unsigned long lastLogAt = 0;
+
+void setup() {
+Serial.begin(9600);
+Wire.begin();
+if (!rtc.begin()) { Serial.println("RTC error"); while (true) delay(1000); }
+if (!accel.begin()) { Serial.println("ADXL345 error"); while (true) delay(1000); }
+accel.setRange(ADXL345_RANGE_4_G);
+if (!SD.begin(SD_CS)) { Serial.println("SD card error"); while (true) delay(1000); }
+bool newFile = !SD.exists("vibration.csv");
+logFile = SD.open("vibration.csv", FILE_WRITE);
+if (!logFile) { Serial.println("Cannot open log"); while (true) delay(1000); }
+if (newFile) { logFile.println("date,time,x_m_s2,y_m_s2,z_m_s2"); logFile.flush(); }
+}
+
+void loop() {
+if (millis() - lastLogAt < 100) return;
+lastLogAt = millis();
+sensors_event_t event;
+accel.getEvent(&event);
+DateTime now = rtc.now();
+char stamp[24];
+snprintf(stamp, sizeof(stamp), "%04d-%02d-%02d,%02d:%02d:%02d",
+         now.year(), now.month(), now.day(), now.hour(), now.minute(), now.second());
+logFile.print(stamp); logFile.print(',');
+logFile.print(event.acceleration.x, 3); logFile.print(',');
+logFile.print(event.acceleration.y, 3); logFile.print(',');
+logFile.println(event.acceleration.z, 3);
+logFile.flush();
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "queue-token-dispenser",
+    title: "Smart Queue Token Dispenser (LCD + Buzzer)",
+    categories: ["Arduino", "Automation", "Tools"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A button dispenses sequential queue numbers to a 16×2 LCD, with a short buzzer confirmation for every token.",
+    image: "images/queue-token-dispenser.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "16x2 LCD with I2C backpack", qty: 1, price: 180 },
+      { item: "Tactile dispense button", qty: 1, price: 5 },
+      { item: "Active buzzer", qty: 1, price: 25 },
+      { item: "Reset button and enclosure", qty: 1, price: 75 },
+      { item: "5V supply and jumper wires", qty: 1, price: 120 }
+    ],
+    pins: [
+      { comp: "16x2 I2C LCD", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / 5V / GND" },
+      { comp: "Dispense button", pin: "One side / other side", arduino: "D2 / GND (INPUT_PULLUP)" },
+      { comp: "Reset button", pin: "One side / other side", arduino: "D3 / GND (INPUT_PULLUP)" },
+      { comp: "Active buzzer", pin: "+ / -", arduino: "D8 / GND" }
+    ],
+    principle: "Each debounced button press increments the token counter and shows the new number on the LCD. A reset button returns the count to zero. This single-unit model does not print paper tickets or synchronize multiple dispensers.",
+    code: `// Simple queue-token counter with dispense and reset buttons.
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+const byte DISPENSE_PIN = 2, RESET_PIN = 3, BUZZER_PIN = 8;
+uint32_t token = 0;
+bool previousDispense = HIGH, previousReset = HIGH;
+unsigned long lastButtonAt = 0;
+
+void showToken() {
+lcd.clear();
+lcd.setCursor(0, 0); lcd.print(F("Now serving"));
+lcd.setCursor(0, 1); lcd.print(F("Token #")); lcd.print(token);
+}
+
+void setup() {
+pinMode(DISPENSE_PIN, INPUT_PULLUP);
+pinMode(RESET_PIN, INPUT_PULLUP);
+pinMode(BUZZER_PIN, OUTPUT);
+lcd.init(); lcd.backlight();
+showToken();
+}
+
+void loop() {
+bool dispense = digitalRead(DISPENSE_PIN);
+bool reset = digitalRead(RESET_PIN);
+if (millis() - lastButtonAt > 35) {
+  if (previousDispense == HIGH && dispense == LOW) {
+    token++;
+    showToken();
+    digitalWrite(BUZZER_PIN, HIGH); delay(60); digitalWrite(BUZZER_PIN, LOW);
+    lastButtonAt = millis();
+  } else if (previousReset == HIGH && reset == LOW) {
+    token = 0; showToken(); lastButtonAt = millis();
+  }
+}
+previousDispense = dispense;
+previousReset = reset;
+delay(5);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "esp32-midi-controller",
+    title: "ESP32-S3 Web Bluetooth MIDI Controller",
+    categories: ["ESP32", "Audio", "Wireless"],
+    difficulty: "Advanced",
+    rating: 4.9,
+    description: "An ESP32-S3 exposes a BLE MIDI GATT service and sends note-on/off packets from two buttons to a Web Bluetooth client.",
+    image: "images/esp32-midi-controller.png",
+    bom: [
+      { item: "ESP32-S3 DevKit board", qty: 1, price: 650 },
+      { item: "Tactile buttons or key switches", qty: 2, price: 10 },
+      { item: "10kΩ pull-up resistors (optional)", qty: 2, price: 4 },
+      { item: "USB cable and small enclosure", qty: 1, price: 150 }
+    ],
+    pins: [
+      { comp: "MIDI note buttons", pin: "One side / other side", arduino: "GPIO4 / GND and GPIO5 / GND (INPUT_PULLUP)" },
+      { comp: "ESP32-S3", pin: "USB", arduino: "Power and upload; BLE MIDI notifications go to a paired Web Bluetooth client" },
+      { comp: "BLE MIDI", pin: "Service / characteristic UUIDs", arduino: "Standard BLE MIDI service 03B80E5A-EDE8-4B33-A751-6CE34EC4C700" }
+    ],
+    principle: "The ESP32-S3 advertises the standard BLE MIDI GATT service and notifies a connected browser client with timestamped note-on and note-off packets. Use a Web Bluetooth page that explicitly supports BLE MIDI notifications; browser MIDI support varies by platform and permissions.",
+    code: `// ESP32-S3 BLE MIDI button controller. Uses the ESP32 Arduino BLE libraries.
+#include <BLEDevice.h>
+#include <BLEServer.h>
+#include <BLEUtils.h>
+#include <BLE2902.h>
+
+static BLEUUID MIDI_SERVICE("03B80E5A-EDE8-4B33-A751-6CE34EC4C700");
+static BLEUUID MIDI_CHARACTERISTIC("7772E5DB-3868-4112-A1A9-F2669D106BF3");
+const byte buttonPins[2] = {4, 5};
+const byte noteNumbers[2] = {60, 64};
+bool previousState[2] = {HIGH, HIGH};
+BLECharacteristic *midiCharacteristic;
+bool connected = false;
+
+class ServerCallbacks : public BLEServerCallbacks {
+void onConnect(BLEServer *) override { connected = true; }
+void onDisconnect(BLEServer *) override {
+  connected = false;
+  BLEDevice::startAdvertising();
+}
+};
+
+void sendMidi(byte status, byte note, byte velocity) {
+uint16_t timestamp = millis() & 0x1FFF;
+byte packet[5] = {
+  (byte)(0x80 | ((timestamp >> 7) & 0x3F)),
+  (byte)(0x80 | (timestamp & 0x7F)),
+  status, note, velocity
+};
+midiCharacteristic->setValue(packet, sizeof(packet));
+midiCharacteristic->notify();
+}
+
+void setup() {
+for (byte i = 0; i < 2; i++) pinMode(buttonPins[i], INPUT_PULLUP);
+BLEDevice::init("ESP32-S3 BLE MIDI");
+BLEServer *server = BLEDevice::createServer();
+server->setCallbacks(new ServerCallbacks());
+BLEService *service = server->createService(MIDI_SERVICE);
+midiCharacteristic = service->createCharacteristic(
+  MIDI_CHARACTERISTIC, BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY
+);
+midiCharacteristic->addDescriptor(new BLE2902());
+service->start();
+BLEDevice::getAdvertising()->addServiceUUID(MIDI_SERVICE);
+BLEDevice::startAdvertising();
+}
+
+void loop() {
+for (byte i = 0; i < 2; i++) {
+  bool pressed = digitalRead(buttonPins[i]) == LOW;
+  if (connected && pressed != (previousState[i] == LOW)) {
+    sendMidi(pressed ? 0x90 : 0x80, noteNumbers[i], pressed ? 100 : 0);
+  }
+  previousState[i] = pressed ? LOW : HIGH;
+}
+delay(8);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "esp32-matrix-clock",
+    title: "ESP32 NTP Digital World Clock (MAX7219)",
+    categories: ["ESP32", "IoT", "Display"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "An ESP32 synchronizes network time over NTP and scrolls the configured local time across a MAX7219 matrix.",
+    image: "images/esp32-matrix-clock.png",
+    bom: [
+      { item: "ESP32 DevKit V1", qty: 1, price: 450 },
+      { item: "MAX7219 4-in-1 LED matrix", qty: 1, price: 240 },
+      { item: "5V 2A regulated supply", qty: 1, price: 180 },
+      { item: "Enclosure and jumper wires", qty: 1, price: 100 }
+    ],
+    pins: [
+      { comp: "MAX7219 matrix", pin: "DIN / CLK / CS", arduino: "GPIO23 / GPIO18 / GPIO5" },
+      { comp: "MAX7219 matrix", pin: "VCC / GND", arduino: "5V supply / common GND" },
+      { comp: "ESP32", pin: "Wi-Fi", arduino: "Set your network credentials in the sketch" },
+      { comp: "NTP time zone", pin: "UTC offset", arduino: "Set offsetSeconds for your local zone; example uses India UTC+5:30" }
+    ],
+    principle: "The ESP32 obtains UTC time from an NTP server and applies a configured timezone offset before formatting a digital clock string. MD_Parola scrolls the string on the MAX7219. The clock needs Wi-Fi and NTP access and resynchronizes once per minute.",
+    code: `// ESP32 NTP clock. Libraries: NTPClient, MD_Parola, MD_MAX72XX.
+#include <WiFi.h>
+#include <WiFiUdp.h>
+#include <NTPClient.h>
+#include <MD_Parola.h>
+#include <MD_MAX72xx.h>
+#include <SPI.h>
+
+const char *SSID = "YOUR_WIFI_SSID";
+const char *PASSWORD = "YOUR_WIFI_PASSWORD";
+const long UTC_OFFSET_SECONDS = 19800;  // India; change for another time zone.
+#define HARDWARE_TYPE MD_MAX72XX::FC16_HW
+#define MAX_DEVICES 4
+MD_Parola matrix(HARDWARE_TYPE, 5, MAX_DEVICES);
+WiFiUDP udp;
+NTPClient timeClient(udp, "pool.ntp.org", UTC_OFFSET_SECONDS, 60000);
+char clockText[16] = "Connecting";
+
+void setup() {
+Serial.begin(115200);
+matrix.begin(); matrix.setIntensity(2);
+matrix.displayText(clockText, PA_CENTER, 60, 0, PA_SCROLL_LEFT, PA_SCROLL_LEFT);
+WiFi.begin(SSID, PASSWORD);
+while (WiFi.status() != WL_CONNECTED) {
+  if (matrix.displayAnimate()) matrix.displayReset();
+  delay(20);
+}
+timeClient.begin();
+timeClient.update();
+}
+
+void loop() {
+static unsigned long lastSync = 0;
+if (WiFi.status() == WL_CONNECTED && millis() - lastSync >= 60000) {
+  lastSync = millis();
+  if (timeClient.update()) {
+    timeClient.getFormattedTime().toCharArray(clockText, sizeof(clockText));
+    matrix.displayClear();
+    matrix.displayText(clockText, PA_CENTER, 60, 0, PA_SCROLL_LEFT, PA_SCROLL_LEFT);
+  }
+}
+if (matrix.displayAnimate()) matrix.displayReset();
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "esp32-captive-portal",
+    title: "ESP32 Captive Portal Wi-Fi Configurator",
+    categories: ["ESP32", "IoT", "Embedded"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "A local setup access point accepts Wi-Fi settings for the ESP32 device and stores them in its own NVS.",
+    image: "images/esp32-captive-portal.png",
+    bom: [
+      { item: "ESP32 DevKit V1", qty: 1, price: 450 },
+      { item: "Status LED and 220Ω resistor", qty: 1, price: 5 },
+      { item: "USB power supply and enclosure", qty: 1, price: 150 }
+    ],
+    pins: [
+      { comp: "Status LED", pin: "Anode through 220Ω / cathode", arduino: "GPIO2 / GND (check board's onboard LED polarity)" },
+      { comp: "ESP32", pin: "USB power", arduino: "5V USB supply" },
+      { comp: "Setup access point", pin: "SSID / address", arduino: "Device-Setup / 192.168.4.1; configure only your own device" }
+    ],
+    principle: "The ESP32 starts a password-protected local setup AP and serves a form for configuring that device's own Wi-Fi connection. Submitted credentials are stored in the ESP32's local NVS and are not logged or sent to an external service. Use this only to set up devices and networks you own or administer.",
+    code: `// Local-only ESP32 Wi-Fi setup portal. Credentials stay in device Preferences.
+#include <WiFi.h>
+#include <WebServer.h>
+#include <DNSServer.h>
+#include <Preferences.h>
+
+WebServer server(80);
+DNSServer dnsServer;
+Preferences preferences;
+const byte DNS_PORT = 53, STATUS_LED = 2;
+const char *AP_NAME = "Device-Setup";
+const char *AP_PASSWORD = "configure123";  // Change to a unique setup password.
+
+String pageHtml() {
+return String("<!doctype html><meta name='viewport' content='width=device-width'>") +
+  "<title>Device Wi-Fi Setup</title><h2>Configure this ESP32</h2>" +
+  "<form method='post' action='/save'>" +
+  "<label>Wi-Fi name <input name='ssid' maxlength='32' required></label><br>" +
+  "<label>Wi-Fi password <input name='password' type='password' maxlength='63'></label><br>" +
+  "<button>Save to this device</button></form>";
+}
+
+void setup() {
+pinMode(STATUS_LED, OUTPUT);
+preferences.begin("wifi-config", false);
+String savedSsid = preferences.getString("ssid", "");
+if (savedSsid.length()) {
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(savedSsid.c_str(), preferences.getString("password", "").c_str());
+  unsigned long started = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - started < 8000) delay(200);
+}
+if (WiFi.status() != WL_CONNECTED) {
+  WiFi.mode(WIFI_AP);
+  WiFi.softAP(AP_NAME, AP_PASSWORD);
+  dnsServer.start(DNS_PORT, "*", WiFi.softAPIP());
+  server.on("/", HTTP_GET, []() { server.send(200, "text/html", pageHtml()); });
+  server.onNotFound([]() { server.send(200, "text/html", pageHtml()); });
+  server.on("/save", HTTP_POST, []() {
+    String ssid = server.arg("ssid");
+    String password = server.arg("password");
+    if (!ssid.length() || ssid.length() > 32 || password.length() > 63) {
+      server.send(400, "text/plain", "Invalid Wi-Fi settings"); return;
+    }
+    preferences.putString("ssid", ssid);
+    preferences.putString("password", password);
+    server.send(200, "text/plain", "Saved locally. Restarting device...");
+    delay(500);
+    ESP.restart();
+  });
+  server.begin();
+}
+}
+
+void loop() {
+if (WiFi.getMode() == WIFI_AP) { dnsServer.processNextRequest(); server.handleClient(); }
+digitalWrite(STATUS_LED, WiFi.status() == WL_CONNECTED ? HIGH : LOW);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "full-wave-bridge-analyzer",
+    title: "Full-Wave Bridge Rectifier & Ripple Analyzer",
+    categories: ["Power Electronics", "Arduino", "Electrical"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "A low-voltage bridge rectifier feeds a divider into Arduino ADC, which displays average DC and ripple peak-to-peak.",
+    image: "images/full-wave-bridge-analyzer.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "6-9VAC isolated transformer", qty: 1, price: 350 },
+      { item: "1A bridge rectifier or 4x 1N4007 diodes", qty: 1, price: 25 },
+      { item: "470µF 25V filter capacitor", qty: 1, price: 15 },
+      { item: "100kΩ and 47kΩ voltage divider resistors", qty: 1, price: 5 },
+      { item: "16x2 I2C LCD and breadboard", qty: 1, price: 280 }
+    ],
+    pins: [
+      { comp: "Isolated transformer secondary", pin: "6-9VAC", arduino: "Bridge AC terminals only; never use a mains-connected test source" },
+      { comp: "Bridge rectifier", pin: "+ / -", arduino: "Filtered DC output; negative is measurement ground" },
+      { comp: "Voltage divider", pin: "DC+ -> 100kΩ -> A0 -> 47kΩ -> DC-", arduino: "A0 sees scaled ripple; verify it never exceeds 5V" },
+      { comp: "16x2 I2C LCD", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / 5V / GND" }
+    ],
+    principle: "A bridge and reservoir capacitor rectify an isolated low-voltage AC source. The Uno samples the divided output, reports the mean and peak-to-peak ripple, and displays the readings. Divider scaling assumes a 5V ADC reference; this is a low-voltage teaching instrument, not a mains analyzer.",
+    code: `// Low-voltage rectifier and ripple analyzer. Never connect mains to A0.
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+const byte SENSE_PIN = A0;
+const float DIVIDER_RATIO = (100000.0f + 47000.0f) / 47000.0f;
+const float ADC_REFERENCE = 5.0f;
+const byte SAMPLES = 100;
+
+void setup() {
+Serial.begin(9600);
+lcd.init(); lcd.backlight();
+}
+
+void loop() {
+uint16_t minimum = 1023, maximum = 0;
+uint32_t sum = 0;
+for (byte i = 0; i < SAMPLES; i++) {
+  uint16_t sample = analogRead(SENSE_PIN);
+  sum += sample;
+  if (sample < minimum) minimum = sample;
+  if (sample > maximum) maximum = sample;
+  delay(2);
+}
+float average = (sum / (float)SAMPLES) * ADC_REFERENCE / 1023.0f * DIVIDER_RATIO;
+float ripple = (maximum - minimum) * ADC_REFERENCE / 1023.0f * DIVIDER_RATIO;
+lcd.clear();
+lcd.setCursor(0, 0); lcd.print("DC avg "); lcd.print(average, 2); lcd.print("V");
+lcd.setCursor(0, 1); lcd.print("Ripple "); lcd.print(ripple, 2); lcd.print("Vpp");
+Serial.print("DC_V="); Serial.print(average, 3);
+Serial.print(",ripple_Vpp="); Serial.println(ripple, 3);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "three-phase-protection",
+    title: "Three-Phase Sequence & Phase-Failure Relay",
+    categories: ["Electrical", "Power", "Protection"],
+    difficulty: "Advanced",
+    rating: 4.9,
+    description: "An Arduino checks isolated low-voltage phase waveforms for sequence and missing phases, then drives a demo relay output.",
+    image: "images/three-phase-protection.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "Three isolated low-voltage phase-sense modules", qty: 3, price: 180 },
+      { item: "5V relay module for indicator demo", qty: 1, price: 60 },
+      { item: "Red/green LEDs with 220Ω resistors", qty: 2, price: 12 },
+      { item: "Low-voltage three-phase simulator and enclosure", qty: 1, price: 600 }
+    ],
+    pins: [
+      { comp: "Isolated phase sensor A/B/C", pin: "Analog outputs", arduino: "A0 / A1 / A2 (biased about 2.5V; limited to 0-5V)" },
+      { comp: "Phase-sense modules", pin: "Logic power / GND", arduino: "5V / common low-voltage GND" },
+      { comp: "Demo relay module", pin: "IN / VCC / GND", arduino: "D8 / 5V / GND (active-low module assumed)" },
+      { comp: "Status LEDs", pin: "Anodes through 220Ω", arduino: "Green D6 / red D7; cathodes to GND" }
+    ],
+    principle: "The Uno samples three optically isolated, biased low-voltage phase waveforms and tracks their positive-going zero crossings. It energizes an indicator relay only after observing the expected A-B-C order and a recent crossing on all phases. This model is not a certified protection relay; never connect Arduino inputs directly to utility mains.",
+    code: `// Three-phase sequence demo. Inputs must come from isolated low-voltage sensors.
+const byte phasePins[3] = {A0, A1, A2};
+const byte RELAY_PIN = 8, GREEN_LED = 6, RED_LED = 7;
+const int HIGH_THRESHOLD = 535, LOW_THRESHOLD = 488;
+bool aboveMidpoint[3] = {false, false, false};
+unsigned long lastCrossing[3] = {0, 0, 0};
+int lastPhase = -1;
+byte sequenceCount = 0;
+bool sequenceValid = false;
+
+void recordCrossing(byte phase, unsigned long now) {
+lastCrossing[phase] = now;
+if (lastPhase < 0) {
+  lastPhase = phase; sequenceCount = 1; return;
+}
+byte expected = (lastPhase + 1) % 3;
+if (phase == expected) {
+  if (sequenceCount < 3) sequenceCount++;
+  if (sequenceCount >= 3) sequenceValid = true;
+} else {
+  sequenceCount = (phase == 0) ? 1 : 0;
+  sequenceValid = false;
+}
+lastPhase = phase;
+}
+
+void setup() {
+pinMode(RELAY_PIN, OUTPUT);
+pinMode(GREEN_LED, OUTPUT); pinMode(RED_LED, OUTPUT);
+digitalWrite(RELAY_PIN, HIGH);  // De-energized until phases are verified.
+Serial.begin(9600);
+}
+
+void loop() {
+unsigned long now = micros();
+for (byte phase = 0; phase < 3; phase++) {
+  int sample = analogRead(phasePins[phase]);
+  if (!aboveMidpoint[phase] && sample > HIGH_THRESHOLD) {
+    aboveMidpoint[phase] = true;
+    recordCrossing(phase, now);
+  } else if (aboveMidpoint[phase] && sample < LOW_THRESHOLD) {
+    aboveMidpoint[phase] = false;
+  }
+}
+bool allPresent = true;
+for (byte i = 0; i < 3; i++)
+  if (lastCrossing[i] == 0 || now - lastCrossing[i] > 30000UL) allPresent = false;
+bool healthy = allPresent && sequenceValid;
+digitalWrite(RELAY_PIN, healthy ? LOW : HIGH);
+digitalWrite(GREEN_LED, healthy ? HIGH : LOW);
+digitalWrite(RED_LED, healthy ? LOW : HIGH);
+static unsigned long reportAt = 0;
+if (millis() - reportAt >= 500) {
+  reportAt = millis(); Serial.println(healthy ? F("Sequence OK") : F("Phase fault"));
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "opamp-sound-level-meter",
+    title: "Op-Amp LM358 Clap-Free Sound Level Meter",
+    categories: ["Analog", "Audio", "Digital IC"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "An LM358 microphone amplifier feeds an Arduino ADC; an LCD shows smoothed relative sound level without clap-trigger behavior.",
+    image: "images/opamp-sound-level-meter.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "LM358 microphone preamp module", qty: 1, price: 90 },
+      { item: "16x2 I2C LCD", qty: 1, price: 180 },
+      { item: "Breadboard and jumper wires", qty: 1, price: 100 },
+      { item: "5V supply and enclosure", qty: 1, price: 150 }
+    ],
+    pins: [
+      { comp: "LM358 microphone module", pin: "Analog OUT / VCC / GND", arduino: "A0 / 5V / GND" },
+      { comp: "16x2 I2C LCD", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / 5V / GND" },
+      { comp: "Analog input", pin: "Signal range", arduino: "Keep module output within 0-5V; adjust gain before connecting" }
+    ],
+    principle: "The LM358 module amplifies a microphone signal and biases it for the Uno's ADC. The sketch measures peak-to-peak amplitude over short windows, smooths it and displays a relative 0-100 level bar. It is not a calibrated sound-pressure-level meter and does not infer decibels.",
+    code: `// Relative sound-level display; not calibrated in dB.
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+const byte AUDIO_PIN = A0;
+float smoothedLevel = 0;
+
+void setup() {
+Serial.begin(9600);
+lcd.init(); lcd.backlight();
+lcd.print(F("Sound level"));
+delay(700);
+}
+
+void loop() {
+uint16_t minimum = 1023, maximum = 0;
+for (byte i = 0; i < 80; i++) {
+  uint16_t sample = analogRead(AUDIO_PIN);
+  if (sample < minimum) minimum = sample;
+  if (sample > maximum) maximum = sample;
+  delayMicroseconds(250);
+}
+float peakToPeak = maximum - minimum;
+smoothedLevel = 0.75f * smoothedLevel + 0.25f * peakToPeak;
+int percent = constrain((int)(smoothedLevel * 100.0f / 400.0f), 0, 100);
+lcd.setCursor(0, 0); lcd.print(F("Level: "));
+lcd.print(percent); lcd.print(F("%   "));
+lcd.setCursor(0, 1);
+byte bars = map(percent, 0, 100, 0, 16);
+for (byte i = 0; i < 16; i++) lcd.print(i < bars ? (char)255 : ' ');
+Serial.print("relative="); Serial.print(percent);
+Serial.print("%, ADC_pp="); Serial.println(peakToPeak);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "lm317-bench-supply",
+    title: "LM317 Variable Bench Power Supply (0–12V)",
+    categories: ["Analog", "Power", "Tools"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "An LM317 regulates an isolated 15V DC adapter to an adjustable 1.25–12V output; an Arduino LCD monitors voltage.",
+    image: "images/lm317-bench-supply.png",
+    bom: [
+      { item: "LM317 adjustable regulator", qty: 1, price: 50 },
+      { item: "Isolated regulated 15V DC adapter", qty: 1, price: 350 },
+      { item: "240Ω resistor and 2.4kΩ potentiometer", qty: 1, price: 20 },
+      { item: "Input/output capacitors and heatsink", qty: 1, price: 90 },
+      { item: "Arduino Uno R3 and 16x2 I2C LCD", qty: 1, price: 730 },
+      { item: "100kΩ / 33kΩ divider, terminals and enclosure", qty: 1, price: 80 }
+    ],
+    pins: [
+      { comp: "LM317", pin: "IN / OUT / ADJ", arduino: "15V adapter positive / regulated output / adjust network" },
+      { comp: "Adjustment network", pin: "OUT -> 240Ω -> ADJ -> 2.4kΩ pot -> GND", arduino: "Set output range approximately 1.25-12V" },
+      { comp: "Voltage monitor divider", pin: "Output+ -> 100kΩ -> A0 -> 33kΩ -> GND", arduino: "A0 sees scaled output; share low-voltage ground" },
+      { comp: "16x2 I2C LCD", pin: "SDA / SCL / VCC / GND", arduino: "A4 / A5 / 5V / GND" },
+      { comp: "Power input", pin: "Adapter", arduino: "Use isolated 15V DC adapter only; heatsink LM317 and observe current limits" }
+    ],
+    principle: "An LM317 and resistor-potentiometer network provide an adjustable regulated output from about 1.25V to 12V. A separate Arduino/LCD monitors output through a divider. LM317 dissipation is (input-output)×current; use a heatsink and a current-limited adapter. This is not a calibrated or isolated laboratory supply beyond the adapter's isolation.",
+    code: `// Arduino voltage display for the LM317 output; power Uno separately by USB.
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+const byte VOLTAGE_PIN = A0;
+const float ADC_REFERENCE = 5.0f;
+const float DIVIDER_RATIO = (100000.0f + 33000.0f) / 33000.0f;
+
+void setup() {
+Serial.begin(9600);
+lcd.init(); lcd.backlight();
+}
+
+void loop() {
+uint32_t total = 0;
+for (byte i = 0; i < 32; i++) { total += analogRead(VOLTAGE_PIN); delay(2); }
+float adc = total / 32.0f;
+float outputVoltage = adc * ADC_REFERENCE / 1023.0f * DIVIDER_RATIO;
+lcd.setCursor(0, 0); lcd.print(F("LM317 OUTPUT"));
+lcd.setCursor(0, 1); lcd.print(outputVoltage, 2); lcd.print(F(" V       "));
+Serial.print(F("Vout=")); Serial.println(outputVoltage, 3);
+delay(200);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "pico-logic-probe",
+    title: "Raspberry Pi Pico Digital Logic Probe",
+    categories: ["Raspberry Pi Pico", "Tools", "Embedded"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A MicroPython Pico samples a 3.3V logic input and indicates steady HIGH and signal transitions on LEDs.",
+    image: "images/pico-logic-probe.png",
+    bom: [
+      { item: "Raspberry Pi Pico", qty: 1, price: 450 },
+      { item: "Red and green LEDs with 220Ω resistors", qty: 2, price: 12 },
+      { item: "10kΩ series input resistor", qty: 1, price: 2 },
+      { item: "Probe lead, ground clip and enclosure", qty: 1, price: 80 },
+      { item: "USB cable", qty: 1, price: 100 }
+    ],
+    pins: [
+      { comp: "Logic probe input", pin: "Probe tip through 10kΩ", arduino: "GP15; tested signal must be 0-3.3V only" },
+      { comp: "Ground clip", pin: "Probe reference", arduino: "Pico GND and target circuit GND" },
+      { comp: "HIGH indicator LED", pin: "Anode through 220Ω / cathode", arduino: "GP14 / GND" },
+      { comp: "Transition indicator LED", pin: "Anode through 220Ω / cathode", arduino: "GP13 / GND" }
+    ],
+    principle: "MicroPython reads GP15, lights the steady-level indicator when the input is high and flashes a second LED on transitions. A Pico GPIO is not 5V tolerant; test only isolated 3.3V logic signals with a shared ground and do not probe energized mains circuits.",
+    code: `# Raspberry Pi Pico MicroPython digital logic probe.
+# Input is 3.3V-only; never connect GPIO to 5V or mains.
+from machine import Pin
+from time import ticks_ms, ticks_add, ticks_diff, sleep_ms
+
+probe = Pin(15, Pin.IN, Pin.PULL_DOWN)
+high_led = Pin(14, Pin.OUT)
+activity_led = Pin(13, Pin.OUT)
+previous = probe.value()
+activity_until = ticks_ms()
+
+while True:
+  now = ticks_ms()
+  value = probe.value()
+  high_led.value(value)
+  if value != previous:
+      activity_led.value(1)
+      activity_until = ticks_add(now, 80)
+      previous = value
+  elif ticks_diff(now, activity_until) >= 0:
+      activity_led.value(0)
+  sleep_ms(1)`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "pico-pomodoro-timer",
+    title: "Raspberry Pi Pico Pomodoro Desk Timer",
+    categories: ["Raspberry Pi Pico", "Tools", "OLED"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A Pico and SSD1306 OLED run 25-minute focus and 5-minute break cycles with start/pause and reset buttons.",
+    image: "images/pico-pomodoro-timer.png",
+    bom: [
+      { item: "Raspberry Pi Pico", qty: 1, price: 450 },
+      { item: "SSD1306 128x64 I2C OLED", qty: 1, price: 180 },
+      { item: "Tactile buttons", qty: 2, price: 10 },
+      { item: "Active buzzer", qty: 1, price: 25 },
+      { item: "Breadboard, jumper wires and enclosure", qty: 1, price: 150 }
+    ],
+    pins: [
+      { comp: "SSD1306 OLED", pin: "SDA / SCL / VCC / GND", arduino: "GP4 / GP5 / 3.3V / GND" },
+      { comp: "Start/pause button", pin: "One side / other side", arduino: "GP14 / GND (internal pull-up)" },
+      { comp: "Reset button", pin: "One side / other side", arduino: "GP15 / GND (internal pull-up)" },
+      { comp: "Active buzzer", pin: "+ / -", arduino: "GP16 / GND; use a transistor driver if current exceeds GPIO limits" }
+    ],
+    principle: "The Pico counts elapsed seconds with monotonic ticks, alternates 25-minute focus and 5-minute break sessions, and updates the OLED once per second. Install MicroPython's SSD1306 driver as ssd1306.py; buttons use pull-ups and are debounced.",
+    code: `# Raspberry Pi Pico MicroPython Pomodoro.
+# Copy ssd1306.py to the Pico filesystem for the OLED driver.
+from machine import Pin, I2C
+from time import ticks_ms, ticks_diff, sleep_ms
+import ssd1306
+
+i2c = I2C(0, scl=Pin(5), sda=Pin(4), freq=400000)
+oled = ssd1306.SSD1306_I2C(128, 64, i2c)
+start_button = Pin(14, Pin.IN, Pin.PULL_UP)
+reset_button = Pin(15, Pin.IN, Pin.PULL_UP)
+buzzer = Pin(16, Pin.OUT)
+focus_seconds, break_seconds = 25 * 60, 5 * 60
+remaining = focus_seconds
+is_focus, running = True, False
+last_tick = ticks_ms()
+last_buttons = 0
+
+def draw():
+  oled.fill(0)
+  oled.text("FOCUS" if is_focus else "BREAK", 0, 0)
+  oled.text("%02d:%02d" % (remaining // 60, remaining % 60), 25, 22)
+  oled.text("Running" if running else "Paused", 0, 52)
+  oled.show()
+
+draw()
+while True:
+  now = ticks_ms()
+  if now - last_buttons > 180:
+      if start_button.value() == 0:
+          running = not running
+          last_buttons = now
+          last_tick = now
+      elif reset_button.value() == 0:
+          is_focus, running = True, False
+          remaining = focus_seconds
+          last_buttons = now
+  if running and ticks_diff(now, last_tick) >= 1000:
+      elapsed = ticks_diff(now, last_tick) // 1000
+      last_tick = ticks_ms()
+      remaining = max(0, remaining - elapsed)
+      if remaining == 0:
+          is_focus = not is_focus
+          remaining = break_seconds if not is_focus else focus_seconds
+          buzzer.value(1); sleep_ms(120); buzzer.value(0)
+  draw()
+  sleep_ms(100)`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "stm32-servo-tester",
+    title: "STM32 Blue Pill Rotary Encoder Servo Tester",
+    categories: ["STM32", "Robotics", "Tools"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "A Blue Pill reads a rotary encoder and commands a servo across a configurable angle range for bench testing.",
+    image: "images/stm32-servo-tester.png",
+    bom: [
+      { item: "STM32F103C8T6 Blue Pill board", qty: 1, price: 250 },
+      { item: "Rotary encoder with push switch", qty: 1, price: 60 },
+      { item: "Standard hobby servo", qty: 1, price: 220 },
+      { item: "5V regulated servo supply", qty: 1, price: 150 },
+      { item: "USB programmer and jumper wires", qty: 1, price: 180 }
+    ],
+    pins: [
+      { comp: "Rotary encoder", pin: "A / B / SW / common", arduino: "PB6 / PB7 / PB8 / GND" },
+      { comp: "Servo", pin: "Signal / power / GND", arduino: "PA8 / external 5V / common GND" },
+      { comp: "Blue Pill board", pin: "3.3V GPIO", arduino: "Encoder outputs must not exceed 3.3V" },
+      { comp: "Servo supply", pin: "+5V / GND", arduino: "Separate regulated supply; do not power servo from Blue Pill" }
+    ],
+    principle: "The STM32duino sketch detects encoder transitions, adjusts a target angle in 2° steps and writes it to a servo on PA8. The switch returns the servo to center. Begin with the arm unloaded and change angle limits for the specific servo and mechanism.",
+    code: `// STM32duino Blue Pill rotary encoder servo tester.
+#include <Servo.h>
+
+const byte ENCODER_A = PB6, ENCODER_B = PB7, SWITCH_PIN = PB8;
+const byte SERVO_PIN = PA8;
+Servo testerServo;
+int angle = 90;
+byte previousAB;
+bool previousSwitch = HIGH;
+unsigned long debounceAt = 0;
+
+void setup() {
+pinMode(ENCODER_A, INPUT_PULLUP);
+pinMode(ENCODER_B, INPUT_PULLUP);
+pinMode(SWITCH_PIN, INPUT_PULLUP);
+previousAB = (digitalRead(ENCODER_A) << 1) | digitalRead(ENCODER_B);
+testerServo.attach(SERVO_PIN);
+testerServo.write(angle);
+Serial.begin(115200);
+}
+
+void loop() {
+byte currentAB = (digitalRead(ENCODER_A) << 1) | digitalRead(ENCODER_B);
+if (currentAB != previousAB) {
+  if (((previousAB == 0b00 && currentAB == 0b01) ||
+       (previousAB == 0b01 && currentAB == 0b11) ||
+       (previousAB == 0b11 && currentAB == 0b10) ||
+       (previousAB == 0b10 && currentAB == 0b00))) angle += 2;
+  else angle -= 2;
+  angle = constrain(angle, 10, 170);
+  testerServo.write(angle);
+  Serial.println(angle);
+  previousAB = currentAB;
+}
+bool sw = digitalRead(SWITCH_PIN);
+if (previousSwitch == HIGH && sw == LOW && millis() - debounceAt > 35) {
+  angle = 90; testerServo.write(angle); debounceAt = millis();
+}
+previousSwitch = sw;
+delay(1);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "attiny85-staircase-timer",
+    title: "ATtiny85 Automatic Staircase Delay Timer",
+    categories: ["ATtiny85", "Analog", "Automation"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "An ATtiny85 retriggers a low-voltage staircase lamp timer when a PIR sensor detects motion.",
+    image: "images/attiny85-staircase-timer.png",
+    bom: [
+      { item: "ATtiny85 microcontroller", qty: 1, price: 120 },
+      { item: "PIR motion sensor module", qty: 1, price: 85 },
+      { item: "Low-voltage MOSFET/relay lamp driver", qty: 1, price: 60 },
+      { item: "12V LED strip or lamp", qty: 1, price: 180 },
+      { item: "5V regulator, capacitors and wiring", qty: 1, price: 70 }
+    ],
+    pins: [
+      { comp: "PIR module", pin: "OUT / VCC / GND", arduino: "ATtiny85 PB0 (D0) / rated supply / GND" },
+      { comp: "Low-voltage lamp driver", pin: "Gate or IN", arduino: "PB1 (D1) through suitable gate/base resistor" },
+      { comp: "Status LED", pin: "Anode through 220Ω / cathode", arduino: "PB2 (D2) / GND" },
+      { comp: "12V lamp", pin: "Supply through driver", arduino: "Use a correctly rated low-voltage driver; no mains switching" }
+    ],
+    principle: "A PIR HIGH signal turns on a 12V model staircase lamp and refreshes a 30-second hold timer. The output turns off only after motion has been absent for the full delay. Compile for ATtiny85 with the matching core and pin map; the project controls low-voltage lighting only.",
+    code: `// ATtiny85 motion-retriggered staircase timer.
+// Pin numbering follows ATTinyCore: PB0=D0, PB1=D1, PB2=D2.
+const byte PIR_PIN = 0, LAMP_PIN = 1, STATUS_LED = 2;
+const unsigned long HOLD_TIME_MS = 30000UL;
+unsigned long lastMotionAt = 0;
+bool lampOn = false;
+
+void setup() {
+pinMode(PIR_PIN, INPUT);
+pinMode(LAMP_PIN, OUTPUT);
+pinMode(STATUS_LED, OUTPUT);
+digitalWrite(LAMP_PIN, LOW);
+digitalWrite(STATUS_LED, LOW);
+}
+
+void loop() {
+unsigned long now = millis();
+if (digitalRead(PIR_PIN) == HIGH) {
+  lastMotionAt = now;
+  lampOn = true;
+} else if (lampOn && now - lastMotionAt >= HOLD_TIME_MS) {
+  lampOn = false;
+}
+digitalWrite(LAMP_PIN, lampOn ? HIGH : LOW);
+digitalWrite(STATUS_LED, lampOn ? HIGH : LOW);
+delay(20);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "esp8266-frost-alert",
+    title: "ESP8266 Smart Plant Frost & Freeze Alert",
+    categories: ["ESP8266", "IoT", "Sensors"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A DHT22 monitors plant temperature, sounds a local alert near freezing and serves status on the local Wi-Fi network.",
+    image: "images/esp8266-frost-alert.png",
+    bom: [
+      { item: "NodeMCU ESP8266 development board", qty: 1, price: 350 },
+      { item: "DHT22 temperature/humidity sensor", qty: 1, price: 180 },
+      { item: "Active buzzer and status LED", qty: 1, price: 35 },
+      { item: "Weather-resistant sensor shield", qty: 1, price: 120 },
+      { item: "USB supply and jumper wires", qty: 1, price: 120 }
+    ],
+    pins: [
+      { comp: "DHT22", pin: "DATA / VCC / GND", arduino: "D2 (GPIO4) / 3.3V / GND; add 10kΩ pull-up if bare sensor" },
+      { comp: "Active buzzer", pin: "+ / -", arduino: "D5 (GPIO14) through a transistor driver / GND" },
+      { comp: "Status LED", pin: "Anode through 220Ω / cathode", arduino: "D6 (GPIO12) / GND" },
+      { comp: "Wi-Fi", pin: "SSID / password", arduino: "Configure network credentials in the sketch; local web page only" }
+    ],
+    principle: "The DHT22 is sampled every two seconds. At or below 2°C the NodeMCU flashes a local alert and reports frost risk on a small HTTP status page available on the configured LAN. The sensor should be shielded from rain and sun; the alert is advisory, not an agricultural forecast.",
+    code: `// NodeMCU frost monitor. Libraries: DHT sensor library and Adafruit Unified Sensor.
+#include <ESP8266WiFi.h>
+#include <ESP8266WebServer.h>
+#include <DHT.h>
+
+const char *SSID = "YOUR_WIFI_SSID";
+const char *PASSWORD = "YOUR_WIFI_PASSWORD";
+const byte DHT_PIN = D2, BUZZER_PIN = D5, LED_PIN = D6;
+const float FROST_THRESHOLD_C = 2.0f;
+DHT dht(DHT_PIN, DHT22);
+ESP8266WebServer server(80);
+float temperatureC = NAN, humidity = NAN;
+unsigned long lastReadAt = 0;
+bool alertOn = false;
+
+void handleStatus() {
+String status = isnan(temperatureC) ? "Sensor unavailable" :
+  (temperatureC <= FROST_THRESHOLD_C ? "Frost risk" : "Temperature OK");
+String html = "<!doctype html><meta name='viewport' content='width=device-width'>" +
+  String("<h2>Plant frost monitor</h2><p>Temperature: ") +
+  (isnan(temperatureC) ? String("unavailable") : String(temperatureC, 1) + " C") +
+  "</p><p>Humidity: " + String(humidity, 1) + "%</p><p>" + status + "</p>";
+server.send(200, "text/html", html);
+}
+
+void setup() {
+pinMode(BUZZER_PIN, OUTPUT); pinMode(LED_PIN, OUTPUT);
+digitalWrite(BUZZER_PIN, LOW); digitalWrite(LED_PIN, LOW);
+dht.begin();
+WiFi.begin(SSID, PASSWORD);
+while (WiFi.status() != WL_CONNECTED) delay(300);
+server.on("/", handleStatus);
+server.begin();
+}
+
+void loop() {
+server.handleClient();
+if (millis() - lastReadAt >= 2000) {
+  lastReadAt = millis();
+  temperatureC = dht.readTemperature();
+  humidity = dht.readHumidity();
+  bool frostRisk = !isnan(temperatureC) && temperatureC <= FROST_THRESHOLD_C;
+  alertOn = frostRisk && ((millis() / 300) % 2 == 0);
+  digitalWrite(BUZZER_PIN, alertOn ? HIGH : LOW);
+  digitalWrite(LED_PIN, frostRisk ? alertOn : LOW);
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "mega-8ch-relay-hub",
+    title: "Arduino Mega 2560 8-Channel Home Relay Hub",
+    categories: ["Arduino Mega", "Automation", "Power"],
+    difficulty: "Intermediate",
+    rating: 4.8,
+    description: "An Arduino Mega accepts serial R1–R8 commands to switch eight isolated low-voltage demonstration loads.",
+    image: "images/mega-8ch-relay-hub.png",
+    bom: [
+      { item: "Arduino Mega 2560", qty: 1, price: 900 },
+      { item: "8-channel opto-isolated relay module", qty: 1, price: 380 },
+      { item: "5V 2A regulated supply", qty: 1, price: 180 },
+      { item: "Low-voltage LED loads and wiring", qty: 8, price: 25 },
+      { item: "Enclosure, terminal blocks and fuse", qty: 1, price: 250 }
+    ],
+    pins: [
+      { comp: "Relay module IN1-IN8", pin: "Control inputs", arduino: "Mega D22-D29" },
+      { comp: "Relay module", pin: "VCC / GND", arduino: "Rated 5V supply / common logic GND as required by module" },
+      { comp: "Relay contacts", pin: "COM / NO", arduino: "Switch low-voltage DC indicator loads only; no household mains wiring" },
+      { comp: "USB serial control", pin: "Commands", arduino: "Serial Monitor at 9600 baud: R1 ON, R1 OFF, or ALL OFF" }
+    ],
+    principle: "The Mega parses commands such as R3 ON and changes one relay channel, while ALL OFF de-energizes every output. Outputs default off during startup. This is a low-voltage bench hub only; mains home automation requires certified equipment, isolation, fusing and qualified installation.",
+    code: `// Eight-channel low-voltage relay hub. Active-low relay inputs assumed.
+const byte relayPins[8] = {22, 23, 24, 25, 26, 27, 28, 29};
+const byte RELAY_ON = LOW, RELAY_OFF = HIGH;
+char command[24];
+
+void allOff() {
+for (byte i = 0; i < 8; i++) digitalWrite(relayPins[i], RELAY_OFF);
+}
+
+void setup() {
+for (byte i = 0; i < 8; i++) {
+  digitalWrite(relayPins[i], RELAY_OFF);
+  pinMode(relayPins[i], OUTPUT);
+}
+Serial.begin(9600);
+Serial.println(F("Commands: R1 ON, R1 OFF, ALL OFF"));
+}
+
+void loop() {
+if (!Serial.available()) return;
+size_t length = Serial.readBytesUntil('\\n', command, sizeof(command) - 1);
+command[length] = '\\0';
+for (size_t i = 0; i < length; i++) if (command[i] >= 'a' && command[i] <= 'z') command[i] -= 32;
+if (strcmp(command, "ALL OFF") == 0) {
+  allOff(); Serial.println(F("All channels off")); return;
+}
+int channel = 0;
+char state[4] = {0};
+if (sscanf(command, "R%d %3s", &channel, state) != 2 || channel < 1 || channel > 8) {
+  Serial.println(F("Invalid command")); return;
+}
+byte value;
+if (strcmp(state, "ON") == 0) value = RELAY_ON;
+else if (strcmp(state, "OFF") == 0) value = RELAY_OFF;
+else { Serial.println(F("Use ON or OFF")); return; }
+digitalWrite(relayPins[channel - 1], value);
+Serial.print(F("Relay ")); Serial.print(channel);
+Serial.println(value == RELAY_ON ? F(" on") : F(" off"));
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "lora-weather-buoy",
+    title: "Solar-Powered LoRa Mesh Weather Buoy",
+    categories: ["ESP32", "Renewable", "Wireless"],
+    difficulty: "Advanced",
+    rating: 4.9,
+    description: "An ESP32 buoy node measures BME280 weather data, uses a solar-charged battery and relays deduplicated LoRa packets.",
+    image: "images/lora-weather-buoy.png",
+    bom: [
+      { item: "ESP32 DevKit board", qty: 1, price: 450 },
+      { item: "SX1276/SX1278 LoRa module with antenna", qty: 1, price: 450 },
+      { item: "BME280 sensor and protected enclosure", qty: 1, price: 320 },
+      { item: "6V solar panel and LiFePO4 charge controller", qty: 1, price: 850 },
+      { item: "Protected LiFePO4 battery and waterproof buoy case", qty: 1, price: 900 },
+      { item: "Mooring line, cable glands and desiccant", qty: 1, price: 250 }
+    ],
+    pins: [
+      { comp: "LoRa module", pin: "SCK / MISO / MOSI / NSS", arduino: "GPIO18 / GPIO19 / GPIO23 / GPIO5" },
+      { comp: "LoRa module", pin: "RST / DIO0 / VCC / GND", arduino: "GPIO14 / GPIO26 / 3.3V / GND" },
+      { comp: "BME280", pin: "SDA / SCL / VIN / GND", arduino: "GPIO21 / GPIO22 / 3.3V / GND" },
+      { comp: "Solar charger", pin: "Panel / protected battery / regulated output", arduino: "Use a LiFePO4-rated controller; do not connect raw panel voltage to ESP32" },
+      { comp: "LoRa antenna", pin: "ANT", arduino: "Correct antenna connected before radio transmission; use only legal local band" }
+    ],
+    principle: "Each node periodically broadcasts its own BME280 data and forwards unseen packets up to three hops. Sequence numbers suppress repeated forwarding. Use a charge controller matched to the chosen battery chemistry, a corrosion-resistant waterproof enclosure and a radio band authorized in your region; this prototype is not a marine safety beacon.",
+    code: `// Solar buoy LoRa mesh demonstration. Libraries: LoRa and Adafruit BME280.
+// Set NODE_ID uniquely per buoy and choose a locally permitted radio frequency.
+#include <Wire.h>
+#include <SPI.h>
+#include <LoRa.h>
+#include <Adafruit_BME280.h>
+
+const byte NODE_ID = 1;                 // Unique value 1..9 for each node.
+const long LORA_FREQUENCY = 433E6;      // Change to an authorized local band.
+const unsigned long REPORT_MS = 60000UL;
+Adafruit_BME280 bme;
+uint16_t nextSequence = 1;
+uint16_t lastSeen[10] = {0};
+unsigned long lastReportAt = 0;
+
+void sendPacket(byte origin, uint16_t sequence, byte hops,
+              float tempC, float humidity, float pressureHpa) {
+LoRa.beginPacket();
+LoRa.print(origin); LoRa.print(',');
+LoRa.print(sequence); LoRa.print(',');
+LoRa.print(hops); LoRa.print(',');
+LoRa.print(tempC, 1); LoRa.print(',');
+LoRa.print(humidity, 1); LoRa.print(',');
+LoRa.print(pressureHpa, 1);
+LoRa.endPacket();
+}
+
+void setup() {
+Serial.begin(115200);
+Wire.begin(21, 22);
+if (!bme.begin(0x76)) { Serial.println("BME280 missing"); while (true) delay(1000); }
+LoRa.setPins(5, 14, 26);
+if (!LoRa.begin(LORA_FREQUENCY)) { Serial.println("LoRa init failed"); while (true) delay(1000); }
+LoRa.setTxPower(14);
+}
+
+void loop() {
+int packetSize = LoRa.parsePacket();
+if (packetSize > 0) {
+  String packet;
+  while (LoRa.available()) packet += (char)LoRa.read();
+  int origin, sequence, hops;
+  float tempC, humidity, pressureHpa;
+  if (sscanf(packet.c_str(), "%d,%d,%d,%f,%f,%f",
+             &origin, &sequence, &hops, &tempC, &humidity, &pressureHpa) == 6 &&
+      origin >= 1 && origin <= 9 && origin != NODE_ID &&
+      sequence > lastSeen[origin]) {
+    lastSeen[origin] = sequence;
+    Serial.println(packet);
+    if (hops < 3) sendPacket(origin, sequence, hops + 1, tempC, humidity, pressureHpa);
+  }
+}
+if (millis() - lastReportAt >= REPORT_MS) {
+  lastReportAt = millis();
+  sendPacket(NODE_ID, nextSequence++, 0, bme.readTemperature(),
+             bme.readHumidity(), bme.readPressure() / 100.0F);
+}
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "cd4017-electronic-dice",
+    title: "Digital Decade Counter Dice (CD4017 + 555)",
+    categories: ["Analog", "Digital IC", "Games"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "A 555 astable clocks a CD4017 through six LED outputs; an optional Nano reads the stopped face for a serial demo.",
+    image: "images/cd4017-electronic-dice.png",
+    bom: [
+      { item: "NE555 timer IC", qty: 1, price: 20 },
+      { item: "CD4017 decade counter IC", qty: 1, price: 25 },
+      { item: "Arduino Nano (optional serial display)", qty: 1, price: 350 },
+      { item: "LEDs and 220Ω resistors", qty: 6, price: 36 },
+      { item: "555 timing resistors and capacitor", qty: 1, price: 25 },
+      { item: "Push button, breadboard and jumper wires", qty: 1, price: 100 }
+    ],
+    pins: [
+      { comp: "NE555", pin: "OUT pin 3", arduino: "CD4017 CLK pin 14" },
+      { comp: "CD4017", pin: "Q0-Q5 outputs", arduino: "Six LEDs through 220Ω; also optional Nano D2-D7 inputs" },
+      { comp: "CD4017", pin: "Q6 pin 5 / RESET pin 15", arduino: "Connect Q6 to RESET to limit sequence to six faces" },
+      { comp: "NE555", pin: "RESET pin 4", arduino: "Pull high for oscillation; dice button pulls low to freeze current face" },
+      { comp: "Logic supply", pin: "VCC / GND", arduino: "5V shared low-voltage supply for 555, 4017 and optional Nano" }
+    ],
+    principle: "The 555 generates a fast clock and the CD4017 advances one active-high output at a time. Q6 feeds RESET so only six LEDs cycle; a push button pulls the 555 RESET low to freeze the face. The optional Nano sketch reports which 4017 output is active over Serial; hardware counters make the actual dice.",
+    code: `// Optional Arduino Nano monitor for the hardware 555 + CD4017 dice.
+// CD4017 Q0-Q5 connect to D2-D7; the 555/CD4017 remain the dice logic.
+const byte facePins[6] = {2, 3, 4, 5, 6, 7};
+int previousFace = -1;
+
+void setup() {
+Serial.begin(9600);
+for (byte i = 0; i < 6; i++) pinMode(facePins[i], INPUT);
+Serial.println(F("CD4017 dice monitor ready"));
+}
+
+void loop() {
+int activeFace = -1;
+for (byte i = 0; i < 6; i++) {
+  if (digitalRead(facePins[i]) == HIGH) {
+    activeFace = i + 1;
+    break;
+  }
+}
+if (activeFace > 0 && activeFace != previousFace) {
+  previousFace = activeFace;
+  Serial.print(F("Dice face: "));
+  Serial.println(activeFace);
+}
+delay(5);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
+  {
+    id: "auto-curtain-opener",
+    title: "Arduino Uno Automatic Curtain Opener (LDR)",
+    categories: ["Arduino", "Automation", "Sensors"],
+    difficulty: "Beginner",
+    rating: 4.8,
+    description: "An LDR divider opens a low-voltage curtain motor in daylight and closes it at dusk, with end-stop protection.",
+    image: "images/auto-curtain-opener.png",
+    bom: [
+      { item: "Arduino Uno R3", qty: 1, price: 550 },
+      { item: "LDR and 10kΩ resistor", qty: 1, price: 12 },
+      { item: "TB6612FNG motor driver", qty: 1, price: 100 },
+      { item: "12V geared motor and curtain track model", qty: 1, price: 400 },
+      { item: "Open/closed limit switches", qty: 2, price: 30 },
+      { item: "12V regulated supply and enclosure", qty: 1, price: 250 }
+    ],
+    pins: [
+      { comp: "LDR divider", pin: "5V -> LDR -> junction -> 10kΩ -> GND", arduino: "Junction to A0 (ADC rises in brighter light)" },
+      { comp: "Open / closed limit switches", pin: "COM / NO", arduino: "D2 / GND and D3 / GND (INPUT_PULLUP)" },
+      { comp: "TB6612FNG", pin: "AIN1 / AIN2 / PWMA / STBY", arduino: "D7 / D8 / D5 / D6" },
+      { comp: "TB6612FNG", pin: "VM / VCC / GND", arduino: "12V motor supply / 5V logic / common GND" },
+      { comp: "Curtain motor", pin: "A01 / A02", arduino: "Low-voltage geared motor; use track end stops and a manual disconnect" }
+    ],
+    principle: "The Uno applies separate bright and dark thresholds to prevent chatter. Daylight drives a geared motor toward the open limit; darkness drives it toward the closed limit. A travel timeout latches a fault instead of repeatedly driving a jammed mechanism. Use a low-force model and keep hands clear of moving parts.",
+    code: `// LDR-operated curtain model with limit switches and a travel timeout.
+const byte LDR_PIN = A0, OPEN_LIMIT = 2, CLOSE_LIMIT = 3;
+const byte AIN1 = 7, AIN2 = 8, PWM_PIN = 5, STBY = 6;
+const int OPEN_THRESHOLD = 650, CLOSE_THRESHOLD = 450;
+const unsigned long MOVE_TIMEOUT_MS = 20000UL;
+enum Motion { STOPPED, OPENING, CLOSING };
+Motion motion = STOPPED;
+bool daylight = false, fault = false;
+unsigned long motionStarted = 0;
+
+void stopMotor() {
+analogWrite(PWM_PIN, 0);
+digitalWrite(AIN1, LOW); digitalWrite(AIN2, LOW);
+digitalWrite(STBY, LOW);
+motion = STOPPED;
+}
+
+void startMotor(bool open) {
+digitalWrite(STBY, HIGH);
+digitalWrite(AIN1, open ? HIGH : LOW);
+digitalWrite(AIN2, open ? LOW : HIGH);
+analogWrite(PWM_PIN, 170);
+motion = open ? OPENING : CLOSING;
+motionStarted = millis();
+}
+
+void setup() {
+pinMode(OPEN_LIMIT, INPUT_PULLUP);
+pinMode(CLOSE_LIMIT, INPUT_PULLUP);
+pinMode(AIN1, OUTPUT); pinMode(AIN2, OUTPUT);
+pinMode(PWM_PIN, OUTPUT); pinMode(STBY, OUTPUT);
+stopMotor();
+Serial.begin(9600);
+}
+
+void loop() {
+int light = analogRead(LDR_PIN);
+if (!daylight && light >= OPEN_THRESHOLD) daylight = true;
+if (daylight && light <= CLOSE_THRESHOLD) daylight = false;
+
+if (!fault && motion == STOPPED) {
+  if (daylight && digitalRead(OPEN_LIMIT) == HIGH) startMotor(true);
+  else if (!daylight && digitalRead(CLOSE_LIMIT) == HIGH) startMotor(false);
+}
+if (motion == OPENING && digitalRead(OPEN_LIMIT) == LOW) stopMotor();
+if (motion == CLOSING && digitalRead(CLOSE_LIMIT) == LOW) stopMotor();
+if (motion != STOPPED && millis() - motionStarted >= MOVE_TIMEOUT_MS) {
+  stopMotor(); fault = true;
+  Serial.println(F("Travel timeout: inspect mechanism, then power-cycle"));
+}
+delay(50);
+}`,
+    simulationUrl: "",
+    vivaPdfUrl: "",
+    pptUrl: ""
+  },
 ];
 
 /* ============================ App ============================ */
-const CATEGORIES = ["All", "Arduino", "Sensors", "Power Electronics", "IoT", "ESP32", "Raspberry Pi", "Seeed XIAO", "Physics Projects", "Saved"];
+const CATEGORIES = ["All", ...new Set(["Arduino", "Sensors", "Power Electronics", "IoT", "ESP32", "Raspberry Pi", "Seeed XIAO", "Physics Projects", ...projects.flatMap((p) => p.categories)]), "Saved"];
 let activeCat = "All";
 let query = "";
 let currentProject = null;
@@ -4851,6 +8315,23 @@ renderCards();
       </div>
     </div>
 
+    <!-- Pin-by-pin wiring -->
+    <div class="mt-6">
+      <h3 class="font-bold text-base mb-2">🔌 Pin-by-Pin Wiring / Connections</h3>
+      <div class="overflow-x-auto border border-line rounded-xl">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-bg border-b border-line text-mute text-xs uppercase">
+            <tr>
+              <th class="px-3 py-2.5">Component</th>
+              <th class="px-3 py-2.5">Pin</th>
+              <th class="px-3 py-2.5">Connects to</th>
+            </tr>
+          </thead>
+          <tbody id="pdPinsBody" class="divide-y divide-line"></tbody>
+        </table>
+      </div>
+    </div>
+
     <!-- 3. Source Code -->
     <div class="mt-6">
       <div class="flex items-center justify-between mb-2">
@@ -4930,13 +8411,22 @@ renderCards();
       <tr>
         <td class="px-3 py-2 font-medium">${esc(b.item || b.name || "")}</td>
         <td class="px-3 py-2 text-mute">${esc(b.qty || "1")}</td>
-        <td class="px-3 py-2 text-mute">${esc(b.price || "—")}</td>
+        <td class="px-3 py-2 text-mute">${b.price != null && b.price !== "" ? inr(Number(b.price)) : "—"}</td>
         <td class="px-3 py-2 text-right">
           ${b.buyLink && b.buyLink.trim() !== ""
             ? `<a href="${esc(b.buyLink)}" target="_blank" rel="noopener" class="inline-block px-2.5 py-1 rounded bg-pcb text-black font-semibold text-xs hover:opacity-90">Buy ↗</a>`
             : `<span class="text-xs text-mute">—</span>`
           }
         </td>
+      </tr>
+    `).join('');
+
+    // Pin-by-pin wiring table
+    document.getElementById('pdPinsBody').innerHTML = (p.pins || []).map(pin => `
+      <tr>
+        <td class="px-3 py-2 font-medium">${esc(pin.comp || "")}</td>
+        <td class="px-3 py-2 text-mute">${esc(pin.pin || "")}</td>
+        <td class="px-3 py-2 text-mute">${esc(pin.arduino || "")}</td>
       </tr>
     `).join('');
 
